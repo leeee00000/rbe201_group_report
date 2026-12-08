@@ -1,0 +1,15 @@
+# Keep generated files out of member and integration branches.
+/build/
+/main.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*~
+.DS_Store

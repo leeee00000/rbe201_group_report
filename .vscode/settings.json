@@ -1,0 +1,32 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "XeLaTeX + BibTeX (latexmk)",
+      "tools": ["rbe-xelatexmk"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "rbe-xelatexmk",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "files.autoSave": "off",
+  "git.autofetch": true,
+  "git.confirmSync": true,
+  "editor.wordWrap": "on"
+}
