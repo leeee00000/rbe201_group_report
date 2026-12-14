@@ -1,0 +1,62 @@
+{
+  "units": "mm, degrees",
+  "origin": "ground directly under centre of IR sensing row",
+  "axes": [
+    "right",
+    "forward",
+    "up"
+  ],
+  "camera_center_mm": [
+    0,
+    -38,
+    139.1
+  ],
+  "forward_unit": [
+    0,
+    0.7986355100472928,
+    -0.6018150231520483
+  ],
+  "image_right_upright": [
+    1,
+    0,
+    0
+  ],
+  "image_down_upright": [
+    0,
+    -0.6018150231520483,
+    -0.7986355100472928
+  ],
+  "pitch_down_deg": 37,
+  "ground_intersection_y_mm": 146.59193468739903,
+  "resolution_px": [
+    1920,
+    1080
+  ],
+  "K_px": [
+    [
+      2368,
+      0,
+      960
+    ],
+    [
+      0,
+      2368,
+      540
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "fov_xy_deg": [
+    44.13579912482044,
+    25.69218169526581
+  ],
+  "distortion_coefficients": null,
+  "raw_to_upright": "rotate 180 degrees. Apply archived H to RAW pixels only.",
+  "assumptions": [
+    "Zero lateral offset, yaw and roll. Principal point at image centre.",
+    "38 mm is a simulation starting value from one crossing and photos. No timing correction or mechanical tolerance."
+  ]
+}
