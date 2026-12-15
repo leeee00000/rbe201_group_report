@@ -1,0 +1,1 @@
+run_id,software_ordinal,physical_station,candidate,confidence,basis,kind,triggered_at,result_at,delay_s,status,attempt,temperature_c,humidity_rh,qc,marker_event,checkpoint_event,pending_event,result_event,extra_pending,extra_terminal,all_events,message,elapsed_s,valid,x_m_approx,y_m_approx,used_in_map,key

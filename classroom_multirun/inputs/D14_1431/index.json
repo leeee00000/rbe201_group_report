@@ -1,0 +1,159 @@
+{
+  "run_id": "run_20261214_143106_048088_0c45d461",
+  "source_sha": "7911ba45fbc4843c2f8a2d62c65f68c278e79d8f",
+  "archive": "run_20261214_143106_048088_0c45d461/archive_index.json",
+  "sha256": "42c41d93223f4fc5e9d4132868f5757be961a3fea4a1695fee9983fc98956e1d",
+  "parts": [
+    {
+      "path": "archive.zip.part001",
+      "size": 720000,
+      "sha256": "135e0dde6c783e8468036e02d68c6599ffacae8326a1fd0889ae606cfc7a18da"
+    },
+    {
+      "path": "archive.zip.part002",
+      "size": 720000,
+      "sha256": "87b124359e1f56f79912f7607d5568f3e81270fb3fe47c0c1d5fc16acab20ed9"
+    },
+    {
+      "path": "archive.zip.part003",
+      "size": 720000,
+      "sha256": "901c3139db3aa576493b111e50f160f8c817d614f3c7b9660d98525b76f6b1cd"
+    },
+    {
+      "path": "archive.zip.part004",
+      "size": 720000,
+      "sha256": "237f34077b032f8bed50e5acbf8dfdd2e344579dd7831d10902e5126b216560e"
+    },
+    {
+      "path": "archive.zip.part005",
+      "size": 720000,
+      "sha256": "e41c2ff6f2c328e33ffca5743363fa96d280beb441904bc721d59cdec39de440"
+    },
+    {
+      "path": "archive.zip.part006",
+      "size": 682166,
+      "sha256": "45640027cf1aed0301636b67a2b76a10cd06e4057675ebb731369c91f2ffb84f"
+    }
+  ],
+  "events_sha256": "6c5dad57857227b8a2ef356ef53d75276d89ee83483d1ae7d26c5b9b6d089dff",
+  "observations_sha256": "0990dcfd4df39a9dcfea1ba83ad2966c0cf336aed49fbaa68ac85992f5a8bfee",
+  "manifest": {
+    "run_id": "run_20261214_143106_048088_0c45d461",
+    "state": "finished",
+    "started_at": "2026-12-14T14:31:06.049297+08:00",
+    "ended_at": "2026-12-14T14:32:40.631205+08:00",
+    "options": {
+      "mode": "vision",
+      "enable_dht": true,
+      "pwm_limit": 900,
+      "turn_pwm": 600,
+      "entry": {
+        "mode": "timed",
+        "seconds": 0.25,
+        "distance_mm": 0,
+        "pwm": 500,
+        "speed_mm_s": 0,
+        "anchor": "clear",
+        "approach_seconds": 2,
+        "acute_seconds": 0.2
+      },
+      "turn_timing": {
+        "on_ms": 300,
+        "off_ms": 300
+      },
+      "turn_timeouts": {
+        "normal_seconds": 30.0,
+        "acute_seconds": 30.0
+      },
+      "geometry": {
+        "wheelbase_mm": 75,
+        "sensor_to_axle_midpoint_mm": 143
+      },
+      "direction": "A",
+      "start_point": "A",
+      "backtrack_timing": {
+        "reverse_seconds": 0.7,
+        "forward_seconds": 0.7
+      },
+      "sweep_seconds": {
+        "normal": 3.6,
+        "acute": 5.4
+      }
+    },
+    "events": 3227,
+    "observations": 602,
+    "images": 222,
+    "image_policy": "2 fps plus kind/decision changes; every observation and event recorded",
+    "error": "",
+    "result": {
+      "return_code": 0,
+      "error": "",
+      "state": "stopped",
+      "telemetry": {
+        "marker_count": 12,
+        "sensors": {
+          "X1": 1,
+          "X2": 0,
+          "X3": 0,
+          "X4": 1
+        },
+        "mode": "PWM",
+        "message": "Black line is centered, fixed PWM straight driving",
+        "motor_pwm": {
+          "M1": 675,
+          "M2": 675,
+          "M3": 675,
+          "M4": 675
+        },
+        "follow_mode": "vision",
+        "dht_enabled": true,
+        "pwm_limit": 900,
+        "phase": "follow",
+        "turn_index": 0,
+        "next_turn": null,
+        "fault": null,
+        "vision_fresh": false,
+        "turn_execution": null,
+        "straight_control": {
+          "recenter_brake_seconds": 0.0,
+          "soft_confirm_seconds": 0.04,
+          "soft_confirm_samples": 3,
+          "soft_min_actual_pwm": 500,
+          "candidate_side": null,
+          "candidate_samples": 0
+        },
+        "visual_turn_phase": "follow",
+        "visual_turn_side": "left",
+        "visual_turn_kind": null,
+        "visual_turn_timeout_seconds": 30.0,
+        "visual_turn_timeouts": {
+          "normal_seconds": 30.0,
+          "acute_seconds": 30.0
+        },
+        "visual_decision": {
+          "phase": "follow",
+          "raw_kind": "straight",
+          "sensors": {
+            "X1": 1,
+            "X2": 0,
+            "X3": 0,
+            "X4": 1
+          },
+          "vision_fresh": true,
+          "ir_line": true,
+          "visual_straight": true,
+          "confirmed_side": null,
+          "confirmed_kind": null,
+          "turn_kind": null,
+          "turn_timeout_seconds": 30.0,
+          "reason": "红外循线，等待视觉确认弯向"
+        }
+      }
+    }
+  },
+  "clock_offset_range_s": 0.083,
+  "stop": [
+    8854
+  ],
+  "recovery_after_last_marker": null
+}

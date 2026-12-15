@@ -1,0 +1,72 @@
+% Standalone section for inclusion from the report root, after \begin{document}.
+% The original report template and other people's sections are unchanged.
+\section{Temperature and relative humidity mapping}
+\label{sec:hang-room}
+We reconstructed five classroom runs recorded on 14 and 15 December 2026
+(Table~\ref{tab:hang-qc}). A request was identified by its run, software ID
+and trigger timestamp. A retry counted once, at its final outcome. We kept
+finite successful pairs with relative humidity in the range 0--100\%.
+One of 177 requests timed out. This fraction describes sensor requests
+in selected runs. Route completion requires separate evidence.
+
+\begin{table}[htbp]
+\centering
+\caption{DHT11 outcomes in the five team archives. Times are UTC+8. The mapped column counts valid pairs with a supported trigger position.}
+\label{tab:hang-qc}
+\begin{tabular}{lrrrrr}
+\toprule
+Run & First read & Retry & Timeout & Valid/total & Mapped\\
+\midrule
+14 Dec 14:31 & 11 & 1 & 0 & 12/12 & 0\\
+14 Dec 14:34 & 28 & 3 & 0 & 31/31 & 31\\
+14 Dec 14:53 & 28 & 5 & 1 & 33/34 & 33\\
+15 Dec 14:42 & 48 & 2 & 0 & 50/50 & 48\\
+15 Dec 14:48 & 44 & 6 & 0 & 50/50 & 50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We aligned crossings to the team sketch using the acute left bend, the order
+of paired turns and camera frames. S18 was the second crossing after the
+second right-turn pair. At 14:34, software request 15 measured
+$16.0\,^{\circ}\mathrm{C}$ and 54\% RH there. Request 18 in that run
+belonged to S21. At 14:53 the S18 request timed out after 10.024\,s and
+remains missing. On 15 December, requests 19 and 18 measured
+$14.6\,^{\circ}\mathrm{C}$ at 52\% RH and $14.2\,^{\circ}\mathrm{C}$ at
+53\% RH respectively. The 14:31 start was uncertain, so we excluded that
+run from spatial comparisons. At 14:42 two triggers near the acute bend
+had no distinct planned stations. A visible crossing at S07 had no paired
+request. Treating all numeric IDs as station numbers would misplace S18.
+
+Figure~\ref{fig:hang-map} shows the run with all 34 tape positions and
+16 bends. Temperature changed from 14.2 to $14.1\,^{\circ}\mathrm{C}$
+along the route. All 50 readings reported 53\% RH. The small temperature
+step coincided with elapsed time, so a stable spatial gradient cannot be
+inferred from this pass. Positions denote triggers. A result could arrive
+after the vehicle moved, with the longest delay in this run reaching 4.10\,s.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{classroom_multirun/results/D15_1448/map.pdf}
+\caption{MATLAB maps from the team's 15 December 14:48 DHT11 log and approximate floor drawing. Grey regions have no estimate. Rings identify retries.}
+\label{fig:hang-map}
+\end{figure}
+
+We linearly interpolated within Delaunay triangles with all edges at most
+1.80\,m, allowing a diagonal across a 1.20\,m square while excluding a
+two-pitch gap. With the same observations and edge limit,
+Figure~\ref{fig:hang-bends} shows that admitting the 16 bend readings
+increased the interpolation area from 31.30 to 42.45\,m$^2$, a relative
+increase of 35.6\%. This represents 51.9\% of the approximate
+81.75\,m$^2$ drawing. Raising the limit to 1.85\,m admits triangles
+on the right and changes the area to 52.41\,m$^2$. This sensitivity
+makes a physical check of the right-hand distances a priority. A reverse
+pass with a stationary reference sensor would help separate time drift
+from spatial differences.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{classroom_multirun/results/D15_1448/bend_effect.pdf}
+\caption{Interpolation area with and without bend observations in the same 14:48 run. T01 marks the shallow bend and T02 the acute bend. Source data and MATLAB code are in the team's classroom\_multirun folder.}
+\label{fig:hang-bends}
+\end{figure}
