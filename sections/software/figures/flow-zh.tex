@@ -1,0 +1,14 @@
+% SW-FLOW
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\enspace$\longrightarrow$\enspace}c@{\enspace$\longrightarrow$\enspace}c@{}}
+\fbox{\parbox[c][3.6em][c]{.245\linewidth}{\centering 车载相机与\\四路红外探头}} &
+\fbox{\parbox[c][3.6em][c]{.245\linewidth}{\centering 板端纠偏与\\转弯控制}} &
+\fbox{\parbox[c][3.6em][c]{.245\linewidth}{\centering 串口驱动板与\\四个 TT 电机}} \\[6pt]
+\fbox{\parbox[c][3.6em][c]{.245\linewidth}{\centering 横标确认与\\本轮序号}} &
+\fbox{\parbox[c][3.6em][c]{.245\linewidth}{\centering DHT11 队列与\\带时间戳的读数}} &
+\fbox{\parbox[c][3.6em][c]{.245\linewidth}{\centering 网页显示与\\运行归档}}
+\end{tabular}
+\caption{上排为运动控制，下排为横标采集。箭头表示信号流向。根据本组板端程序与网页控制台源码绘制。}
+\label{sw-flow}
+\end{figure}
