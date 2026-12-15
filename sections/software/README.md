@@ -37,3 +37,9 @@ Windows 上使用 Tectonic 0.17.0+20260731（XeTeX 引擎）、原 report 类、
 ```
 
 本机无独立 xelatex、bibtex 命令。上述页数用 `tectonic --keep-logs preview.tex` 编译并以 `pdfinfo preview.pdf` 实测。标准环境可运行两次 `xelatex -halt-on-error preview.tex`。整稿含文献时按 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX 顺序编译 main。切回英文时使用原主入口。
+
+## 实车图像素材
+
+[选图说明与帧索引](figures/log-evidence/README.md) · [原图与标注对照](figures/log-evidence/contact-sheet.jpg) · [英文片段](figure-snippets/evidence-en.tex) · [中文片段](figure-snippets/evidence-zh.tex)
+
+正式拼接前按需选取单组。精简稿建议在 SW-SHAPE 后复制 F03 整块，双语临时试排各 3 页。原有四版正文保持不变。关键事件与代码节选见 [evidence](evidence/)。
