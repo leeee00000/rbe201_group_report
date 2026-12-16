@@ -1,0 +1,82 @@
+
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usetikzlibrary{arrows.meta}
+\setsansfont{Arial}
+\ifdefined\ChineseFlow
+  \usepackage{xeCJK}
+  \setCJKsansfont{Microsoft YaHei}
+  \newcommand{\bi}[2]{#2}
+\else
+  \newcommand{\bi}[2]{#1}
+\fi
+\definecolor{ink}{HTML}{183044}
+\definecolor{accent}{HTML}{116760}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,draw=ink,text=ink,
+ every node/.style={font=\sffamily\fontsize{10.5}{12.6}\selectfont,align=center,inner sep=1mm},
+ action/.style={draw=ink,fill=white,line width=.7pt,rounded corners=1mm,minimum height=13mm},
+ head/.style={action,fill=ink,text=white,minimum width=60mm},
+ verify/.style={action,fill=accent!8,draw=accent,minimum width=60mm,line width=1pt},
+ line/.style={line width=.83pt,rounded corners=1.4mm},
+ go/.style={line,-{Stealth[length=2.3mm,width=1.9mm]}},
+ back/.style={go,dash pattern=on 3pt off 2pt},
+ tag/.style={fill=white,inner sep=.75mm,font=\sffamily\fontsize{9.8}{11.3}\selectfont}]
+% Route selection
+\node[action,minimum width=47mm,minimum height=10mm] (start) at (90,6)
+ {\bfseries\bi{Line following}{正常巡线}};
+\node[action,minimum width=28mm,minimum height=10mm] (keep) at (164,6)
+ {\bi{Continue}{继续巡线}};
+\draw[go] (start.east) -- node[tag]{\bi{Stable, no turn}{稳定，无转弯}} (keep.west);
+\node[head] (turn) at (44,28)
+ {\bfseries\bi{Turn}{进入转弯}\\\bi{Scan for the exit}{扫描出口线}};
+\node[head] (straight) at (136,28)
+ {\bfseries\bi{Straight, all IR probes white}{直段红外全白}\\\bi{Reliable visual straight?}{视觉能可靠识别直线吗？}};
+\draw[line] (start.south) -- (90,16);
+\draw[go] (90,16) -| (turn.north);
+\draw[go] (90,16) -| (straight.north);
+% Turn. The bypass is the normal, centred path.
+\node[action,minimum width=54mm] (move) at (44,59)
+ {\bi{Stop and observe}{停车观察}\\\bi{Reverse, pause, advance}{后退、暂停、前移}};
+\node[verify] (exit) at (44,93)
+ {\bfseries\bi{Check while advancing}{前行确认}\\\bi{Hold the centred IR pattern}{保持红外居中}};
+\draw[go] (turn.south) -- node[tag]{\bi{No exit after sweep\\or alignment stalls}{扫线未见出口\\或已见出口但对正停滞}} (move.north);
+\draw[go] (turn.east) -- (85,28) |- (exit.east);
+\node[tag,rotate=90] at (85,59) {\bi{Exit found and centred}{已见出口且回中}};
+\draw[go] (move.south) -- node[tag]{\bi{Centred on exit}{重新对准出口}} (exit.north);
+\draw[back] (move.west) -- (10,59) |- (turn.west);
+\node[tag,rotate=90] at (10,44) {\bi{Rescan}{再扫线}};
+\draw[back] (exit.west) -- (3,93) |- (10,59);
+\node[tag,rotate=90] at (3,76) {\bi{Interrupted, retry}{中断后重新判断}};
+% Straight. Camera recovery permits another sweep at the round boundary.
+\node[action,minimum width=29mm] (sweep) at (108,59)
+ {\bi{Sweep left\\and right}{左右摆动\\寻找黑线}};
+\node[action,minimum width=36mm] (search) at (155,59)
+ {\bi{Stop and wait\\Bounded search\\back and forth}{停车等待\\仍丢线则限次\\前后搜索}};
+\draw[go] (116,34.5) -- (116,42) -| (sweep.north);
+\draw[go] (155,34.5) -- (search.north);
+\node[tag] at (108,46.8) {\bi{Yes}{可靠}};
+\node[tag] at (155,46.8) {\bi{No}{不可靠}};
+\draw[go] (122.5,56) -- node[above,inner sep=.6mm,font=\sffamily\fontsize{9}{10}\selectfont]{\bi{Lost}{失效}} (137,56);
+\draw[back] (137,62) -- (130,62) -- (130,73) -| (119,65.5);
+\node[tag] at (125,78.5) {\bi{Vision returns in wait\\or at round limit}{等待中或轮次用尽时\\视觉恢复}};
+\node[verify] (check) at (136,93)
+ {\bfseries\bi{Check at rest}{停车确认}\\\bi{Verify sustained IR contact}{确认红外持续见线}};
+\draw[go] (99,65.5) -- (99,83) -| (112,86.5);
+\draw[go] (155,65.5) -- node[tag]{\bi{Centred}{回中}} (155,86.5);
+\node[tag] at (99,71) {\bi{IR hit}{触黑}};
+\draw[back] (check.east) -- (178.5,93) |- (straight.east);
+\node[tag,rotate=90] at (178.5,58) {\bi{Unstable, reassess}{未稳定，重新判断}};
+% Shared outcome and stop rules
+\node[verify,minimum width=55mm,minimum height=10mm] (follow) at (90,112)
+ {\bfseries\bi{Resume line following}{恢复正常巡线}};
+\draw[go] (exit.south) |- node[tag,pos=.74]{\bi{Stable}{稳定}} (follow.west);
+\draw[go] (check.south) |- node[tag,pos=.74]{\bi{Stable}{稳定}} (follow.east);
+\draw[ink!50] (0,122) -- (181,122);
+\node[action,draw=ink,line width=1.3pt,minimum width=22mm,minimum height=10mm] (fail) at (90,132) {\bfseries\bi{STOP}{停车退出}};
+\node (left) at (34,132) {\bi{Turn recovery exhausted\\without alignment}{转弯超时后的搜索轮次用尽\\仍未对准出口}};
+\node (right) at (146,132) {\bi{Fore/aft timeout or rounds spent\\without visual support or IR lock}{直段换位超时，或轮次用尽时\\视觉与红外均未恢复}};
+\draw[go] (left.east) -- (fail.west);
+\draw[go] (right.west) -- (fail.east);
+\end{tikzpicture}
+\end{document}

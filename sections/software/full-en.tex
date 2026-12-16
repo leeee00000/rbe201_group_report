@@ -12,7 +12,7 @@
 % SW-ARCH
 \subsubsection{System and field results}\label{sw-architecture}
 
-The robot followed a serpentine tape course in a classroom. It had to cross sampling marks without turning and take the exit at the end of each run of tape. Two clips show it leaving a right angle and an acute bend on the correct branches. In a separate trial, the robot returned temperature and humidity for all 34 marker IDs and 16 additional bend IDs. The route order and timestamps allow the mapping team to match readings to the course.
+The robot followed a serpentine tape course in a classroom. It had to cross sampling marks without turning and take the exit at the end of each run of tape. Two clips show normal right-angle and acute turns. A third shows a short repositioning manoeuvre at a right angle before tracking resumes. In a separate trial, the robot returned temperature and humidity for all 34 marker IDs and 16 additional bend IDs. The route order and timestamps allow the mapping team to match readings to the course.
 
 % SW-FIELD
 In Figure~\ref{sw-track}, the short links between adjacent straights lie beyond the outer rows of markers. Before launch, the operator selects the start and direction, limits motor output and enables sampling in the browser.
@@ -275,6 +275,7 @@ Block A prevents a distant sighting from starting the timer early. Block B requi
 
 \swKeepIntro
 % SW-RECOVERY / SW-ADJUST / SW-LOSS
+\subsubsection{Robustness Enhancement and Line Recovery}\label{sw-robust}
 \input{sections/software/full-assets/recovery-en}
 
 \swKeepIntro

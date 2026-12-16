@@ -1,11 +1,30 @@
 % SW-RECOVERY
-\textbf{Why move when the exit is hard to capture?} A pivot sweeps the front probes over much the same arc each time. If it only grazes the tape, turning again may give another brief contact. Moving the chassis shifts the centre of the sweep so the probes can cross the exit elsewhere. Uneven tape and raised edges on the course made sustained contact worth checking.
+
+In the two preceding turns, the probes crossed the exit and the robot centred itself before driving away. During testing, repeated pivots sometimes missed the exit or merely grazed it with an outer probe. A pivot retraces much the same arc. Moving a short distance back and forth shifts that arc so the probes can cross the tape elsewhere.
+
+We also saw brief losses on straights. Tape thickness varied, some edges lifted, and lighting and foot traffic changed during testing. Figure~\ref{sw-flowchart} shows how we handled these interruptions. During a turn the controller checks progress towards alignment. On a straight, if all probes read white, it first checks whether the camera can still guide the search.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.985\linewidth]{sections/software/full-assets/control-en.pdf}
+\caption{Team control logic. Stalled alignment and loss of both signals can each cause fore-and-aft motion. Dashed arrows show retries or reassessment. Stop conditions appear below.}\label{sw-flowchart}
+\end{figure}
+
+\textbf{Two checks for stability.} After detecting an exit, the car advances with both outer probes on white and at least one inner probe on black. It must hold this pattern for 220~ms. An interruption restarts the timer. After losing both signals on a straight, the car instead brakes when centred and checks for 40~ms at rest.
+
+For visual guidance the image must be at most 0.6~s old and show a visible straight classified with confidence of at least 0.70.
+
+The logic comes from the team's archived controller. The settings below come from a logged trial on 14 December. Its manifest did not identify the deployed revision, and the settings in the video are unknown.
+
+\swKeepIntro
+
+\textbf{Motion at the corner.} Despite camera motion, the tape corner in Figure~\ref{sw-search} shows a brief fore-and-aft adjustment before the car aligns and drives away.
 
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{.29\linewidth}\centering
 \includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-102.jpg}\par
-\small\textcolor{teal!75!black}{\textbf{1}}\enspace Oblique\hfill 3.40~s
+\small\textcolor{teal!75!black}{\textbf{1}}\enspace At an angle\hfill 3.40~s
 \end{minipage}\quad%
 \begin{minipage}[t]{.29\linewidth}\centering
 \includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-186.jpg}\par
@@ -13,7 +32,7 @@
 \end{minipage}\quad%
 \begin{minipage}[t]{.29\linewidth}\centering
 \includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-237.jpg}\par
-\small\textcolor{teal!75!black}{\textbf{3}}\enspace Approach\hfill 7.90~s
+\small\textcolor{teal!75!black}{\textbf{3}}\enspace Advance\hfill 7.90~s
 \end{minipage}\par\medskip
 \begin{minipage}[t]{.29\linewidth}\centering
 \includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-306.jpg}\par
@@ -23,12 +42,12 @@
 \includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-384.jpg}\par
 \small\textcolor{teal!75!black}{\textbf{5}}\enspace Depart\hfill 12.80~s
 \end{minipage}
-\caption{Team video V03, seconds from the start. Compare the rear wheels with the incoming strip at the bend as the camera moves.}\label{sw-search}
+\caption{Team video. Compare the rear wheels with the incoming tape. Times are from clip start.}\label{sw-search}
 \end{figure}
 
-Figure~\ref{sw-search} shows brief fore-and-aft motion while the car is oblique to the exit. It then straightens and drives away along the tape. No log could be synchronised with V03. We cannot tell whether the car lost the line or a raised edge affected this turn.
+Without synchronised telemetry, the clip cannot tell us whether all probes read white, which branch ran or whether a raised tape edge contributed.
 
-\textbf{During a turn.} In a separate right-turn trial, opposite wheel commands alternated with braking (300~ms each). A pause does not reverse the car. With no exit, repositioning began after 3.6~s of powered sweep on ordinary bends or 5.4~s on acute bends. After contact, stalled alignment triggered the same move after two full cycles with IR contact or one without (Fig.~\ref{sw-reposition}).
+\textbf{When does the car reposition?} During a pivot, opposite wheel commands alternated with braking (300~ms each). A pause does not reverse the car. The first sweep allowed 3.6~s of powered motion on ordinary bends and 5.4~s on acute bends. After exit detection, the controller checks for stalled alignment over two full cycles with IR contact or one without. A missed exit or a stall triggers repositioning (Figure~\ref{sw-reposition}).
 
 \begin{figure}[H]
 \centering
@@ -47,38 +66,47 @@ Figure~\ref{sw-search} shows brief fore-and-aft motion while the car is oblique 
 \swrow{1150}{\hspace*{2.1em}self.repositioning = \swkey{True}}
 \end{minipage}}
 \end{minipage}
-\caption{Team source, field\_vision.py. The preceding sweep check and ensuing search call are omitted. Line 1148 wraps.}\label{sw-reposition}
+\caption{Team code. The preceding sweep check and ensuing search call are omitted. Line 1148 wraps.}\label{sw-reposition}
 \end{figure}
 
-With these settings the car pauses for 0.20~s, reverses for 0.70~s, pauses for 0.20~s, advances for 0.70~s and observes for 0.25~s. Both sides receive the same command, limited to 500 in magnitude. A cue can prompt an arc, and centring starts a forward check. Otherwise sweeping resumes. At 30~s of elapsed turn time, a separate two-round search begins. Failure to centre stops the car.
+The car stops for 0.20~s, reverses for 0.70~s, pauses for 0.20~s, advances for 0.70~s and observes for 0.25~s. A cue can prompt an arc or a forward check. With no exit it rescans for four cycles. After 30~s of elapsed turn time, two final search rounds are available before the car stops.
+
+\swKeepIntro
 
 % SW-ADJUST
-\textbf{A logged right turn.} Three probes still saw black when the controller reported stalled alignment (Table~\ref{sw-adjust}). The right outer probe was still on tape even when the camera reported a straight. Both outer probes had to read white and at least one inner probe black for 220~ms while advancing. Any interruption reset the timer.
+
+\textbf{Why reverse with three probes on black?} Table~\ref{sw-adjust} records a separate right turn. The four IR digits read from left to right, X1 to X4, with 0 for black and 1 for white. The initial 1000 shows that the right outer probe was still on the tape. The controller had detected the exit, but alignment had stalled. This triggered the stop and repositioning sequence.
 
 \begin{table}[H]
-\caption{Right turn F05, 14 December. Time from the trigger. IR runs from X1 to X4, with 0 for black.}\label{sw-adjust}
+\caption{Team right-turn log, 14 December. Time is measured from the trigger. PWM values are motor commands.}\label{sw-adjust}
 \centering
-\begin{tabularx}{\linewidth}{@{}rllX@{}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}rlX@{}}
 \toprule
-Elapsed & IR & Vision & Controller record\\
+Elapsed & IR & State or command\\
 \midrule
-0.000~s & 1000 & None & Alignment stalled, stop to observe\\
-1.084~s & 1000 & Straight & Reverse, all four PWM commands $-500$\\
-2.342~s & 1000 & None & Advance, all four PWM commands $+500$\\
-4.761~s & 1001 & Straight & Alignment confirmed, resume following\\
+0.000~s & 1000 & Alignment stalled (\texttt{exit\_stalled}), stop to observe\\
+1.084~s & 1000 & Reverse, all four PWM commands $-500$\\
+2.342~s & 1000 & Advance, all four PWM commands $+500$\\
+4.761~s & 1001 & Alignment confirmed, resume tracking\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The probes briefly centred several times during the reverse phase. Each time, the controller tried driving forward to confirm the exit, then resumed the search when contact shifted. The 4.761~s interval includes observation and steering corrections. All 11 telemetry samples over the next 2.2~s showed following and a visual straight, although the IR pattern varied. This supports short-term tracking in this trial only.
+During the reverse phase, several brief changes from 1000 to 1001 started a forward check. In one check the right outer probe touched black again after 200~ms, just 20~ms short of the required interval. The controller resumed reversing.
+
+The 4.761~s interval includes observation, steering corrections and confirmation. All 11 telemetry samples over the next 2.2~s showed tracking and a visual straight, although the IR readings varied. This supports short-term recovery only. It cannot establish a course-wide success rate, time saved or distance travelled without intervention.
 
 % SW-LOSS
-\textbf{Loss during normal following.} With all probes white, a reliable visual straight guides a side-to-side sweep. Without either signal, the car stops for 0.5~s before searching fore and aft. Under these settings the search allows two rounds within 6~s. After two rounds, a reliable straight allows sweeping to resume. A timeout or continued loss stops the car. After dual loss, the controller checks centring at rest for 40~ms. In F04 both signals vanished again just 0.161~s after reacquisition.  The camera reported no straight line throughout the sequence in Figure~\ref{sw-loss}.
+
+\textbf{Loss on a straight.} With all probes white, a reliable visual straight guides a side-to-side sweep. IR contact prompts a check at rest. If neither signal is available, the car waits 0.5~s. Renewed vision during this wait permits a sweep. Otherwise a fore-and-aft search starts. Vision alone cannot interrupt an active search. After two rounds the car can sweep again if vision has recovered. Otherwise it stops. Reaching the 6~s fore-and-aft limit also stops the car.
+
+In a different sequence, both signals disappeared again just 0.161~s after the IR check passed. The camera detected no straight throughout Figure~\ref{sw-loss}. A hit indicates contact, and confirmation covers only a short interval. Sustained tracking requires later observations.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=.74\linewidth]{sections/software/figures/log-evidence/composites/F04.jpg}
-\caption{Brief IR contact in a separate search. Team onboard images F04, 14 December. Times are relative to the first frame.}\label{sw-loss}
+\caption{Brief IR contact in a separate search. Team onboard images, 14 December. Times are relative to the first frame.}\label{sw-loss}
 \end{figure}
 
-To judge recovery we checked subsequent tracking. To locate a bend reading we must also distinguish the start of the turn, confirmed alignment and the sensor reply. The car can move between them.
+Pauses and retries take time but give the probes another chance to cross the tape. Search limits prevent repeated fruitless manoeuvres. The car can move between the start of a turn, alignment and the sensor reply. For bend sampling we therefore distinguish where the request was triggered from when the reading arrived.
