@@ -19,11 +19,16 @@ if ~any(A.used_in_map)
     grid(ax,'on'); xlabel(ax,'Software ordinal'); ylabel(ax,'Candidate S number');
     return
 end
+% At 155 mm print width, leave the date and method to the LaTeX caption.
+paper=B.key=="D15_1448";
+if paper, fig.Position=[30 25 915 625]; end
 tl=tiledlayout(fig,1,2,'TileSpacing','compact','Padding','compact');
-title(tl,"Classroom temperature and humidity    |    "+B.label+" UTC+8",'FontSize',18,'Color',navy);
-subtitle(tl,{sprintf('%d valid / %d requests   ·   %d mapped tape readings   ·   %d mapped bend readings   ·   %.1f m² shaded (%.1f%% of drawing)', ...
-    B.valid,B.requests,B.mapped_tape,B.mapped_turn,B.area_m2,B.area_pct), ...
-    'Trigger positions are approximate. Grey areas have no estimate. E and F mark the planned start and finish.'},'FontSize',11);
+if ~paper
+    title(tl,"Classroom temperature and humidity    |    "+B.label+" UTC+8",'FontSize',18,'Color',navy);
+    subtitle(tl,{sprintf('%d valid / %d requests   ·   %d mapped tape readings   ·   %d mapped bend readings   ·   %.1f m² shaded (%.1f%% of drawing)', ...
+        B.valid,B.requests,B.mapped_tape,B.mapped_turn,B.area_m2,B.area_pct), ...
+        'Trigger positions are approximate. Grey areas have no estimate. E and F mark the planned start and finish.'},'FontSize',11);
+end
 p=[A.x_m_approx A.y_m_approx];
 for k=1:2
     ax=nexttile(tl); hold(ax,'on');
@@ -41,9 +46,14 @@ for k=1:2
     paint(ax,f,p,z,pal,lim);
     colormap(ax,pal); clim(ax,lim);
     cb=colorbar(ax,'eastoutside'); cb.Ticks=ticks; cb.FontSize=9;
-    title(ax,label,'Color',navy,'FontSize',14);
-    span=z(A.used_in_map);
-    subtitle(ax,sprintf('Mapped values   %.1f to %.1f',min(span),max(span)),'FontSize',10);
+    if paper
+        cb.FontSize=13;
+        title(ax,label,'Color',navy,'FontSize',16,'FontWeight','bold');
+    else
+        title(ax,label,'Color',navy,'FontSize',14);
+        span=z(A.used_in_map);
+        subtitle(ax,sprintf('Mapped values   %.1f to %.1f',min(span),max(span)),'FontSize',10);
+    end
     r=G.path;
     h0=plot(ax,r(:,1),r(:,2),'-','Color',[.26 .32 .36],'LineWidth',1.05);
     for j=3:2:17
@@ -64,19 +74,45 @@ for k=1:2
         text(ax,G.S(7,1),-.35,'S07 gap','Color',red,'HorizontalAlignment','center','FontWeight','bold','FontSize',9);
     end
     i=find(A.physical_station=="S18",1);
-    if ~isempty(i)
+    if paper
+        for name=["S18","S19"]
+            q=find(A.physical_station==name);
+            text(ax,p(q,1),p(q,2)+.44,name,'FontWeight','bold','FontSize',12, ...
+                'Color',navy,'HorizontalAlignment','center');
+        end
+        text(ax,-.67,-.17,'O','Color',navy,'FontSize',13,'FontWeight','bold');
+        text(ax,-.68,8.35,'U','Color',navy,'FontSize',13,'FontWeight','bold');
+        text(ax,6.50,.05,'P','Color',navy,'FontSize',13,'FontWeight','bold');
+    elseif ~isempty(i)
         c=navy; if ~A.valid(i), c=red; end
         text(ax,p(i,1),p(i,2)+.36,'S18','FontWeight','bold','BackgroundColor','w','Margin',1,'Color',c,'HorizontalAlignment','center');
     end
-    text(ax,r(1,1)-.05,r(1,2)-.24,'E','FontWeight','bold','Color',teal);
-    text(ax,r(end,1)+.12,r(end,2)-.11,'F','FontWeight','bold','Color',navy);
+    if paper
+        text(ax,-.34,-1.48,'E','FontSize',13,'FontWeight','bold','Color',teal);
+        text(ax,2.88,8.11,'F','FontSize',13,'FontWeight','bold','Color',navy);
+    else
+        text(ax,r(1,1)-.05,r(1,2)-.24,'E','FontWeight','bold','Color',teal);
+        text(ax,r(end,1)+.12,r(end,2)-.11,'F','FontWeight','bold','Color',navy);
+    end
     axis(ax,'equal');
     set(ax,'XLim',[-1.65 7.8],'YLim',[-2.4 9.58],'XTick',-1:7,'YTick',-2:9, ...
         'GridAlpha',.095,'Layer','top','FontSize',10,'TickDir','out','Box','off','XColor',navy,'YColor',navy);
-    grid(ax,'on'); xlabel(ax,'x from O towards P (m)'); ylabel(ax,'y from O towards U (m)');
+    grid(ax,'on');
+    if paper
+        set(ax,'FontSize',13,'XTick',0:2:6,'YTick',-2:2:8,'GridAlpha',.19);
+        xlabel(ax,'x (m)'); ylabel(ax,'y (m)');
+    else
+        xlabel(ax,'x from O towards P (m)'); ylabel(ax,'y from O towards U (m)');
+    end
 end
-lg=legend(ax,[h0 h1 h2 h3 h4],{'Planned route','Tape trigger','Bend trigger','Retry ring','Timeout'}, ...
-    'Orientation','horizontal','Box','off','FontSize',11);
+if paper
+    blank=patch(ax,NaN,NaN,[.928 .949 .963],'EdgeColor',[.21 .42 .46]);
+    lg=legend(ax,[h0 h1 h2 h3 blank],{'Route','Crossing','Bend','Retry','No estimate'}, ...
+        'Orientation','horizontal','Box','off','FontSize',13);
+else
+    lg=legend(ax,[h0 h1 h2 h3 h4],{'Planned route','Tape trigger','Bend trigger','Retry ring','Timeout'}, ...
+        'Orientation','horizontal','Box','off','FontSize',11);
+end
 lg.Layout.Tile='south';
 end
 

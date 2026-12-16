@@ -1,72 +1,135 @@
-% Standalone section for inclusion from the report root, after \begin{document}.
-% The original report template and other people's sections are unchanged.
-\section{Temperature and relative humidity mapping}
+% Include once in Testing, Mapping and Results. The review copy uses the same labels.
+\section{Indoor Temperature and Relative Humidity Mapping}
 \label{sec:hang-room}
-We reconstructed five classroom runs recorded on 14 and 15 December 2026
-(Table~\ref{tab:hang-qc}). A request was identified by its run, software ID
-and trigger timestamp. A retry counted once, at its final outcome. We kept
-finite successful pairs with relative humidity in the range 0--100\%.
-One of 177 requests timed out. This fraction describes sensor requests
-in selected runs. Route completion requires separate evidence.
 
-\begin{table}[htbp]
+The robot originally sampled at 34 tape crossings, leaving the outer turns poorly
+covered. How much of that gap could we close by sampling at the bends?
+On 15 December, adding 16 bend readings to the 14:48 run extended the area
+we could interpolate from 31.30 to 42.45~m$^2$. Most of the gain came along the left
+edge of the route. Across the whole pass, temperature changed by just $0.1\,^{\circ}\mathrm{C}$
+and all 50 readings gave 53\% relative humidity (RH).
+
+\subsection{From sensor requests to usable observations}
+
+Table~\ref{tab:hang-qc} separates a request, a valid temperature--RH pair and a pair
+with a known station. For each run, we matched the pending and final DHT11 events
+by software ID and trigger timestamp. Retries and identical duplicate events counted
+once. We rejected incomplete or conflicting records, failures, non-finite values
+(NaN or Inf), RH outside 0--100\% and missing or negative delays. Gaps remained NaN. The logs record retries but lack a sensor freshness flag. Equal values
+alone cannot distinguish a fresh reading from a cached one.
+
+\begin{table}[H]
 \centering
-\caption{DHT11 outcomes in the five team archives. Times are UTC+8. The mapped column counts valid pairs with a supported trigger position.}
+\caption{DHT11 outcomes in five selected runs from the team's event logs, December 2026
+(UTC+8). First and retry count successful requests. Mapped pairs also passed the position check.}
 \label{tab:hang-qc}
-\begin{tabular}{lrrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Run & First read & Retry & Timeout & Valid/total & Mapped\\
+Run start & First & Retry & Timeout & Valid / requested & Mapped \\
 \midrule
-14 Dec 14:31 & 11 & 1 & 0 & 12/12 & 0\\
-14 Dec 14:34 & 28 & 3 & 0 & 31/31 & 31\\
-14 Dec 14:53 & 28 & 5 & 1 & 33/34 & 33\\
-15 Dec 14:42 & 48 & 2 & 0 & 50/50 & 48\\
-15 Dec 14:48 & 44 & 6 & 0 & 50/50 & 50\\
+14 Dec 14:31 & 11 & 1 & 0 & 12/12 & 0 \\
+14 Dec 14:34 & 28 & 3 & 0 & 31/31 & 31 \\
+14 Dec 14:53 & 28 & 5 & 1 & 33/34 & 33 \\
+15 Dec 14:42 & 48 & 2 & 0 & 50/50 & 48 \\
+15 Dec 14:48 & 44 & 6 & 0 & 50/50 & 50 \\
+\midrule
+\textbf{Total} & \textbf{159} & \textbf{17} & \textbf{1} & \textbf{176/177} & \textbf{162} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
-We aligned crossings to the team sketch using the acute left bend, the order
-of paired turns and camera frames. S18 was the second crossing after the
-second right-turn pair. At 14:34, software request 15 measured
-$16.0\,^{\circ}\mathrm{C}$ and 54\% RH there. Request 18 in that run
-belonged to S21. At 14:53 the S18 request timed out after 10.024\,s and
-remains missing. On 15 December, requests 19 and 18 measured
-$14.6\,^{\circ}\mathrm{C}$ at 52\% RH and $14.2\,^{\circ}\mathrm{C}$ at
-53\% RH respectively. The 14:31 start was uncertain, so we excluded that
-run from spatial comparisons. At 14:42 two triggers near the acute bend
-had no distinct planned stations. A visible crossing at S07 had no paired
-request. Treating all numeric IDs as station numbers would misplace S18.
+Of the 176 valid pairs, 14 supported timing analysis only. We could not establish
+where the first run began, so all 12 of its pairs lacked positions. Two extra triggers near the acute bend at 14:42 on 15 December could not
+be assigned distinct stations. In that run the camera also showed a crossing at S07
+without a request. The 162 mapped pairs include repeat visits, so we mapped each
+run separately. The request counts do not measure autonomous route completion.
 
-Figure~\ref{fig:hang-map} shows the run with all 34 tape positions and
-16 bends. Temperature changed from 14.2 to $14.1\,^{\circ}\mathrm{C}$
-along the route. All 50 readings reported 53\% RH. The small temperature
-step coincided with elapsed time, so a stable spatial gradient cannot be
-inferred from this pass. Positions denote triggers. A result could arrive
-after the vehicle moved, with the longest delay in this run reaching 4.10\,s.
+Numeric IDs follow request order within a run. On 14 December at 14:34 the
+first crossing was S04. Request \#15 therefore recorded S18
+($16.0\,^{\circ}\mathrm{C}$, 54\% RH), while \#18 recorded S21. In the 14:53 run
+the S18 request timed out after 10.024~s. We left that gap open even though other
+runs had valid S18 readings.
 
-\begin{figure}[htbp]
+\subsection{Registering triggers on the classroom plan}
+
+The start setting A corresponds to E on the team's plan. A--D are room corners
+and F is the planned finish. We linked a crossing request to a navigation marker
+only for a unique match on number within $\pm0.5$~s. We aligned the crossing sequence (S01--S34) to the
+acute left turn and seven pairs of subsequent turns, checking ambiguous events
+against camera frames. The shallow bend between S01 and S02 anchors T01.
+In the 14:48 run each T02--T16 trigger fell between turn entry and recentring.
+Only this run had valid pairs at all 50 stations, so we used it for the map.
+
+\ifdefined\HangPreviewBreak\HangPreviewBreak\fi
+At 76.085 pixels per metre, we set O as the origin, $x$ along OP and $y$
+towards U. The team marked ED, PC, UA and VB as measured offsets of 1.10, 1.22, 1.22 and 1.33~m respectively. The root mean square difference
+between the reconstructed offsets and these labels was 4.88~cm, with the largest
+difference at PC (7.1~cm). This checks the drawing scale. The wall outline and
+its area remain approximate.
+
+We assigned each reading to its trigger position. Planned vertices approximate
+the probe positions at bends, which depend on mounting offset and turn timing.
+The robot could also move while waiting for a result. The longest valid delay was
+4.101~s at T02 in this run and 6.154~s at S15 in the 14:42 run. Without a synchronised trajectory
+we cannot convert either delay to a distance.
+
+\subsection{What the readings show}
+
+The temperature changed halfway along the route, as the robot moved right
+across Figure~\ref{fig:hang-map}. The first 26 readings through S18
+(14:51:15.080) were $14.2\,^{\circ}\mathrm{C}$. The last 24, starting at S19
+(14:51:18.780), were $14.1\,^{\circ}\mathrm{C}$. The RH panel shows the same
+reported 53\% at every station.
+
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.96\linewidth]{classroom_multirun/results/D15_1448/map.pdf}
-\caption{MATLAB maps from the team's 15 December 14:48 DHT11 log and approximate floor drawing. Grey regions have no estimate. Rings identify retries.}
+\includegraphics[width=\linewidth]{classroom_multirun/results/D15_1448/map.pdf}
+\caption{Temperature and RH from the team's 15 December 2026, 14:48 run (UTC+8).
+MATLAB shading shows linear interpolation within accepted triangles on the team plan.
+Circles and squares mark observations. Rings identify successful retries.}
 \label{fig:hang-map}
 \end{figure}
 
-We linearly interpolated within Delaunay triangles with all edges at most
-1.80\,m, allowing a diagonal across a 1.20\,m square while excluding a
-two-pitch gap. With the same observations and edge limit,
-Figure~\ref{fig:hang-bends} shows that admitting the 16 bend readings
-increased the interpolation area from 31.30 to 42.45\,m$^2$, a relative
-increase of 35.6\%. This represents 51.9\% of the approximate
-81.75\,m$^2$ drawing. Raising the limit to 1.85\,m admits triangles
-on the right and changes the area to 52.41\,m$^2$. This sensitivity
-makes a physical check of the right-hand distances a priority. A reverse
-pass with a stationary reference sensor would help separate time drift
-from spatial differences.
+Time and position changed together. At the 33 crossings common to both
+15 December runs, mean temperature fell by $0.60\,^{\circ}\mathrm{C}$ and mean RH rose by
+1.36 percentage points between passes. The change in mean temperature exceeds the entire
+temperature range in the map. A single pass cannot establish a persistent gradient
+or rule out humidity differences too small to change the reported value.
 
-\begin{figure}[htbp]
+\ifdefined\HangPreviewBreak\HangPreviewBreak\fi
+\subsection{How much area did the bends add?}
+
+We used MATLAB to triangulate the valid positions by the Delaunay method.
+A triangle contributed its area only if all three edges were at most 1.80~m.
+This admits the 1.70~m diagonal of a 1.20~m square while excluding a link across
+two full spacings. We interpolated linearly inside these triangles and left the
+rest grey. Figure~\ref{fig:hang-bends} repeats this calculation on the same run
+with the bend readings first withheld and then restored.
+
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.96\linewidth]{classroom_multirun/results/D15_1448/bend_effect.pdf}
-\caption{Interpolation area with and without bend observations in the same 14:48 run. T01 marks the shallow bend and T02 the acute bend. Source data and MATLAB code are in the team's classroom\_multirun folder.}
+\includegraphics[width=\linewidth]{classroom_multirun/results/D15_1448/bend_effect.pdf}
+\caption{Sampling plans compared in MATLAB using the team's 15 December 2026,
+14:48 observations (UTC+8). Both panels use the same drawing and 1.80~m edge
+limit. Shading covers accepted triangles. Percentages use the drawn area of 81.75~m$^2$.}
 \label{fig:hang-bends}
 \end{figure}
+
+The added 11.15~m$^2$ represents a 35.6\% increase. The supported share rose
+from 38.3\% to 51.9\%, a gain of 13.6 percentage points. The new triangles
+span the strip from $x=0$ to about 1.20~m and part of the sloping approach to P.
+
+
+The right strip remains grey despite the bend readings. Its width is about 1.38~m
+from the last crossing column to the turns.
+With a 1.20~m row spacing, the diagonal is about 1.83~m. Raising the limit to
+1.85~m admits those triangles and gives 52.41~m$^2$. We retained 1.80~m because the
+right-hand gap still needs to be measured on site. The added area tells us where
+interpolation is possible. It cannot establish better accuracy, a longer route or
+lower energy use.
+
+
+To test the pattern, we would repeat the route in both directions with a stationary
+reference sensor logging at the same times. A spatial effect should recur at the same
+stations after subtracting the reference. A step that follows elapsed time and moves
+to different stations on reversal would instead suggest drift.
