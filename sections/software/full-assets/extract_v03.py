@@ -38,19 +38,18 @@ with av.open(str(src)) as video:
         path = out / f'V03-{n:03d}.jpg'
         im = frame.to_image().crop((x, y, x+960, y+900))
         im.resize((512, 480), Image.Resampling.LANCZOS).save(path, quality=92, subsampling=0)
-        rows.append(['V03', n, frame.pts, str(frame.time_base), f'{float(frame.pts*frame.time_base):.2f}',
-                     x, y, 960, 900, zh, en, path.relative_to(HERE.parent).as_posix(),
-                     hashlib.sha256(path.read_bytes()).hexdigest()])
+        rows.append(['V03-right-angle-recovery.mp4', hashlib.sha256(blob).hexdigest(),
+                     n, f'{float(frame.pts*frame.time_base):.6f}', x, y, 960, 900, path.name])
     assert n + 1 == 429 and len(rows) == len(shots)
-# Retain any other clips already in the same index. Refuse a schema mismatch.
-header = ['clip','frame_zero','pts','time_base','seconds','left','top','width','height','zh','en','file','sha256']
+header = 'source sha256 frame0 pts_s x y width height file'.split()
 index = HERE / 'frames.csv'
 other = []
 if index.exists():
     with index.open(encoding='utf-8-sig', newline='') as f:
         reader = csv.reader(f)
         if next(reader, []) != header:
-            raise ValueError('Different frames.csv schema. Merge V03 rows by field name.')
-        other = [row for row in reader if row and row[0] != 'V03']
-with index.open('w', encoding='utf-8', newline='') as f:
+            raise ValueError('Unexpected index columns')
+        other = [row for row in reader if row and not row[0].startswith('V03-')]
+with index.with_suffix('.tmp').open('w', encoding='utf-8', newline='') as f:
     csv.writer(f, lineterminator='\n').writerows([header, *other, *rows])
+index.with_suffix('.tmp').replace(index)

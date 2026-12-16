@@ -1,329 +1,356 @@
 % SW-TITLE
+% Prefer a break if the introduction and its illustration would separate.
+\providecommand{\swKeepIntro}{%
+  \par\begingroup
+  \dimen0=17\baselineskip
+  \vskip 0pt plus \dimen0\penalty-100
+  \vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+  \vskip-\dimen0\vskip0pt
+  \endgroup}
 \subsection{Autonomous Line Following and Environmental Sampling}\label{sw-system}
 
 % SW-ARCH
-\subsubsection{Final Software Architecture and Integration}\label{sw-architecture}
+\subsubsection{System and field results}\label{sw-architecture}
+
+The robot followed a serpentine tape course in a classroom. It had to cross sampling marks without turning and take the exit at the end of each run of tape. Two clips show it leaving a right angle and an acute bend on the correct branches. In a separate trial, the robot returned temperature and humidity for all 34 marker IDs and 16 additional bend IDs. The route order and timestamps allow the mapping team to match readings to the course.
 
 % SW-FIELD
-The robot must cross a sampling stripe without turning, yet follow a lateral arm at a corner. Figure~\ref{sw-track} shows both features and the gaps between the outer turns and the original sampling rows.
+In Figure~\ref{sw-track}, the short links between adjacent straights lie beyond the outer rows of markers. Before launch, the operator selects the start and direction, limits motor output and enables sampling in the browser.
 
 \begin{figure}[!htb]
 \centering
-\begin{minipage}[c]{0.63\linewidth}\centering
+\begin{minipage}[c]{0.64\linewidth}\centering
 \includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/track.jpg}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.33\linewidth}\centering
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.274\linewidth}\centering
 \includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/basic.jpg}
 \end{minipage}
-\caption{Course and run settings (H01). Team photograph H03, cropped with shadows lifted and highlights compressed.}\label{sw-track}
+\caption{The tape course and launch settings. Team photograph cropped and tone-adjusted, with a mobile console capture.}\label{sw-track}
 \end{figure}
 
-% SW-START
-We choose the start, direction, sampling option and motor limits in the browser. On launch the onboard follower takes over the motor board, infrared (IR) probes and DHT11 (Fig.~\ref{sw-flow}).
+% SW-FLOW
+At launch the console releases the motor board, infrared (IR) inputs and DHT11 interface to the onboard process. Figure~\ref{sw-flow} shows how one route decision serves both motion and sampling.
 
-% SW-FIG
-\input{sections/software/figures/flow-en}
+\begin{figure}[!htb]
+\centering
+\begin{tabular}{@{}c@{\enspace$\longrightarrow$\enspace}c@{\enspace$\longrightarrow$\enspace}c@{}}
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Web settings,\\camera and IR}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Onboard tracking\\and turn decisions}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Serial driver and\\four motors}} \\
+\multicolumn{3}{c}{$\downarrow$} \\
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Marker and\\bend IDs}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Event-driven\\DHT11 queue}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Web results and\\timestamped log}}
+\end{tabular}
+\caption{Motion decisions trigger sampling. Results are logged separately. Based on team software and field records.}\label{sw-flow}
+\end{figure}
 
-% SW-CONTROL
-The camera identifies upcoming turns. Four IR probes measure tape position, and their weighted mean error determines the left and right pulse-width modulation (PWM) commands. Each side drives two TT motors. Steering uses tape feedback but the motors run open loop, with no measured speed or distance.
+The camera previews the shape ahead. Four downward-facing probes locate tape under the chassis. Motor updates continue while the sensor request waits, so a reading may arrive after the robot has moved on.
+
+\swKeepIntro
+% SW-ITER
+\subsubsection{Drive checks and line following}\label{sw-validation}
 
 % SW-CONSOLE
-The console (Fig.~\ref{sw-console}) separates manual setup from tracking. Steering continues between browser updates. Operators can monitor telemetry or stop the car.
-
-\begin{figure}[!htb]
-\centering
-\IfFileExists{sections/software/figures/field-console/desktop-overview.png}{\includegraphics[width=.95\linewidth,height=.25\textheight,keepaspectratio]{sections/software/figures/field-console/desktop-overview.png}\caption{Team desktop console and operating modes.}}{\includegraphics[width=0.45\linewidth]{sections/software/figures/field-console/derived/status.jpg}\hfill%
-\includegraphics[width=0.51\linewidth]{sections/software/figures/field-console/derived/nav.jpg}\caption{Device status and mode selection. Team mobile console H01, cropped.}}\label{sw-console}
-\end{figure}
-
-% SW-ITER
-\subsubsection{Development Iterations and Field Validation}\label{sw-validation}
-
-% SW-BENCH
-We scheduled sensor reads and motor updates first, then added live diagnostics.
-
-% SW-BOARD
-We checked the left pair (M3/M4) and right pair (M1/M2) separately by jogging the car before automatic operation. The board starts with zero output.
-
-% SW-CHECK-IO
-In Fig.~\ref{sw-io} the M2 editor reads 3600, but the car is stopped and all four last commands are zero. The four white inputs (1) let us check probe polarity independently.
-
-\begin{figure}[!htb]
-\centering
-\begin{minipage}[c]{0.38\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ready.jpg}\par\smallskip
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ir.jpg}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.435\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/pwm.jpg}
-\end{minipage}
-\caption{Manual checks at rest. Device status and probe inputs are shown alongside the PWM editor and command history (H06).}\label{sw-io}
-\end{figure}
-
-% SW-STRAIGHT
-On straights we removed the repeated 80~ms braking after mild corrections. Three observations on the same side over at least 40~ms are now required before a small steering adjustment.
-
-% SW-WEB
-On 7 December (092115) the web preview froze while the board logged 271 distinct frames. We separated image and position updates and displayed frame age.
-
-% SW-CAMERA
-We saved a straight strip as the reference. In Fig.~\ref{sw-camera} the red curve joins its row centres and blue dots mark the current tape centres. Frame 27576 was 0.22~s old. Its straight classification had confidence 0.75 and the median offset was 5.8 pixels. Pixels do not measure ground distance. The idle diagnostic alone cannot establish line loss during travel.
+The console separates manual checks from automatic operation (Figure~\ref{sw-console}). Manual mode lets the operator test one output at a time. In automatic mode the operator can monitor telemetry or stop the vehicle. Steering continues onboard between browser updates.
 
 \begin{figure}[!htb]
 \centering
 \begin{minipage}[c]{0.4\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/calibrate.jpg}\par\smallskip
-\IfFileExists{sections/software/figures/field-console/video-sensor-logs.png}{\includegraphics[width=\linewidth,height=.17\textheight,keepaspectratio]{sections/software/figures/field-console/video-sensor-logs.png}}{\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/decision.jpg}}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.37\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/live.jpg}
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/status.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.46\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/nav.jpg}
 \end{minipage}
-\IfFileExists{sections/software/figures/field-console/video-sensor-logs.png}{\caption{Reference, video and sensor logs and live view. Separate team captures.}}{\caption{Reference and idle diagnostics (H01) beside a live straight-line view (H02). The captures were taken separately.}}\label{sw-camera}
+\caption{Device status and operating modes on the team’s mobile console.}\label{sw-console}
 \end{figure}
 
-% SW-MARKER
-Recent camera evidence allows immediate acceptance of four black IR inputs at a stripe. Without it the controller requires 40~ms of continuous contact.
-
-% SW-LATCH
-The archived controller suppresses unconfirmed triggers for 0.45~s after observing a bend. The latch releases after 0.10~s clear of the pattern with no visual confirmation.
-
-% SW-TEST
-The two-marker test (Fig.~\ref{sw-test}) isolates counting and release before field use. At 50~Hz we require 40~ms of all-black input and 100~ms out of that pattern. The icon represents a segment.
+% SW-BOARD
+\textbf{From command to wheel motion.} All four outputs start at zero. We pulsed M3 and M4 on the left and checked M1 and M2 on the right before using a difference between sides to steer. Figure~\ref{sw-io} shows why we checked the command history alongside the editor and the probe inputs.
 
 \begin{figure}[!htb]
 \centering
-\begin{minipage}[c]{0.345\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/test.jpg}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.47\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/log-evidence/composites/F01.jpg}
+\begin{minipage}[c]{0.34\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ready.jpg}\par\smallskip
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ir.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.41\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/pwm.jpg}
 \end{minipage}
-\caption{Two-marker test before starting (H07, 0/2) and four camera classifications (F01, 14 Dec 2026, 14:34:21 (458fff70)). Left column of F01 shows oriented images, right column the original overlays.}\label{sw-test}
+\caption{At rest the M2 editor shows 3600 while all four last commands are zero. Team manual test console.}\label{sw-io}
+\end{figure}
+
+% SW-STRAIGHT
+All four probes read 1 over white flooring and switch to 0 over black tape. On a straight, the controller averages the lateral weights of the active probes and reduces pulse-width modulation (PWM) on the side nearest the tape. Each side drives two TT motors. The probes close the steering loop, but the open-loop drive supplies no wheel speed from which to infer distance.
+
+Small deviations used to provoke repeated braking. We removed the 80~ms brake after each small correction and required at least three samples on the same side over 40~ms before correcting. This filters brief fluctuations but leaves a separate question. Does the tape continue ahead?
+
+\swKeepIntro
+% SW-CAMERA
+\textbf{Straight-line reference.} With the chassis aligned on straight tape, we saved the tape centre in each sampled image row. The live view compares new detections with those centres (Figure~\ref{sw-camera}).
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.295\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/calibrate.jpg}\par\smallskip
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/decision.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.30\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/live.jpg}
+\end{minipage}
+\caption{Reference setup and idle diagnostics at left, live tracking at right. Separate team console captures.}\label{sw-camera}
+\end{figure}
+
+The red reference joins the saved centres. Blue dots show detections. The frame age is 0.22~s. Converting the median offset of 5.8 pixels to distance requires calibration. The idle warning at left does not indicate loss of tape in motion.
+
+% SW-TEST
+\textbf{Counting a crossing once.} We isolated the counter on a two-marker course, then compared two transverse features in the onboard images (Figure~\ref{sw-test}).
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.255\linewidth}\centering
+\includegraphics[width=1\linewidth,trim=0 920 0 0,clip]{sections/software/figures/field-console/derived/test.jpg}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 360 0 615,clip]{sections/software/figures/field-console/derived/test.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.42\linewidth}\centering
+\includegraphics[width=1\linewidth,trim=0 556 0 278,clip]{sections/software/figures/log-evidence/composites/F01.jpg}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 0 0 834,clip]{sections/software/figures/log-evidence/composites/F01.jpg}
+\end{minipage}
+\caption{Two-marker tool before launch. Right, a bend above a crossing, each paired with its overlay. Team console and onboard images, 14 December.}\label{sw-test}
 \end{figure}
 
 % SW-CROSS
-In row d of Fig.~\ref{sw-test} the line continues past the stripe. Four black inputs advanced the count to one (8972--8975). During the right turn in row b, 0000 left the count at five (10095, 10148 and 10213).
+The idle count is 0/2. At 50~Hz the tool counts after 40~ms of all-black input and rearms 100~ms after it clears. At lower right the line crosses the bar and the count reached one. At upper right all probes also saw black at the elbow, yet the count stayed at five.
 
+With a recent visual match, all-black input counts immediately. A bend detection suppresses unconfirmed triggers for 0.45~s. Pivot timing is a separate decision.
+
+\swKeepIntro
 % SW-TURN-ENTRY
-\textbf{Choosing where to turn.} On 2 December (171430) a 0.50~s advance after visual recognition ended with the probes still mainly over the incoming tape. The car pivoted at 17:16:13.025. At 17:16:29.465 it reported alignment, yet the observer saw it return along the original line. Extending the pivot would not identify the correct exit.
+\subsubsection{Turning onto the exit line}\label{sw-turns}
 
-% SW-HISTORY
-Using the first two agreeing frames as a timing reference made the pivot depend on how far ahead the camera could recognise the turn. We added a second option anchored to probe clearance.
-
-% SW-REPLAY
-On replay, the revised logic was still approaching at the old cutoff. Replay could verify the timing change but could not predict the resulting physical trajectory.
-
-% SW-SHAPE
-The camera sees a lateral arm at a right angle. At a V, both arms may appear before the probes reach the tip (Fig.~\ref{sw-acute}). Two distinct frames within 0.6~s must agree on direction with confidence of at least 0.70 each. For a distant V we approach the merge first. A clearer view can still reclassify an L as a V on the same side.
+In an early right turn the robot advanced for 0.50~s and pivoted with the probes still largely over the incoming tape. The controller reported alignment, yet the robot drove back along its approach. We therefore separated the decision to pivot from the test for a valid exit. Figure~\ref{sw-acute} illustrates the ambiguity.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.435\linewidth]{sections/software/figures/field-console/derived/top.jpg}\hfill%
-\includegraphics[width=0.435\linewidth]{sections/software/figures/field-console/derived/side.jpg}
-\caption{Two views of the vehicle at a V (team photographs H04 and H05). These views are independent of the onboard sequence.}\label{sw-acute}
+\begin{minipage}[c]{0.229\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/top.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.229\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/side.jpg}
+\end{minipage}
+\caption{Two tape branches from above and the forward probe position from the side. Static team photographs.}\label{sw-acute}
 \end{figure}
-
-% SW-REVOKE
-Before rotation, a fresh image showing a through stripe can cancel a pending turn.
-
-% SW-ANCHOR
-On 14 December at 14:34, the timer started after 40~ms of all-white input or a 2~s approach limit. At PWM 500 the advance lasted 0.25~s for ordinary bends and 0.20~s for acute bends. Separate settings shift each pivot independently. Rotation used PWM 600, alternating 300~ms on and 300~ms off.
-
-
 
 % SW-RIGHT
-At the ordinary right turn in Fig.~\ref{sw-right} the tape left the field of view. The timed advance began at 14:34:57.200 and the pivot at 14:34:57.461. IR contact was logged before the camera returned a straight classification (events 10195 and 10214).
+\textbf{Right angle.} The camera sees beyond the probes. Starting a timer at first sight would move the pivot whenever detection range changed. In Figure~\ref{sw-field-right} the nose reaches the elbow and swings towards the left of the image. The vertical approach is behind the rear wheels in the last frame.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=1\linewidth]{sections/software/figures/log-evidence/composites/F02.jpg}
-\caption{Right turn, F02. Team log 14 Dec 2026, 14:34:21 (458fff70). Frame numbers and elapsed seconds from the first image.}\label{sw-right}
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-1.jpg}\par
+\textcolor{teal!75!black}{\textbf{1}}\enspace Approach\hfill 0.27~s
+\end{minipage}\qquad%
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-2.jpg}\par
+\textcolor{teal!75!black}{\textbf{2}}\enspace Pivot\hfill 2.50~s
+\end{minipage}\par\medskip
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-3.jpg}\par
+\textcolor{teal!75!black}{\textbf{3}}\enspace Nose over exit\hfill 4.13~s
+\end{minipage}\qquad%
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-4.jpg}\par
+\textcolor{teal!75!black}{\textbf{4}}\enspace Departure\hfill 7.13~s
+\end{minipage}
+\caption{The robot leaves the elbow along the tape to image left. Team video, seconds from clip start.}\label{sw-field-right}
 \end{figure}
+
+In a separate rightward turn the line ended at a side exit. All-black input did not count a marker. Timing the advance from probe clearance placed the pivot closer to the elbow.
+
+\swKeepIntro
+\input{sections/software/full-assets/corrections-en}%
+\swRightObservation
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.71\linewidth]{sections/software/figures/log-evidence/composites/F02.jpg}
+\caption{Tape leaves view and returns. Team onboard right turn, 14 December. Seconds from first panel.}\label{sw-right}
+\end{figure}
+
+The right outer probe found tape before the camera classified a straight. As contact moved inwards the robot drove forward to check alignment.
 
 % SW-V-RUN
-Fig.~\ref{sw-v-run} shows the V in frame 9600. Event 9122 kept the car approaching. The advance began at 14:34:30.701 and the pivot at 14:34:30.924. An outer probe touched the exit at 14:34:34.641. Alignment was confirmed only at 14:34:36.820.
+\textbf{Acute bend.} In Figure~\ref{sw-field-acute} the vehicle approaches the tip on the upper branch and swings its nose around the junction. In the last panel the nose follows the lower diagonal to the right. The upper branch is visible behind it, ruling out a return along the approach in this clip.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
 \centering
-\includegraphics[width=1\linewidth]{sections/software/figures/log-evidence/composites/F03.jpg}
-\caption{Acute left turn, F03. Team log 14 Dec 2026, 14:34:21 (458fff70). Times in seconds from frame 9600.}\label{sw-v-run}
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-1.jpg}\par
+\textcolor{teal!75!black}{\textbf{1}}\enspace Approach\hfill 0.00~s
+\end{minipage}\qquad%
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-2.jpg}\par
+\textcolor{teal!75!black}{\textbf{2}}\enspace Pivot at tip\hfill 3.03~s
+\end{minipage}\par\medskip
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-3.jpg}\par
+\textcolor{teal!75!black}{\textbf{3}}\enspace Facing lower leg\hfill 6.93~s
+\end{minipage}\qquad%
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-4.jpg}\par
+\textcolor{teal!75!black}{\textbf{4}}\enspace Departure\hfill 9.30~s
+\end{minipage}
+\caption{The robot takes the lower leg of the V and clears the tip. Team video, seconds from clip start.}\label{sw-field-acute}
 \end{figure}
+
+In another trial the camera saw both legs while the probes were still on the approach (Figure~\ref{sw-v-run}). The robot kept tracking towards the tip. A clearer view of a same-side apex before pivoting can still switch the controller to acute timing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{sections/software/figures/log-evidence/composites/F03.jpg}
+\caption{From a split V to one line. Team onboard left turn, 14 December. Seconds from first panel.}\label{sw-v-run}
+\end{figure}
+
+\swKeepIntro
+% SW-TRACE
+In Table~\ref{sw-trace} the first centred pattern lasted just 38~ms before the right edge went black. After an arc correction the probes held centre for 220~ms.
+
+\begin{table}[!htb]
+\caption{Exit checks at the acute bend. Team log, 14 December, board time (UTC+8). Zero denotes black.}\label{sw-trace}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Time & X1--X4 & Response\\
+\midrule
+14:34:34.641 & 0111 & Left edge touches tape. Continue turning.\\
+14:34:35.244 & 1001 & Drive forward to check alignment.\\
+14:34:35.282 & 1000 & Right edge goes black. Cancel confirmation.\\
+14:34:36.600 & 1001 & Restart the alignment timer.\\
+14:34:36.820 & 1001 & Resume line following.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SW-ANCHOR
+\textbf{Timing the two manoeuvres.} Two frames within 0.6~s must agree on direction, each with confidence of at least 0.70. A new image showing a through-line at a bar can cancel the pivot before it starts.
+
+On 14 December, 40~ms of continuous white across the array started the advance timer. A 2.0~s approach limit bounded the wait. At PWM 500 the robot advanced for 0.25~s at a right angle or 0.20~s at an acute bend. Separate durations allow independent placement of the pivot at an elbow or tip. Both pivots used PWM 600 with 300~ms on and 300~ms off.
 
 % SW-EXIT
-\textbf{Finding the exit.} On an ordinary bend we can switch from pivot to arc as the tape reaches an inner probe. A V can span both outer probes without an all-white gap. We turn through the merge, track which edge clears and curve back if the tape passes the centre.
-
-% SW-CONFIRM
-Both outer probes must see white and at least one inner probe black while advancing for 0.22~s. If alignment stalls we reposition, stopping if recovery fails. Lighting changes and nearby pedestrians limited comparisons between trials.
-
-% SW-TRACE
-In Table~\ref{sw-trace}, 1001 started confirmation. Right outer contact interrupted it 38~ms later. The final check lasted 220~ms. Frame 9752 supports subsequent tracking but cannot identify the physical exit.
-
-\begin{table}[!htbp]
-\caption{Selected acute-turn events, 14 December 2026. Team log 458fff70, local time, IR ordered X1 to X4 (0 = black).}\label{sw-trace}
-\begin{tabularx}{\linewidth}{@{}lllX@{}}
-\toprule
-Event & Time & IR & Controller action\\
-\midrule
-9130 & 14:34:29.603 & 1001 & Approach with acute left locked\\
-9202 & 14:34:30.701 & 1111 & Start advance after clearance\\
-9214 & 14:34:30.924 & 1111 & Pivot left\\
-9259 & 14:34:34.641 & 0111 & Outer contact, continue turning\\
-9272 & 14:34:35.244 & 1001 & Drive forward to check alignment\\
-9274 & 14:34:35.282 & 1000 & Resume arc correction\\
-9302 & 14:34:36.600 & 1001 & Restart confirmation\\
-9307 & 14:34:36.820 & 1001 & Return to following\\
-\bottomrule
-\end{tabularx}
-\end{table}
+At an elbow the exit sweeps in from one side. A tight V can cover both outer probes with no white gap. The controller tracks which edge clears first and arcs towards the exit. In either case, after exit detection, both edges must stay white and at least one inner probe black during forward motion (Figure~\ref{sw-logic}).
 
 % SW-CODE
-The two excerpts in Fig.~\ref{sw-logic} explain the timing gates. The first starts timing the advance on sustained clearance or approach timeout. The second runs after an exit is detected and the probes are centred. The caller resets the timer on any interruption.
-
-\begin{figure}[!htb]
+\begin{figure}[H]
+\centering
 \begin{minipage}{\linewidth}
-\begin{verbatim}
-if self.entry_clear_at is not None and \
-   now - self.entry_clear_at >= \
-   RECOVERY_IR_CONFIRM_SECONDS - 1e-9:
-    self.advance_at = now
-    self.entry_trigger = 'clear'
-elif now - self.at >= approach_limit:
-    self.advance_at = now
-    self.entry_trigger = 'approach_limit'
-
-
-# confirm_exit (excerpt)
-robot.drive_pwm(command, command)
-if now - self.center_since < .22 - 1e-9:
-    # ... diagnostic message omitted
-    return self.decision['reason']
-self.reset_backtrack()
-self.phase = 'follow'
-\end{verbatim}
+\def\swkey#1{\textcolor{blue!55!black}{\textbf{#1}}}
+\def\swstr#1{\textcolor{teal!70!black}{#1}}
+\def\swrow#1#2{\noindent\makebox[4em][r]{\color{black!60}#1\quad}\strut#2\par}
+\textbf{A\quad Start the advance timer after clearance}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{984}{\swkey{if} self.entry\_clear\_at \swkey{is not None and} \textbackslash}
+\swrow{}{\hspace*{1.575em}now - self.entry\_clear\_at >= \textbackslash}
+\swrow{}{\hspace*{1.575em}RECOVERY\_IR\_CONFIRM\_SECONDS - 1e-9:}
+\swrow{985}{\hspace*{2.1em}self.advance\_at = now}
+\swrow{986}{\hspace*{2.1em}self.entry\_trigger = \swstr{'clear'}}
+\swrow{987}{\swkey{elif} now - self.at >= approach\_limit:}
+\swrow{988}{\hspace*{2.1em}self.advance\_at = now}
+\swrow{989}{\hspace*{2.1em}self.entry\_trigger = \swstr{'approach\_limit'}}
+\end{minipage}}\par\medskip
+\textbf{B\quad Verify alignment while driving forward}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{1061}{robot.drive\_pwm(command, command)}
+\swrow{1062}{\swkey{if} now - self.center\_since < .22 - 1e-9:}
+\swrow{1063}{\hspace*{2.1em}\textcolor{black!60}{\# ... diagnostic update omitted}}
+\swrow{1064}{\hspace*{2.1em}\swkey{return} self.decision[\swstr{'reason'}]}
+\swrow{1065}{self.reset\_backtrack()}
+\swrow{1066}{self.phase = \swstr{'follow'}}
+\end{minipage}}
 \end{minipage}
-\caption{Team source, field\_vision.py (680c150d), lines 984--989 and 1061--1066. Extracts reindented and wrapped. The deployed hash was not recorded.}\label{sw-logic}
+\caption{Team code excerpts with original line numbers. Long condition wrapped. Diagnostics and surrounding code omitted.}\label{sw-logic}
 \end{figure}
 
-% SW-RECOVERY
-Figure~\ref{sw-search} separates powered sweep limits (3.6~s ordinary, 5.4~s acute) from the 30~s elapsed turn limit. The first controls when to reposition after a missed exit, the second when to enter recovery. Reverse and forward searches each used 0.7~s.
+Block A prevents a distant sighting from starting the timer early. Block B requires 0.22~s of alignment. The caller restarts the check after any interruption.
 
-\begin{figure}[!htb]
-\centering
-\begin{minipage}[c]{0.318\linewidth}\centering
-\IfFileExists{sections/software/figures/field-console/turn-trials.png}{\includegraphics[width=\linewidth,height=.17\textheight,keepaspectratio]{sections/software/figures/field-console/turn-trials.png}}{\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/entry.jpg}}
+\swKeepIntro
+% SW-RECOVERY / SW-ADJUST / SW-LOSS
+\input{sections/software/full-assets/recovery-en}
 
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.318\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/pulse.jpg}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.318\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/search.jpg}
-\end{minipage}
-\caption[H01]{\IfFileExists{sections/software/figures/field-console/turn-trials.png}{Turn trials. }{Timed advance. }Repositioning and turn controls (H01). Sweep time counts powered motion only.}\label{sw-search}
-\end{figure}
-
-% SW-ADJUST
-In another right turn, the camera reported a straight while the tape was still near the edge (Fig.~\ref{sw-adjust}). Both sides received PWM $-500$ at event 17451 and $+500$ at 17522. The controller finally reported alignment at 14:38:23.936. This illustrates repositioning within a run.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/log-evidence/composites/F05.jpg}
-\caption{Edge contact and repositioning, F05. Team log 458fff70, seconds from frame 13718.}\label{sw-adjust}
-\end{figure}
-
-% SW-LOSS
-The opposite mismatch occurred in Fig.~\ref{sw-loss}. The robot reversed while both sources had lost the line. At 14:38:39.196 the IR controller resumed following (18103), but both sources again lost the line 0.161~s later (18113). A single recovery message would overstate the result.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/log-evidence/composites/F04.jpg}
-\caption{Temporary IR contact with no visual classification of tape. F04, team log 458fff70, seconds from frame 14040.}\label{sw-loss}
-\end{figure}
-
-% SW-DHT
-\textbf{Missing readings.} We checked counts, requests and timestamps separately. A missed stripe creates no request. A pending read can still succeed, and a stale page may hide a completed result.
-
-% SW-QUEUE
-The archived queue prioritises first attempts, spacing reads by at least 2~s. Two retries are available within 10~s. Neither can restore a missed trigger.
-
-% SW-CHECK
-A reply must match the active attempt. A late pending update cannot overwrite a terminal value.
-
-% SW-LOG
-The ZIP retains settings, events and observations so that the web display can be checked against the board record.
-
-% SW-OUTCOME
-% TODO[Q1]
-\textbf{Field results.} The team achieved automatic tracking and sampling across the course. Table~\ref{sw-results} describes one earlier marker-only run, \texttt{run\_20261214\_143421\_381801\_458fff70}. The 15 alignment events occurred within that single trial.
-
-% SW-RESULTS-TABLE
-\begin{table}[htbp]
-\caption{Turn events and DHT11 results for the selected field run on 14 December 2026.}
-\label{sw-results}
-\centering
-\begin{tabularx}{\linewidth}{@{}lXl@{}}
-\toprule
-Measure & Breakdown & Result\\
-\midrule
-Recentring events & 8 ordinary right, 6 ordinary left, 1 acute left & 15 events\\
-Valid readings & 28 on attempt one, 3 on attempt two & 31 pairs\\
-Temperature & Range across retained pairs & 15.8--16.1~$^{\circ}$C\\
-Relative humidity & Range across retained pairs & 54.0--55.0\,\% RH\\
-\bottomrule
-\end{tabularx}
-\par\smallskip
-\parbox{\linewidth}{Source: team field note 09 and the valid DHT11 CSV for the run identified in the text. Counts refer to events or records within one run.}
-\end{table}
-
-% SW-DELAY
-For each ordinal we kept one terminal success, excluding cached and pending values. First-attempt results took 82--213~ms. Ordinals 21, 22 and 26 each took 2.093~s including a retry. We retained both timestamps and left missing values blank.
-
-% SW-MAP
-% TODO[Q2]
-The car started beyond the configured start A. The first reading cannot be assigned to P01 without confirming the actual start, direction and revisits.
-
-% SW-HANDOFF
-For mapping we retain the run, sequence and event IDs. The display icon cannot locate a delayed sample.
-
+\swKeepIntro
 % SW-EXPAND
-On the morning of 15 December we extended sampling to turns. The 34 transverse markers left gaps at the edges of the course. The new console keeps the crossing count separate from the list of readings. It displays marker ordinals 1--34 as P01--P34 and inserts T01--T16 at changes of direction.
+\subsubsection{Sampling at markers and bends}\label{sw-sampling}
+
+The original plan sampled on four rows. In the left panel of Figure~\ref{sw-route}, neither end of the course has a trigger between leaving the outermost marker row and returning on the next leg. The revised plan retains the same route and adds bend IDs along both ends and near the start.
 
 % SW-SVG
-In Fig.~\ref{sw-route} circles indicate stripes and diamonds indicate turn samples. Cyan marks the current segment. Turn states use purple for upcoming, amber for reading, green for success, red for error and grey for skipped or disabled. The display returned to the start with 34/34 crossings retained. Correcting the displayed segment sends no driving command. The screenshot cannot establish the final vehicle position.
-
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
-\begin{minipage}[c]{0.60\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/map.jpg}\par\smallskip
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/legend.jpg}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.315\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/segment.jpg}\par\smallskip
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/correct.jpg}
+\begin{minipage}[c]{0.46\linewidth}\centering
+\textbf{Markers only}\quad 34 P\par\smallskip
+\includegraphics[width=\linewidth]{sections/software/full-assets/plan1.pdf}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.46\linewidth}\centering
+\textbf{With bends}\quad 34 P + 16 T\par\smallskip
+\includegraphics[width=\linewidth]{sections/software/full-assets/plan2.pdf}
 \end{minipage}
-\caption{Route estimate, marker progress and display correction. Team console H01, cropped and rearranged.}\label{sw-route}
-\end{figure}
-
-% SW-POINTS
-For \texttt{run\_20261215\_144858\_297041\_0a780535}, Fig.~\ref{sw-points} shows 50/50 successful readings with zero errors and none pending. We matched 50 pending events to 50 successful terminal records by identifier. Each of the 34 marker and 16 turn identifiers appears once among the successes. P28, T13, T14 and P29 occur in that order.
-
-\begin{figure}[H]
-\centering
-\begin{minipage}[c]{0.38\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/readings.jpg}
-\end{minipage}\hfill%
-\begin{minipage}[c]{0.38\linewidth}\centering
-\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/history.jpg}
-\end{minipage}
-\caption{P and T readings and the matching ZIP download in H01. Team run 0a780535, 15 December 2026.}\label{sw-points}
+\caption{Blue circles mark crossings and orange diamonds mark added bends. Team MATLAB schematics use one layout and the 15 December ID sequence to compare plans. Positions are schematic.}\label{sw-route}
 \end{figure}
 
 % SW-TRIGGER
-T01 was logged during following at the shallow bend between P01 and P02. For T02--T16, the logged turn began 0--2~ms after the trigger timestamp. We verified the extension from the developer’s account and this run, as the archived code predates the change.
+Along the lower edge, P28 used to be followed directly by P29. T13 and T14 now request readings as the robot leaves one leg and turns into the next. At the upper edge, T03 and T04 fill the gap between P08 and P09. Mapping can thus draw on observations associated with the return links instead of relying solely on adjacent straights.
+
+On 15 December, the shallow kink T01 between P01 and P02 triggered during line following. The other 15 bend requests were logged within 0--2~ms of the corresponding pivot events. This close timing applies only to the requests. A sensor reply could arrive considerably later.
+
+% SW-QUEUE
+\textbf{Missing readings and retries.} A missed marker creates no request to retry. Once a request exists, a blank cell may reflect a pending read, an invalid reply or a stale display. The queue retains the original ID and matches replies to the current attempt so that a late pending update cannot overwrite success.
+
+The archived implementation issues one DHT11 command at a time, at least 2~s apart. First attempts at new sites take priority. An invalid reply permits two more attempts within a 10~s deadline. Table~\ref{sw-results} separates course progress, requested IDs and final responses.
+
+% SW-RESULTS-TABLE
+\begin{table}[!htb]
+\caption{Team trial on 15 December. Progress, sampling IDs and returned values are counted separately.}\label{sw-results}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Measure & Result & Basis\\
+\midrule
+Markers passed & 34/34 & Marker events against plan, excluding bends\\
+Requested IDs & 34 P + 16 T & 50 distinct IDs in route order\\
+Successful replies & 50/50 & One final success per request, including retries\\
+Temperature and RH & 14.1--14.2~$^{\circ}$C, 53.0\,\% RH & Final readings only. All recorded RH values agree.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SW-OUTCOME
+Reaching 34 confirms that the program counted the planned number of marker passages. Each bend generated a separate request without advancing that count. To establish data completeness we checked the final status of every request. The deployed revision was unrecorded, so bend timing is based on events from this trial.
+
+\swKeepIntro
+% SW-POINTS
+The results in Figure~\ref{sw-points} include P28, T13, T14 and P29. Matching IDs and trigger times in the archive pairs each of the 50 pending requests with one final success. Five readings succeeded on the second attempt. T02 took three attempts.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.317\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/readings.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.317\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/history.jpg}
+\end{minipage}
+\caption{The results list reports 50 successes alongside the corresponding run archive. Team console, 15 December.}\label{sw-points}
+\end{figure}
 
 % SW-LATENCY
-The shortest interval between consecutive results was 2.000~s. Five successes were marked as second attempts and T02 as a third. T02 was triggered at 14:49:21.056 and returned at 14:49:25.157, 4.101~s after triggering. The car could have moved during that time. Extra sampling opportunities at turns do not establish 50 distinct physical sites or a percentage gain in coverage.
+T02 triggered at 14:49:21.056 and returned at 14:49:25.157. In those 4.101~s the robot could have travelled away from the tip. Plotting the value exactly at the trigger icon would hide this uncertainty.
 
 % SW-LIMITS
-% TODO[Q3]
-The manual stop on 14 December and the stop request on 15 December do not establish remote driving. Both manifests lack a code hash. We excluded the separate 14 December 14:53 mapping dataset. Selected runs cannot establish overall reliability.
+\subsubsection{Validation and limits}\label{sw-limits}
+
+All three clips show the car driving away along the exit tape. Independent onboard evidence explains comparable turns, with no common time base for frame matching. The team stopped the robot manually on 14 December. A stop request was logged on 15 December. Remote steering and the extent of uninterrupted autonomous travel in the clips remain unverified. These cases cannot establish a full-course autonomy rate.
+
+\swInterpolationResult
+
+% SW-HANDOFF
+The MATLAB input retains run ID, order, site ID, source events, trigger and result times, temperature and humidity. Registration requires the actual start and direction, flags for delays and gaps for missing values. The earlier map of 14 December used a separate dataset.
+
+\noindent See \nolinkurl{full-assets/sources.md} in the software section for sources and methods.
