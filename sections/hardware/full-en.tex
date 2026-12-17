@@ -1,0 +1,13 @@
+\subsection{Hardware and Electrical Integration}\label{hw-integration}
+
+A USB reply confirms that the driver logic has power. To diagnose a stationary wheel, we must also check the motor supply in Figure~\ref{hw-wiring}. Pack A feeds the RDK X5 through a 5~V converter and USB-C. The RDK supplies the driver's logic over USB. Pack B supplies the switched 12~V motor input at the driver's green terminal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.985\linewidth]{sections/hardware/wiring-en.pdf}
+\caption{Vehicle wiring from the team's \texttt{01\_hardware\_pinouts.md}, wiring confirmation and chassis photos, following the RDK laboratory manual (pp.~2--5). P numbers are physical pins. Crossings without dots are separate. The IR supply is 5~V. Its tap and the signal high level remain unverified.}\label{hw-wiring}
+\end{figure}
+
+The four comparators report black as 0 and white as 1. A lifted probe can also read 0, so we interpret the bits at running height. The camera supplies a view ahead over CSI-2. I2C sets its registers. The DHT11 uses a separate data line on pin 37, where the reader checks each 40-bit frame before accepting a sample.
+
+Our two-wire TT motors lack encoders. At start-up, \texttt{line\_follower.py} requires acknowledgement of \texttt{\$mtype:4\#} before sending open-loop PWM commands in M1--M4 order. In the team's 23 November jog test (lab log, entry~6), \texttt{0,0,600,600} turned the vehicle right. We corrected the earlier mapping by assigning M3 and M4 to the left wheels. The test established direction, leaving loaded speed unmeasured.
