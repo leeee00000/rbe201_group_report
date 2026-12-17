@@ -8,9 +8,9 @@ tl=tiledlayout(fig,1,2,'TileSpacing','compact','Padding','compact');
 ink=[.035 .164 .234]; sea=[.004 .39 .35]; red=[.69 .085 .14];
 if ~paper
     title(tl,"How bend readings change the map    |    "+B.label+" UTC+8",'FontSize',18,'Color',ink);
-    subtitle(tl,{sprintf('Same run, same 1.80 m edge limit   ·   Adding %d bend readings increases the area by %.2f m² (%.1f%% relative).', ...
-        B.mapped_turn,B.area_m2-B.tape_area_m2,100*(B.area_m2/B.tape_area_m2-1)), ...
-        'Shading shows the interpolation area. The right-hand strip remains outside the limit despite the measured corners.'},'FontSize',11);
+    subtitle(tl,{sprintf('Same run, same %.2f m edge limit   ·   Adding %d bend readings increases the area by %.2f m² (%.1f%% relative).', ...
+        G.limit,B.mapped_turn,B.area_m2-B.tape_area_m2,100*(B.area_m2/B.tape_area_m2-1)), ...
+        'Shading shows accepted triangles. Bend readings extend the map on both sides of the route.'},'FontSize',11);
 end
 p=[A.x_m_approx A.y_m_approx];
 for k=1:2
@@ -51,20 +51,18 @@ for k=1:2
                 elseif x>3, x=x-.56; y=y+.35;
                 else, x=x+.56; y=y+.35; end
             else
-                if k==2 && id~="S18", continue; end
+                if k==2, continue; end
                 if id=="S04", x=x+.49; y=y-.21;
                 elseif ismember(id,["S33","S34"]), y=y-.37;
                 else, y=y+.36; end
-                if id=="S18", col=red; end
             end
         elseif b(j)
             col=sea;
             if id=="T01", y=y+.32; elseif id=="T02", x=x+.39; y=y+.09;
             elseif x>3, x=x+.42; else, x=x-.41; end
         else
-            if k==2 && id~="S18", continue; end
+            if k==2, continue; end
             if ismember(id,["S04","S33","S34"]), y=y-.25; else, y=y+.255; end
-            if id=="S18", col=red; end
         end
         text(ax,x,y,id,'Color',col,'HorizontalAlignment','center','FontWeight','bold','FontSize',fs);
     end

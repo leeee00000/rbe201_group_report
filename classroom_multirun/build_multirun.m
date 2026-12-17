@@ -6,7 +6,11 @@ base=fileparts(mfilename('fullpath'));
 inp=fullfile(base,'inputs'); out=fullfile(base,'results'); cmp=fullfile(out,'comparison');
 if ~isfolder(cmp), mkdir(cmp); end
 [S,wall,path]=floorDrawing(cmp);
-G=struct('S',S,'T',path(2:end-1,:),'wall',wall,'path',path,'limit',1.8, ...
+% A right-hand cell is about 1.38 by 1.20 m (diagonal 1.83 m).
+% Use the first tested limit that admits such a cell for BOTH layouts.
+% Keep the old 1.80 m reconstruction as a separate sensitivity check.
+oldLimit=1.80; support=table();
+G=struct('S',S,'T',path(2:end-1,:),'wall',wall,'path',path,'limit',1.85, ...
     'area',polyarea(wall(:,1),wall(:,2)));
 I=readtable(fullfile(inp,'index.csv'),'TextType','string','VariableNamingRule','preserve');
 N=height(I); runs=cell(N,1); summary=table(); audit18=table(); allData=table(); sensitivity=table();
@@ -25,17 +29,19 @@ for i=1:N
     t=A.used_in_map; good=A.valid; tape=A.kind=="tape";
     [f,area]=triangles(A,t,G);
     [ft,tapeArea]=triangles(A,t & tape,G);
+    prior=G; prior.limit=oldLimit;
+    fOld=triangles(A,t,prior);
+    support=[support;vertexAudit(A,key,t,fOld,f,oldLimit,G.limit)]; %#ok<AGROW>
     if any(t)
         for limit=[1.70 1.80 1.85 1.90]
             alt=G; alt.limit=limit;
-            [~,v0]=triangles(A,t & tape,alt); [~,v1]=triangles(A,t,alt);
+            [~,v0]=triangles(A,t & tape,alt); [faces,v1]=triangles(A,t,alt);
             sensitivity=[sensitivity;table(key,limit,v0,v1,v1-v0,100*v1/G.area, ...
-                'VariableNames',{'key','limit_m','tape_m2','full_m2','gain_m2','drawing_pct'})]; %#ok<AGROW>
+                size(faces,1),numel(unique(faces(:))),limit==G.limit, ...
+                'VariableNames',{'key','limit_m','tape_m2','full_m2','gain_m2','drawing_pct','triangles','vertices','primary'})]; %#ok<AGROW>
         end
     end
-    ids=unique(f(:));
-    if ~isempty(ids)
-        assert(all(t(ids)));
+    if ~isempty(f)
         F=table(f(:,1),f(:,2),f(:,3),'VariableNames',{'trigger_row_1','trigger_row_2','trigger_row_3'});
         writetable(F,fullfile(dest,'triangles.csv'));
     end
@@ -68,6 +74,9 @@ for i=1:N
     writetable(A,fullfile(dest,'stations.csv'),'Encoding','UTF-8');
     writetable(A(~A.used_in_map,:),fullfile(dest,'excluded_from_map.csv'),'Encoding','UTF-8');
     fprintf('%s: %d/%d valid, %d mapped, %.3f m2\n',key,B.valid,B.requests,B.mapped_valid,area);
+    if plots && key=="D15_1448"
+        writePlot(edgeCheck(A,B,fOld,f,oldLimit,G.limit),dest,'right_edge_check');
+    end
     if plots && B.mapped_turn>0
         writePlot(bendEffect(A,B,G,ft,f),dest,'bend_effect');
     end
@@ -76,13 +85,14 @@ for i=1:N
         writePlot(roomPlot(A,B,f,G),dest,'map');
     end
 end
+writetable(support,fullfile(cmp,'interpolation_audit.csv'));
 writetable(summary,fullfile(cmp,'summary.csv'));
 writetable(sensitivity,fullfile(cmp,'edge_sensitivity.csv'));
 writetable(audit18,fullfile(cmp,'S18_check.csv'),'Encoding','UTF-8');
 writetable(allData,fullfile(cmp,'all_requests.csv'),'Encoding','UTF-8');
 paired(runs,summary,cmp);
 if plots
-    writePlot(overview(summary,audit18),cmp,'comparison');
+    writePlot(overview(summary,G.limit),cmp,'comparison');
     writePlot(frameProof(inp),cmp,'frame_evidence');
 end
 end
@@ -181,6 +191,25 @@ for k=1:3
 end
 u=p(f(:,2),:)-p(f(:,1),:); v=p(f(:,3),:)-p(f(:,1),:);
 area=sum(abs(u(:,1).*v(:,2)-u(:,2).*v(:,1)))/2;
+end
+
+function C=vertexAudit(A,key,eligible,oldFaces,faces,oldLimit,limit)
+% A marker alone does not show that its values contributed to either map.
+% Count occurrences in the exact triangles passed to both plotting panels.
+n=height(A);
+C=table(repmat(key,n,1),(1:n)',A.run_id,A.software_ordinal,A.physical_station, ...
+    A.triggered_at,A.temperature_c,A.humidity_rh,A.qc,eligible, ...
+    repmat(oldLimit,n,1),accumarray(oldFaces(:),ones(numel(oldFaces),1),[n 1]), ...
+    repmat(limit,n,1),accumarray(faces(:),ones(numel(faces),1),[n 1]), ...
+    'VariableNames',{'key','trigger_row','run_id','software_ordinal','physical_station', ...
+    'triggered_at','temperature_c','humidity_rh','qc','eligible','previous_limit_m', ...
+    'previous_triangles','limit_m','triangles'});
+C.used_in_interpolation=C.triangles>0;
+% A regression guard for these five archived runs only. Review a new
+% geometry or station gap explicitly instead of growing the limit to fit.
+lost=eligible & ~C.used_in_interpolation;
+assert(~any(lost),'%s: isolated stations: %s',char(key),char(strjoin(A.physical_station(lost),', ')));
+assert(~any(C.used_in_interpolation & ~eligible));
 end
 
 function B=inspect18(A,key)

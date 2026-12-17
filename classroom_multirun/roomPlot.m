@@ -73,21 +73,10 @@ for k=1:2
         scatter(ax,G.S(7,1),G.S(7,2),64,'s','MarkerFaceColor','white','MarkerEdgeColor',red,'LineWidth',1.5);
         text(ax,G.S(7,1),-.35,'S07 gap','Color',red,'HorizontalAlignment','center','FontWeight','bold','FontSize',9);
     end
-    i=find(A.physical_station=="S18",1);
     if paper
-        for name=["S18","S19"]
-            q=find(A.physical_station==name);
-            text(ax,p(q,1),p(q,2)+.44,name,'FontWeight','bold','FontSize',12, ...
-                'Color',navy,'HorizontalAlignment','center');
-        end
         text(ax,-.67,-.17,'O','Color',navy,'FontSize',13,'FontWeight','bold');
         text(ax,-.68,8.35,'U','Color',navy,'FontSize',13,'FontWeight','bold');
         text(ax,6.50,.05,'P','Color',navy,'FontSize',13,'FontWeight','bold');
-    elseif ~isempty(i)
-        c=navy; if ~A.valid(i), c=red; end
-        text(ax,p(i,1),p(i,2)+.36,'S18','FontWeight','bold','BackgroundColor','w','Margin',1,'Color',c,'HorizontalAlignment','center');
-    end
-    if paper
         text(ax,-.34,-1.48,'E','FontSize',13,'FontWeight','bold','Color',teal);
         text(ax,2.88,8.11,'F','FontSize',13,'FontWeight','bold','Color',navy);
     else
