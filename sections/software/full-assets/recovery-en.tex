@@ -7,7 +7,7 @@ We also saw brief losses on straights. Tape thickness varied, some edges lifted,
 \begin{figure}[H]
 \centering
 \includegraphics[width=.985\linewidth]{sections/software/full-assets/control-en.pdf}
-\caption{Team control logic. Stalled alignment and loss of both signals can each cause fore-and-aft motion. Dashed arrows show retries or reassessment. Stop conditions appear below.}\label{sw-flowchart}
+\caption{Team controller (field\_vision.py). Numbers link to tracking (1), exit (2) and IR (3) checks. A sweep accepts any black hit. Dual loss requires centring.}\label{sw-flowchart}
 \end{figure}
 
 \textbf{Two checks for stability.} After detecting an exit, the car advances with both outer probes on white and at least one inner probe on black. It must hold this pattern for 220~ms. An interruption restarts the timer. After losing both signals on a straight, the car instead brakes when centred and checks for 40~ms at rest.

@@ -7,7 +7,7 @@
 \begin{figure}[H]
 \centering
 \includegraphics[width=.985\linewidth]{sections/software/full-assets/control-zh.pdf}
-\caption{本组巡线控制流程。弯中对正停滞和直段双源丢线都可能引起前后换位。虚线表示重新判断或重试，下方列出停车条件。}\label{sw-flowchart}
+\caption{本组控制程序（field\_vision.py）。同号圆圈相接，1 恢复巡线，2 复查出口，3 复查红外。纯视觉摆动时见黑即可触发确认，双源丢失后须先居中。}\label{sw-flowchart}
 \end{figure}
 
 \textbf{两种确认方式。} 弯中必须先发现出口。若两侧外探头见白、至少一只内探头见黑，车辆前行确认，连续保持 220~ms 才结束转弯。中途偏离就重新计时。直段双源丢线后，车辆重新居中时则停车确认 40~ms，避免在判断期间再次冲过黑带。
