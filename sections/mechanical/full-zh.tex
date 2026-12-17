@@ -1,0 +1,171 @@
+\subsection{机械设计与制造}\label{mech-system}
+
+\subsubsection{同一底盘的三种装配形态}\label{mech-platform}
+
+调试时要能直接接触车内组件，转场时需要可靠的握持位置，巡线时又要保护车上的硬件。我们保留同一套底盘、车轮和前置探头，按使用场景改变上部装配。图~\ref{mech-config} 展示了三种实际装配形态。
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.322\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/open.jpg}\par\smallskip
+\textbf{(a)}\enspace 无壳调试
+\end{minipage}\hfill%
+\begin{minipage}[t]{.322\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/handle.jpg}\par\smallskip
+\textbf{(b)}\enspace 提手搬运
+\end{minipage}\hfill%
+\begin{minipage}[t]{.322\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/closed.jpg}\par\smallskip
+\textbf{(c)}\enspace 带壳巡线
+\end{minipage}
+\caption{同一平台在调试、搬运和场地巡线时的装配状态。本组实拍。}\label{mech-config}
+\end{figure}
+
+无壳时，从上方就能接触开发板和电池。搬运时，提手横跨车身，手可以握住横杆。提手和外壳占用的空间重叠，两者只能择一安装。最终场地巡线采用图~\ref{mech-config}(c) 的带壳形态，前方的探头仍露在壳外。
+
+底盘两侧要给四个 TT 减速电机和车轮留出位置。为利用两侧之间的空间，我们将开发板和驱动板上下分层，另在车尾并排布置两块电池（图~\ref{mech-layout}）。
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.636\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/layout.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.343\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/plan.jpg}
+\end{minipage}
+\caption{左图为本组分层装配 CAD，右图为实车俯视。两图车头均朝右，探头伸出底盘前缘。}\label{mech-layout}
+\end{figure}
+
+爆炸图中的四根支柱托起上层托架，下方留给驱动板。俯视照片里，托架和驱动板共用一部分平面空间，电池则从后方单独露出。电池仓因而能从上方单独打开。相比之下，电机外侧留给车轮的空间更有限。
+
+% Leave room for a heading and the first part of the associated figure.
+\providecommand{\mechKeepHeading}{%
+\par\begingroup
+\dimen0=12\baselineskip
+\vskip 0pt plus \dimen0\penalty-100
+\vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+\vskip-\dimen0\vskip0pt
+\endgroup}
+% MECH-DRIVE
+\mechKeepHeading
+\subsubsection{底盘布局与车轮避让}\label{mech-drive}
+
+图~\ref{mech-views} 从三个方向展示了紧凑布局。前视图中，探头支架位于左右车轮之间的中线上。仰视图可见四个电机沿底盘两侧布置，车轮紧邻电机支架。侧视图标出了 112.0~mm 的前后轴距，也能看出探头伸到前轮之前。
+
+\begin{figure}[H]
+\centering
+\edef\mechViewHeight{\the\dimexpr.325\linewidth\relax}
+\begin{minipage}[b]{.286\linewidth}\centering
+\includegraphics[height=\mechViewHeight,width=\linewidth,keepaspectratio]{sections/mechanical/figures/end-view.png}\par\smallskip
+\small\textbf{(a)}\enspace 前视图
+\end{minipage}\hfill%
+\begin{minipage}[b]{.378\linewidth}\centering
+\includegraphics[height=\mechViewHeight,width=\linewidth,keepaspectratio]{sections/mechanical/figures/underside.png}\par\smallskip
+\small\textbf{(b)}\enspace 仰视图
+\end{minipage}\hfill%
+\begin{minipage}[b]{.26\linewidth}\centering
+\includegraphics[height=\mechViewHeight,width=\linewidth,keepaspectratio]{sections/mechanical/figures/side.png}\par\smallskip
+\small\textbf{(c)}\enspace 侧视图
+\end{minipage}
+\caption{本组装配工程图。仰视图中车头朝上，侧视图中车头朝左。尺寸单位为 mm。}\label{mech-views}
+\end{figure}
+
+电机支架包住 TT 减速电机的外壳，再用螺钉固定到底盘上。初版支架能把电机固定到位，但我们在设计时忽略了轮毂装入时所需的空间。第一次试装时，轮毂还没沿输出轴推到位，车轮内侧就碰到了支架。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{.734\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/mechanical/figures/drive.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{.235\linewidth}\centering
+\includegraphics[width=.86\linewidth]{sections/mechanical/figures/coupler.png}\par\smallskip
+\small\textbf{短轴连接件}
+\end{minipage}
+\caption{改进后的驱动组件。左图展示电机、支架、短轴和车轮的装配关系，右图放大了短轴两端的连接结构。}\label{mech-coupler}
+\end{figure}
+
+为保留原有支架和底盘孔位，我们在电机与轮毂之间加了一段短轴（图~\ref{mech-coupler}）。短轴一端套接电机输出轴，另一端接入轮毂，将转矩传给车轮。轮毂的安装位置随之外移，车轮内侧便能避开支架。
+
+% MECH-GUIDE
+% Keep the opening paragraph near the guide illustration.
+\mechKeepHeading
+\subsubsection{前置探头的高度调节}\label{mech-adjustment}
+
+车轮着地后，底盘相对地面的高度随之确定。为了在现场单独调整四路红外探头的离地距离，我们将探头组件安装在车头的竖向导轨上（图~\ref{mech-guide}）。
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.622\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/guide.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.35\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/front.jpg}
+\end{minipage}
+\caption{固定座、导轨、滑块和支架将四路探头连到底盘前端。本组 CAD（左）省略了实车使用的限位块。右为车头实拍。}\label{mech-guide}
+\end{figure}
+
+固定座（1）将 MGN7 微型直线导轨（2）固定在车头。滑块（3）沿导轨上下移动，带动支架（4）和探头板（5）一起升降。右图的白色支架把整块探头板托在前轮之前，因此四个通道共用一个高度设置。实车用限位块限制滑块位置。现场标定时，可以先将车放在巡线路面上，调好探头相对地面的位置，再核对各通道对黑带和地面的响应。
+
+% MECH-HANDLE
+\subsubsection{可拆提手与转场搬运}\label{mech-transport}
+
+转场时，前端伸出的探头和上层电子模块都不适合用作握持点。我们把提手接到底盘两侧，使手能从上方握住横杆（图~\ref{mech-handle}）。
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.64\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/pins.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.288\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/lift.jpg}
+\end{minipage}
+\caption{圆柱销与底盘 C 形卡口的配合位置（本组 CAD 局部），以及握住横杆提起整车的实拍。}\label{mech-handle}
+\end{figure}
+
+提手两端的圆柱销分别与 C 形卡口配合。销在卡口内可以转动，卡口的开口又允许快速拆下提手。安装外壳前先取下提手，底盘和前置探头可以保持原位。
+
+% MECH-COVER
+\subsubsection{外壳保护与电池仓维护}\label{mech-service}
+
+带壳巡线时，外壳从上方和侧面遮护内部组件，使车身轮廓更整齐。两块电池位于托架后方，若顶盖固定，每次充电前都得先拆盖。我们将后部做成鸥翼式上翻后壳（图~\ref{mech-cover}）。
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.465\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/pivot.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.412\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/access.jpg}
+\end{minipage}
+\caption{后壳上翻后，两块蓝色电池从后方露出。左为本组 CAD，右为实车后视，可与图~\ref{mech-config}(c) 的闭合状态对照。}\label{mech-cover}
+\end{figure}
+
+后壳的圆柱凸轴与圆孔配合，形成转动铰接。掀起后壳即可给两块电池充电，前壳和开发板托架都留在原位。底盘的 C 形卡口可连接快拆提手，外壳通孔则为后续加装附件预留了安装位置。
+
+% MECH-BUILD
+\subsubsection{分件制造与装配}\label{mech-manufacture}
+
+我们用 SolidWorks 设计定制结构件，由学校提供 3D 打印支持，材料为拓竹 PLA Basic。底盘、电机支架和短轴分开打印，因此解决车轮干涉时只需补做短轴。装配时再将打印件与外购的 MGN7 导轨、滑块、限位块及紧固件组合。
+
+\begin{table}[H]
+\centering
+\caption{代表性打印件的模型尺寸及装配作用}\label{mech-checks}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{零件} & \textbf{模型包围盒 (mm)} & \textbf{装配作用}\\
+\midrule
+底盘 & $170 \times 200 \times 40$ & 固定两侧电机支架，支撑上层托架。\\
+电机支架 & $27 \times 42 \times 15$ & 包住电机外壳，用螺钉与底盘连接。\\
+短轴连接件 & $9 \times 8.975 \times 23$ & 传递转矩，使轮毂外移以避开支架。\\
+前、后壳（每件） & $150 \times 105 \times 105$ & 前壳遮护电路，后壳可上翻以接触电池。\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+尺寸取自 STL 模型沿三个坐标轴的跨度，单位按毫米计。所列单件的最大跨度为 200~mm，低于课程规定的单件上限 240~mm。
+\end{minipage}
+\end{table}
+
+课程对局部结构另有要求。壁厚至少为 1.2~mm，细长部位的建议厚度不小于 2~mm，配合间隙为 0.3--0.5~mm。
