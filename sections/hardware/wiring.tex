@@ -1,0 +1,125 @@
+
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usetikzlibrary{arrows.meta}
+\setsansfont{Arial}
+\ifdefined\ChineseCircuit
+  \usepackage{xeCJK}
+  \setCJKmainfont{Microsoft YaHei}
+  \setCJKsansfont{Microsoft YaHei}
+  \newcommand{\bi}[2]{#2}
+\else
+  \newcommand{\bi}[2]{#1}
+\fi
+\definecolor{ink}{HTML}{183044}
+\definecolor{accent}{HTML}{116760}
+\definecolor{fault}{HTML}{943E2E}
+\definecolor{live}{HTML}{B03B25}
+\definecolor{sig}{HTML}{005F9F}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,draw=ink,text=ink,
+ every node/.style={align=center,font=\sffamily\fontsize{10.5}{11.5}\selectfont,inner sep=.6mm},
+ dev/.style={draw=ink,line width=.8pt,fill=ink!3},
+ power/.style={draw=live,line width=1.35pt},
+ ret/.style={draw=black!85,line width=1pt,dash pattern=on 2.4pt off 1.2pt},
+ data/.style={draw=sig,line width=.85pt},
+ drive/.style={draw=live,line width=1pt},
+ pin/.style={circle,draw=ink,line width=.6pt,fill=white,minimum size=1.55mm,inner sep=0pt},
+ rightpin/.style={anchor=east,xshift=-.9mm},leftpin/.style={anchor=west,xshift=.9mm}]
+\newcommand{\plug}[2]{\node[pin,fill=ink] at (#1,#2) {};}
+\newcommand{\heading}[3]{\node[text=accent] at (#1,#2) {\bfseries #3};}
+\newcommand{\pack}[2]{
+ \draw[power] (#1,9)--(#1,15);
+ \draw[line width=1pt] (#1-4,15)--(#1+4,15) (#1-2,17)--(#1+2,17)
+ (#1-4,19)--(#1+4,19) (#1-2,21)--(#1+2,21);
+ \draw[ret] (#1,21)--(#1,27);
+ \node at (#1-4,12) {+}; \node at (#1-4,24) {−};
+ \heading{#1+14}{18}{#2}}
+% A and B identify functions, not physical battery locations.
+\pack{6}{A / 12 V}
+\draw[dev] (36,4) rectangle (87,32);
+\heading{61.5}{11}{\bi{DC--DC step-down}{直流降压模块}}
+\node at (61.5,17) {12 V → 5 V};
+\draw[power] (6,9)--(36,9);\draw[ret] (6,27)--(36,27);
+\plug{36}{9}\plug{36}{27}
+\node[leftpin] at (36,9) {IN+};\node[leftpin] at (36,27) {IN−};
+\node at (62,27) {5 V};\node at (80,27) {0 V};
+\draw[power] (62,32)--(62,42);\draw[ret] (80,32)--(80,42);
+\plug{62}{32}\plug{80}{32}
+\pack{106}{B / 12 V}
+\draw[power] (106,9)--(124,9) (124,9)--(135,9)--(137,9) (135,9)--(148,9)--(148,42);
+\plug{124}{9}\plug{135}{9}
+\draw[ink,line width=1.3pt] (124,9)--(135,9);\node at (130,3) {\bi{Switch ON}{开关接通}};
+\draw[ret] (106,27)--(133,27)--(133,42);
+% Controller and USB link
+\draw[dev] (52,42) rectangle (99,149);
+\plug{62}{42}\plug{80}{42}
+\node at (71,47) {USB-C};
+\heading{75.5}{54}{RDK X5}
+\draw[dev] (124,42) rectangle (156,149);
+\plug{133}{42}\plug{148}{42}
+\node at (133,47) {GND};\node at (148,47) {+12 V};
+\heading{140}{54}{Yahboom}
+\node at (140,60) {STM32};
+\heading{111.5}{59}{USB}
+\foreach \yy/\kind/\lab in {66/power/5 V,73/data/D+,80/data/D−,87/ret/GND}{
+ \draw[\kind] (99,\yy)--(124,\yy);
+ \plug{99}{\yy}\plug{124}{\yy}
+ \node[rightpin] at (99,\yy) {\lab};}
+\node[leftpin] at (124,66) {\bi{Logic}{逻辑电源}};
+\node[leftpin] at (124,76.5) {\bi{Serial}{串口数据}};
+\node[leftpin] at (124,87) {GND};
+\node at (111.5,95) {115200\\8-N-1};
+% Motors: each floating pair ends on opposite motor terminals.
+\foreach \yy/\motor/\side in {96/M1/{\bi{Right}{右}},111/M2/{\bi{Right}{右}},126/M3/{\bi{Left}{左}},141/M4/{\bi{Left}{左}}}{
+ \node[rightpin] at (156,\yy) {\motor};
+ \node[leftpin] at (124,\yy) {\side};
+ \draw[drive] (156,\yy-4)--(172,\yy-4)--(172,\yy-2)
+ (156,\yy+4)--(172,\yy+4)--(172,\yy+2);
+ \plug{156}{\yy-4}\plug{156}{\yy+4}
+ \draw[fill=white,line width=.8pt] (172,\yy) circle[radius=4mm];
+ \node at (172,\yy) {M};
+ \node[anchor=west] at (177,\yy) {TT};}
+% IR header. Team confirmed RDK X5 5 V supply. No header pin number inferred.
+\draw[dev] (1,42) rectangle (34,88);
+\heading{17.5}{47}{TCRT5000}
+\node[rightpin] at (34,54) {VCC};
+\draw[power] (34,54)--(52,54);\plug{34}{54}\plug{52}{54}
+\node[leftpin,text=live] at (52,54) {\bfseries 5 V};
+\foreach \yy/\xx/\pp in {60/X1/15,66/X2/18,72/X3/16,78/X4/11}{
+ \draw[data] (34,\yy)--(52,\yy);
+ \plug{34}{\yy}\plug{52}{\yy}
+ \node[rightpin] at (34,\yy) {\xx};
+ \node[leftpin] at (52,\yy) {P\pp};}
+\node[anchor=west] at (3,60) {\bi{Left}{最左}};
+\node[anchor=west] at (3,78) {\bi{Right}{最右}};
+\draw[ret] (34,84)--(52,84) (42,84)--(42,111)--(34,111);
+\fill[black] (42,84) circle[radius=1mm];
+\plug{34}{84}\plug{52}{84}
+\node[rightpin] at (34,84) {GND};\node[leftpin] at (52,84) {P6 / GND};
+% DHT11. The return crosses P1 and P37 without a junction.
+\draw[dev] (1,92) rectangle (34,115);
+\heading{11}{97}{DHT11}
+\foreach \yy/\kind/\lab/\pp in {99/power/VCC/{P1 / 3.3 V},105/data/DATA/{P37 / GPIO 401}}{
+ \draw[white,line width=2.8pt] (40.5,\yy)--(43.5,\yy);
+ \draw[\kind] (34,\yy)--(52,\yy);
+ \plug{34}{\yy}\plug{52}{\yy}
+ \node[rightpin] at (34,\yy) {\lab};
+ \node[leftpin] at (52,\yy) {\pp};}
+\node[rightpin] at (34,111) {GND};\plug{34}{111}
+% CAM0 groups differential lanes and register bus, not FPC pin numbers.
+\draw[dev] (1,119) rectangle (34,149);
+\heading{17.5}{123}{IMX219}
+\heading{75.5}{122}{CAM0 / 24\bi{-pin FPC}{ 针排线}}
+\foreach \yy/\kind/\lab/\pp in {128/power/VCC/{CAM0 VCC},134/data/{CSI-2}/{MIPI CSI-2},140/data/{I2C}/{I2C-6 / 0x10},146/ret/GND/GND}{
+ \draw[\kind] (34,\yy)--(52,\yy);
+ \plug{34}{\yy}\plug{52}{\yy}
+ \node[rightpin] at (34,\yy) {\lab};
+ \node[leftpin] at (52,\yy) {\pp};}
+\draw[power] (1,156)--(10,156);\node[anchor=west] at (11,156) {\bi{Power / motor}{电源及电机}};
+\draw[ret] (40,156)--(49,156);\node[anchor=west] at (50,156) {\bi{Return}{地线}};
+\draw[data] (68,156)--(77,156);\node[anchor=west] at (78,156) {\bi{Signal}{信号}};
+\plug{96}{156}\node[anchor=west] at (98,156) {\bi{Joint / pin}{接点或端子}};
+\node[anchor=west] at (125,156) {\bi{P = physical pin}{P 表示物理针脚}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+geometry,label_cm,from_drawing_cm,drawing_minus_label_cm
+ED,110,109.6,-0.4
+PC,122,129.1,7.1
+UA,122,120.3,-1.7
+VB,133,126.5,-6.5
+S02 perpendicular to DC,35,35.1,0.1
+F perpendicular to AB,20,20.4,0.4
+Purple segment,34.1,33.6,-0.5
+Row spacing (mean),120,120.2,0.2
+Within-row spacing (mean),NaN,120,NaN

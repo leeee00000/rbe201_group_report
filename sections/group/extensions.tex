@@ -1,0 +1,73 @@
+\clearpage
+\section{Additional Functions and Technical Development}\label{sec:extensions}
+
+The laboratory procedure already provides motor and probe tests, marker
+events and time-stamped environmental logging~\cite{manual}. Table~\ref{tab:extensions}
+identifies what changed beyond that starting point. The evidence index on page~\pageref{sec:index}
+locates each record in the engineering files.
+
+\begin{table}[H]
+\caption{Extensions to the laboratory baseline. Built features have prototype,
+console or run evidence. Analysis and development carry separate status.
+Sources are the team's design files, controller, field records and maps~\cite{mechanical,vehicle,field,fea,mapping}.}
+\label{tab:extensions}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.245\linewidth}@{}}
+\toprule
+Area and status & Change from baseline and observed result & Report and project evidence\\
+\midrule
+1. Vehicle Design\par Built &
+An MGN7 slide adjusts four probes together. One chassis accepts a handle or a hinged shell. &
+Figures~\ref{mech-guide}--\ref{mech-cover}.
+Assembly CAD and build photographs.\\
+\addlinespace
+2. Vehicle Sustainability\par Design analysis &
+Static analysis of the baseline plate predicted a peak displacement of 0.028~mm. &
+Section~\ref{sec:fea}. SolidWorks study record and displacement plot.\\
+\addlinespace
+3. Line Following and Navigation\par Built and tested &
+Camera and probe checks distinguish bars from turns. The robot took both
+right-angle and acute exits. &
+Figures~\ref{sw-field-right}--\ref{sw-v-run}. Clips V01 and V02, plus onboard frames.\\
+\addlinespace
+3. Line Following and Navigation\par Built and tested &
+Bounded searches change the probe path after a stalled turn. A logged case
+returned to tracking in 4.761~s. The browser provides live views, settings and
+a saved straight reference. &
+Figures~\ref{sw-console}, \ref{sw-camera} and~\ref{sw-flowchart}.
+Table~\ref{sw-adjust}. Console images, V03 and \nolinkurl{turn-events.txt}.\\
+\addlinespace
+3. Line Following and Navigation\par In development &
+Camera-only steering would remove dependence on infrared steering.
+No validated result is claimed. &
+The tests here use infrared feedback. Excluded from completed work.\\
+\addlinespace
+4. Temperature and Humidity Data Collection\par Built and tested &
+Separate bend IDs leave the marker count unchanged. The console and log show six readings recovered by retry on the final pass. &
+Figures~\ref{sw-route} and~\ref{sw-points}. Table~\ref{sw-results}.
+15 Dec 14:48 event pairs.\\
+\addlinespace
+5. Temperature and Humidity Mapping\par Analysed field data &
+Matching triggers to the plan and checking the mesh confirmed that all 50 sites contributed. Support rose
+from 38.3\% to 64.1\% of the plan. &
+Figures~\ref{fig:hang-map} and~\ref{fig:hang-bends}.
+MATLAB \nolinkurl{stations.csv} and \nolinkurl{triangles.csv}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Changing the body without moving the sensors}\label{sec:forms}
+The open base gives access to the boards. The handle and shell occupy the
+same space, so we remove the handle before fitting the protective shell.
+The hinged rear panel gives access to both packs for charging
+(Figures~\ref{mech-config}, \ref{mech-handle} and~\ref{mech-cover}).
+
+\subsection{Structural check of the baseline chassis}\label{sec:fea}
+The mechanical team modelled the original PLA plate in SolidWorks to
+check deflection before removing material~\cite{fea}. The ground-supported
+model predicted a peak von Mises stress of 0.527~MPa and a maximum displacement
+of 0.028~mm. These values apply only to the baseline under static load.
+The proposed topology remains a design study.
+
+\input{sections/group/vision-only}
+\clearpage
+\subsection{Camera-assisted turns and recovery}\label{sec:assist}

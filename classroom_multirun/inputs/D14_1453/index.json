@@ -1,0 +1,209 @@
+{
+  "run_id": "run_20261214_145319_591644_3d9ac395",
+  "source_sha": "7911ba45fbc4843c2f8a2d62c65f68c278e79d8f",
+  "archive": "run_20261214_145319_591644_3d9ac395/archive_index.json",
+  "sha256": "ad5dd3dee9b5e32615968f6f6d64dcde9977801d7fe3ac67bb46cfede40fb669",
+  "parts": [
+    {
+      "path": "archive.zip.part001",
+      "size": 720000,
+      "sha256": "f67e8192645ce0e44a20e1f478a23c42a92de8e9429b637afa8b8b0c592da2a7"
+    },
+    {
+      "path": "archive.zip.part002",
+      "size": 720000,
+      "sha256": "888c189f632ddb252e0336c23129a5f54f36a274fbee4ccdbdefe6992b3bfd64"
+    },
+    {
+      "path": "archive.zip.part003",
+      "size": 720000,
+      "sha256": "32a127ca43922c983c42c9571c6c4b2e948dc4b9cf0097ab2e62b42f052b4564"
+    },
+    {
+      "path": "archive.zip.part004",
+      "size": 720000,
+      "sha256": "85a449f56da72347c6c9a9391cdc6db28c787382d92e29023299753d184530c6"
+    },
+    {
+      "path": "archive.zip.part005",
+      "size": 720000,
+      "sha256": "3efc020330ce17245ef900085a4a14e5c2f30daf4b42d767e2c9d92c8761c6fd"
+    },
+    {
+      "path": "archive.zip.part006",
+      "size": 720000,
+      "sha256": "2f4dd742b60292166f62d9af6275f789a008511a4db3bc31216c317703f3fcbd"
+    },
+    {
+      "path": "archive.zip.part007",
+      "size": 720000,
+      "sha256": "632fa3e65b4cc4276d7cf01e34ed5e4bb5b37351df48fa55f2c0b3da5b686489"
+    },
+    {
+      "path": "archive.zip.part008",
+      "size": 720000,
+      "sha256": "3efd231fc08dfd59024632b28ef6ee0151d8271da4a751780fb3f655b84623fb"
+    },
+    {
+      "path": "archive.zip.part009",
+      "size": 720000,
+      "sha256": "0c051839990d7cf8699a546ee62b1d2a7973807d0f4820be023eac24a5a98772"
+    },
+    {
+      "path": "archive.zip.part010",
+      "size": 720000,
+      "sha256": "9a443eccf4f5f7c5566afa0c1cc41c15a27c650c2138d37fd53837384de7093e"
+    },
+    {
+      "path": "archive.zip.part011",
+      "size": 720000,
+      "sha256": "7f000cd64e55aaf355f7f464adadea85d28b60fb27972f7de73fe43c9a81a78f"
+    },
+    {
+      "path": "archive.zip.part012",
+      "size": 720000,
+      "sha256": "0c08b5168242d80a4c1b69ce618876e6d59e90d01c1bd01cb1e23a567c8d8ffc"
+    },
+    {
+      "path": "archive.zip.part013",
+      "size": 720000,
+      "sha256": "c61a34353a1794699a291f20b18eda4afb27e8342c4b5a0daeeb97e5a48379f0"
+    },
+    {
+      "path": "archive.zip.part014",
+      "size": 720000,
+      "sha256": "2da4035ebb317ced160263ddda19aa99334e5bf5dc15b82a89e7e301e9923d8e"
+    },
+    {
+      "path": "archive.zip.part015",
+      "size": 720000,
+      "sha256": "56254c10e728f7dda98ef2c6774d5baa718f3a4867adfb6c5e784bad67e859a4"
+    },
+    {
+      "path": "archive.zip.part016",
+      "size": 696406,
+      "sha256": "099f5cbec44e22df723990a1297c02b9b3be7e4d5c56546760c0b58ab93ffd67"
+    }
+  ],
+  "events_sha256": "17aef834eb4e49d8ab23a598c94ec7c8a42ead65137cf5d13160108aa4160edd",
+  "observations_sha256": "6e83e04bf111d35283d0985c5fc3d6955d28b22982426997ebce33b35b861ca3",
+  "manifest": {
+    "run_id": "run_20261214_145319_591644_3d9ac395",
+    "state": "finished",
+    "started_at": "2026-12-14T14:53:19.592539+08:00",
+    "ended_at": "2026-12-14T14:57:33.548611+08:00",
+    "options": {
+      "mode": "vision",
+      "enable_dht": true,
+      "pwm_limit": 900,
+      "turn_pwm": 600,
+      "entry": {
+        "mode": "timed",
+        "seconds": 0.25,
+        "distance_mm": 0,
+        "pwm": 500,
+        "speed_mm_s": 0,
+        "anchor": "clear",
+        "approach_seconds": 2,
+        "acute_seconds": 0.2
+      },
+      "turn_timing": {
+        "on_ms": 300,
+        "off_ms": 300
+      },
+      "turn_timeouts": {
+        "normal_seconds": 30.0,
+        "acute_seconds": 30.0
+      },
+      "geometry": {
+        "wheelbase_mm": 75,
+        "sensor_to_axle_midpoint_mm": 143
+      },
+      "direction": "A",
+      "start_point": "A",
+      "backtrack_timing": {
+        "reverse_seconds": 0.7,
+        "forward_seconds": 0.7
+      },
+      "sweep_seconds": {
+        "normal": 3.6,
+        "acute": 5.4
+      }
+    },
+    "events": 8881,
+    "observations": 1625,
+    "images": 608,
+    "image_policy": "2 fps plus kind/decision changes; every observation and event recorded",
+    "error": "",
+    "result": {
+      "return_code": 0,
+      "error": "",
+      "state": "stopped",
+      "telemetry": {
+        "marker_count": 34,
+        "sensors": {
+          "X1": 1,
+          "X2": 0,
+          "X3": 0,
+          "X4": 1
+        },
+        "mode": "PWM",
+        "message": "Black line is centered, fixed PWM straight driving",
+        "motor_pwm": {
+          "M1": 675,
+          "M2": 675,
+          "M3": 675,
+          "M4": 675
+        },
+        "follow_mode": "vision",
+        "dht_enabled": true,
+        "pwm_limit": 900,
+        "phase": "follow",
+        "turn_index": 0,
+        "next_turn": null,
+        "fault": null,
+        "vision_fresh": false,
+        "turn_execution": null,
+        "straight_control": {
+          "recenter_brake_seconds": 0.0,
+          "soft_confirm_seconds": 0.04,
+          "soft_confirm_samples": 3,
+          "soft_min_actual_pwm": 500,
+          "candidate_side": null,
+          "candidate_samples": 0
+        },
+        "visual_turn_phase": "follow",
+        "visual_turn_side": "right",
+        "visual_turn_kind": null,
+        "visual_turn_timeout_seconds": 30.0,
+        "visual_turn_timeouts": {
+          "normal_seconds": 30.0,
+          "acute_seconds": 30.0
+        },
+        "visual_decision": {
+          "phase": "follow",
+          "raw_kind": "none",
+          "sensors": {
+            "X1": 1,
+            "X2": 0,
+            "X3": 0,
+            "X4": 1
+          },
+          "vision_fresh": true,
+          "ir_line": true,
+          "visual_straight": false,
+          "confirmed_side": null,
+          "confirmed_kind": null,
+          "turn_kind": null,
+          "turn_timeout_seconds": 30.0,
+          "reason": "红外循线，等待视觉确认弯向"
+        }
+      }
+    }
+  },
+  "clock_offset_range_s": 0.17,
+  "stop": [
+    8870
+  ],
+  "recovery_after_last_marker": 8572
+}

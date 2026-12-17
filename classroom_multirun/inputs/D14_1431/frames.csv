@@ -1,0 +1,7 @@
+frame,archive_path,sha256,kind,nearest_ordinal,estimated_frame_minus_request_s
+6032,frames/415.222550_6032_cross_raw.jpg,a7e9b34170062e4e08430b18d2791fa9964c6fc61656be1f5ad498ac47c585a3,cross,1,-0.517
+6604,frames/447.282648_6604_cross_raw.jpg,d24ffed7f6c918cea79f21556ddb9376f04ea7a8ef6eeafef681eba80ad105a4,cross,5,-4.713
+6750,frames/455.471947_6750_cross_raw.jpg,29825161fe9299e8a583b5acc02665eb44b845aca1fd48c3f5daf0efbefdcb23,cross,6,-0.525
+7140,frames/477.405594_7140_cross_raw.jpg,c8703506a364b41712cdbb2c7343078cf69d0c0adafd4a44109b63186256c3d6,cross,8,-0.216
+7214,frames/481.542239_7214_cross_raw.jpg,f815282ec287687a6673dc5ae75361ee3e4064090825402cf27c5eadc5ce0ca4,cross,9,-0.519
+7623,frames/504.427477_7623_cross_raw.jpg,2274fa5cc14e5a905eeb1da1d7d4d5beaa7a82b0343904510f29401abb1a32fe,cross,12,-0.554

@@ -1,0 +1,227 @@
+{
+  "run_id": "run_20261214_143421_381801_458fff70",
+  "source_sha": "7911ba45fbc4843c2f8a2d62c65f68c278e79d8f",
+  "archive": "run_20261214_143421_381801_458fff70/archive_index.json",
+  "sha256": "e6d2ad309f68a636fe11ed6018533857b93323fed4e5eea6effcb47d1c594def",
+  "parts": [
+    {
+      "path": "archive.zip.part001",
+      "size": 720000,
+      "sha256": "1e09b1fcd7a3910e467ce7d67b0032a6b1c7ded01ac435fde3583ec7e1e4636d"
+    },
+    {
+      "path": "archive.zip.part002",
+      "size": 720000,
+      "sha256": "0ac9d109c69124ec970e6dcaa55c7bfcf2f6ce76ba4e92aca673ddc59c9c3252"
+    },
+    {
+      "path": "archive.zip.part003",
+      "size": 720000,
+      "sha256": "f134e8af01fc87039452d5378c015200fbba0701224e5ababfa4f53236a02e7a"
+    },
+    {
+      "path": "archive.zip.part004",
+      "size": 720000,
+      "sha256": "fc6600816587f5301d76d5c4835c9a9863d40d2bbb82124be75f7d77dd0bb51c"
+    },
+    {
+      "path": "archive.zip.part005",
+      "size": 720000,
+      "sha256": "5ce5a21264aa91fed9815fdb5f16e9d2ab5a6ba01b6b08aae08d73cb42efcb21"
+    },
+    {
+      "path": "archive.zip.part006",
+      "size": 720000,
+      "sha256": "08003fbb0ddff49b69211dcb5c27e0a669be56d345832d1363d6e05797598f49"
+    },
+    {
+      "path": "archive.zip.part007",
+      "size": 720000,
+      "sha256": "53f7ace627ff6937af23f96f8efbf478e265e92af1ff71545106c5b2f3b599c0"
+    },
+    {
+      "path": "archive.zip.part008",
+      "size": 720000,
+      "sha256": "63d3f3e6d5d18022edc6d325caa4024aa5485f573c3dc7d91ec17932d74256cb"
+    },
+    {
+      "path": "archive.zip.part009",
+      "size": 720000,
+      "sha256": "06c24500ad8e2c44b1d812264557b57bb1757c84ba2b54f41ad47527042f39b6"
+    },
+    {
+      "path": "archive.zip.part010",
+      "size": 720000,
+      "sha256": "72f39d7a6598f2e53eeaf503cefa53d7c076ce2d5a608fbe6074cbfa6d737758"
+    },
+    {
+      "path": "archive.zip.part011",
+      "size": 720000,
+      "sha256": "c64280e9794d1384554988c39a1b7957d306b3aee7595b0e1a25d332cf7fd16b"
+    },
+    {
+      "path": "archive.zip.part012",
+      "size": 720000,
+      "sha256": "e57d4d9bd6f277d9066e5c155e226cca256977cc87845f50142a5135d81ca36b"
+    },
+    {
+      "path": "archive.zip.part013",
+      "size": 720000,
+      "sha256": "6f6527795a9b8e742cd8a594633435718f40e6f6f6e4c5c64dfd3bcf00f5dcfa"
+    },
+    {
+      "path": "archive.zip.part014",
+      "size": 720000,
+      "sha256": "b76c935f64d57573779b399582dd590d8b9fcc4c03e3a3982893c5e400511089"
+    },
+    {
+      "path": "archive.zip.part015",
+      "size": 720000,
+      "sha256": "4f66fffd36d7668ab9671878f2b9098a3c7ece53e4b388b712e53b68600a858c"
+    },
+    {
+      "path": "archive.zip.part016",
+      "size": 720000,
+      "sha256": "63de73ff0dea005a89e31a9870640448a635830b4df05d4307cf519f849df96e"
+    },
+    {
+      "path": "archive.zip.part017",
+      "size": 720000,
+      "sha256": "830bd97c3f864e4daa436b4b8222937fc4b370210e09eb6d39fc9a76c4dd9293"
+    },
+    {
+      "path": "archive.zip.part018",
+      "size": 498191,
+      "sha256": "50515eac3d40cbd26d26760e9c809055da34e078a9b0329e62c74cd70479fe96"
+    }
+  ],
+  "events_sha256": "d5ed3d7324a052bba153f5891f7c98da58bcc11ab9cf8cd280869765ab8a3178",
+  "observations_sha256": "0a2ca68e4760ed7e0f8fe6b8d592c34d0b8756f83b47bfad316db75edc77038c",
+  "manifest": {
+    "run_id": "run_20261214_143421_381801_458fff70",
+    "state": "finished",
+    "started_at": "2026-12-14T14:34:21.384762+08:00",
+    "ended_at": "2026-12-14T14:38:42.909199+08:00",
+    "options": {
+      "mode": "vision",
+      "enable_dht": true,
+      "pwm_limit": 900,
+      "turn_pwm": 600,
+      "entry": {
+        "mode": "timed",
+        "seconds": 0.25,
+        "distance_mm": 0,
+        "pwm": 500,
+        "speed_mm_s": 0,
+        "anchor": "clear",
+        "approach_seconds": 2,
+        "acute_seconds": 0.2
+      },
+      "turn_timing": {
+        "on_ms": 300,
+        "off_ms": 300
+      },
+      "turn_timeouts": {
+        "normal_seconds": 30.0,
+        "acute_seconds": 30.0
+      },
+      "geometry": {
+        "wheelbase_mm": 75,
+        "sensor_to_axle_midpoint_mm": 143
+      },
+      "direction": "A",
+      "start_point": "A",
+      "backtrack_timing": {
+        "reverse_seconds": 0.7,
+        "forward_seconds": 0.7
+      },
+      "sweep_seconds": {
+        "normal": 3.6,
+        "acute": 5.4
+      }
+    },
+    "events": 9415,
+    "observations": 1719,
+    "images": 643,
+    "image_policy": "2 fps plus kind/decision changes; every observation and event recorded",
+    "error": "",
+    "result": {
+      "return_code": 0,
+      "error": "",
+      "state": "stopped",
+      "telemetry": {
+        "marker_count": 31,
+        "sensors": {
+          "X1": 1,
+          "X2": 1,
+          "X3": 1,
+          "X4": 1
+        },
+        "mode": "braking",
+        "message": "丢线回线 · 第 1 轮，换向前观察",
+        "motor_pwm": {
+          "M1": 0,
+          "M2": 0,
+          "M3": 0,
+          "M4": 0
+        },
+        "follow_mode": "vision",
+        "dht_enabled": true,
+        "pwm_limit": 900,
+        "phase": "follow",
+        "turn_index": 0,
+        "next_turn": null,
+        "fault": null,
+        "vision_fresh": false,
+        "turn_execution": null,
+        "straight_control": {
+          "recenter_brake_seconds": 0.0,
+          "soft_confirm_seconds": 0.04,
+          "soft_confirm_samples": 3,
+          "soft_min_actual_pwm": 500,
+          "candidate_side": null,
+          "candidate_samples": 0
+        },
+        "visual_turn_phase": "follow",
+        "visual_turn_side": "right",
+        "visual_turn_kind": null,
+        "visual_turn_timeout_seconds": 30.0,
+        "visual_turn_timeouts": {
+          "normal_seconds": 30.0,
+          "acute_seconds": 30.0
+        },
+        "visual_decision": {
+          "phase": "follow",
+          "raw_kind": "none",
+          "sensors": {
+            "X1": 1,
+            "X2": 1,
+            "X3": 1,
+            "X4": 1
+          },
+          "vision_fresh": true,
+          "ir_line": false,
+          "visual_straight": false,
+          "confirmed_side": null,
+          "confirmed_kind": null,
+          "turn_kind": null,
+          "turn_timeout_seconds": 30.0,
+          "recovery_phase": "backtrack_observe",
+          "backtrack_round": 1,
+          "backtrack_rounds": 2,
+          "backtrack_step": 0,
+          "backtrack_pwm": 500,
+          "backtrack_seconds": 0.18,
+          "backtrack_limit_seconds": 6.0,
+          "search_duration_ms": 200,
+          "reason": "丢线回线 · 第 1 轮，换向前观察"
+        }
+      }
+    }
+  },
+  "clock_offset_range_s": 0.125,
+  "stop": [
+    18286
+  ],
+  "recovery_after_last_marker": 18072
+}

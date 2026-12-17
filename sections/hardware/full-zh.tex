@@ -1,0 +1,13 @@
+\subsection{硬件与电气集成}\label{hw-integration}
+
+串口应答表明驱动板逻辑电路已上电。若车轮不转，还需检查图~\ref{hw-wiring} 中独立的动力电源。电池 A 经降压模块将 12~V 转为 5~V，由 USB-C 为 RDK X5 供电。主板为四路红外模块的 VCC 端提供 5~V，并通过 USB 给驱动板逻辑电路供电。四台电机所需的动力来自电池 B，经电池开关接到驱动板的绿色 12~V 端子。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.985\linewidth]{sections/hardware/wiring-zh.pdf}
+\caption{整车接线。依据本组引脚表（\texttt{01\_hardware\_pinouts.md}）、实车接法确认和裸车照片绘制，参考 RDK 实验手册第 2--5 页。P 表示排针物理脚号。交叉处无实点表示不相连。红外模块由 X5 主板提供 5~V 电源，信号高电平仍待实测。}\label{hw-wiring}
+\end{figure}
+
+四路比较器见黑输出 0，见白输出 1。探头悬空也可能输出 0，因此要在实际离地高度判断读数。摄像头通过 CSI-2 传送前方图像，主板通过 I2C 配置其寄存器。DHT11 的数据线单独接到物理第 37 脚，读数程序校验每帧 40 位数据后才接受样本。
+
+手册示例的电机带编码器，实车的双线 TT 电机没有转速反馈。启动时，\texttt{line\_follower.py} 发出 \texttt{\$mtype:4\#}，收到驱动板应答后，主板才按 M1 至 M4 的顺序发送开环 PWM 指令。据本组实验日志第 6 条记录，11 月 23 日点动测试中发送 \texttt{0,0,600,600} 后车头右转，据此修正了早期左右分组，确认 M3、M4 驱动左轮。该测试验证了方向，尚不能给出带载轮速。

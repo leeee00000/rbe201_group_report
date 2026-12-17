@@ -1,0 +1,56 @@
+\section{Introduction and Project Objectives}\label{sec:objectives}
+
+A black bar across the classroom tape can mark a measurement station. At a bend,
+the same four infrared probes can also turn black together. Counting both events
+as stations would shift every subsequent reading to the wrong place. Turning
+at both would take the robot off the route. We designed the vehicle to make
+these two decisions separately and to preserve the evidence for each one.
+
+Our task was to follow the tape autonomously, record temperature and relative
+humidity (RH) at identifiable positions and map the accessible part of the room
+in MATLAB~\cite{manual}. Table~\ref{tab:criteria} defines how we assessed each
+objective. We use separate runs to investigate individual manoeuvres and a
+complete sampling pass to study the map.
+
+\begin{table}[H]
+\caption{Project checks derived from the laboratory manual~\cite{manual} and the
+team's classroom route~\cite{mapping}. The last column identifies the evidence for each check.}
+\label{tab:criteria}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.29\linewidth}@{}}
+\toprule
+Objective & Observable criterion & Evidence in this report\\
+\midrule
+Follow the route & Take the intended exit, regain the centre line and continue.
+For a complete autonomous run, document an uninterrupted path from start to finish
+without remote steering. &
+Right-angle and acute exits in Figures~\ref{sw-field-right} and~\ref{sw-field-acute}.
+Full-route limits in Section~\ref{sec:discussion}.\\
+\addlinespace
+Record the room & Retain one timestamped, valid pair per requested station.
+Identify retries, missing outcomes and uncertain locations separately. &
+Request outcomes in Table~\ref{sw-results} and position checks in
+Table~\ref{tab:hang-qc}.\\
+\addlinespace
+Map the readings & Use the room scale and verified station order to map both
+variables. Quantify the area supported by the same pass with and without bend
+readings. &
+Temperature and RH in Figure~\ref{fig:hang-map}. Coverage in
+Figure~\ref{fig:hang-bends}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{From a tape crossing to a map cell}\label{sec:chain}
+
+The chassis sets the gap between the probes and the floor. The camera sees the
+next junction while the probes report the tape under the front of the vehicle.
+The RDK X5 uses those signals to steer the four motors and to decide when to
+request a DHT11 reading. Two battery circuits let us check computing and motor
+power separately. A queue keeps the controller responsive while the sensor
+retries a read.
+
+Each trigger enters the run log before its result is known. Matching by run,
+identifier and time lets us associate a late result with its original station
+even after the vehicle has moved. The last check is geometric. A point can be
+drawn on the route yet contribute to no interpolation triangle. We check this
+explicitly for the two outer strips of the classroom.

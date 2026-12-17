@@ -1,0 +1,3 @@
+frame,archive_path,sha256,kind,nearest_ordinal,estimated_frame_minus_request_s
+21882,frames/1688.340985_21882_straight_raw.jpg,c3a7573335b0afe1bd0fb7f96cd935eac7855e9964e2f5ca3c88faac539c01bd,straight,T01,-0.438
+24190,frames/1817.545947_24190_cross_raw.jpg,29a3d2e8720cdd0f9ea474a2b7f9c1ceb5e039ad8cf3fd22d09d76c9fdb5df2f,cross,18,-0.536

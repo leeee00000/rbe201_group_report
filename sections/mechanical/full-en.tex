@@ -1,0 +1,171 @@
+\subsection{Mechanical Design and Manufacturing}\label{mech-system}
+
+\subsubsection{Three configurations on a shared chassis}\label{mech-platform}
+
+We built three configurations on one chassis for bench access, transport and field operation (Figure~\ref{mech-config}). The wheels and front sensor assembly stay in place as the upper structure changes.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.322\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/open.jpg}\par\smallskip
+\textbf{(a)}\enspace Open chassis
+\end{minipage}\hfill%
+\begin{minipage}[t]{.322\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/handle.jpg}\par\smallskip
+\textbf{(b)}\enspace Carry handle
+\end{minipage}\hfill%
+\begin{minipage}[t]{.322\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/closed.jpg}\par\smallskip
+\textbf{(c)}\enspace Enclosed body
+\end{minipage}
+\caption{The same platform set up for access, carrying and field operation. Team photographs.}\label{mech-config}
+\end{figure}
+
+The open chassis gives access to the development board and batteries. The handle spans the space above the boards, so the shell and handle cannot be fitted together. We removed the handle before installing the shell. For the final line-following run we used the enclosed body in Figure~\ref{mech-config}(c), with the array projecting beyond the shell.
+
+Four TT geared motors and their wheels occupy the sides of the chassis. To use the space between them, we stacked the development board above the motor driver and placed two batteries side by side at the rear (Figure~\ref{mech-layout}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.636\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/layout.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.343\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/plan.jpg}
+\end{minipage}
+\caption{Team exploded CAD view and overhead photograph. The front points right in both views.}\label{mech-layout}
+\end{figure}
+
+Four standoffs support the tray above the driver. This arrangement lets the two boards overlap in plan without covering the batteries. We could therefore open the battery bay independently. At the sides, the space between each motor and its wheel was more restricted.
+
+% Leave room for a heading and the first part of the associated figure.
+\providecommand{\mechKeepHeading}{%
+\par\begingroup
+\dimen0=12\baselineskip
+\vskip 0pt plus \dimen0\penalty-100
+\vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+\vskip-\dimen0\vskip0pt
+\endgroup}
+% MECH-DRIVE
+\mechKeepHeading
+\subsubsection{Chassis layout and wheel clearance}\label{mech-drive}
+
+Figure~\ref{mech-views} shows how the front sensor mount sits on the centreline between the wheels. From below, the four motors sit along the edges of the chassis, close to the wheel hubs. The side view shows the 112.0~mm wheelbase and the sensor projecting ahead of the front wheels.
+
+\begin{figure}[H]
+\centering
+\edef\mechViewHeight{\the\dimexpr.325\linewidth\relax}
+\begin{minipage}[b]{.286\linewidth}\centering
+\includegraphics[height=\mechViewHeight,width=\linewidth,keepaspectratio]{sections/mechanical/figures/end-view.png}\par\smallskip
+\small\textbf{(a)}\enspace Front
+\end{minipage}\hfill%
+\begin{minipage}[b]{.378\linewidth}\centering
+\includegraphics[height=\mechViewHeight,width=\linewidth,keepaspectratio]{sections/mechanical/figures/underside.png}\par\smallskip
+\small\textbf{(b)}\enspace Underside
+\end{minipage}\hfill%
+\begin{minipage}[b]{.26\linewidth}\centering
+\includegraphics[height=\mechViewHeight,width=\linewidth,keepaspectratio]{sections/mechanical/figures/side.png}\par\smallskip
+\small\textbf{(c)}\enspace Side
+\end{minipage}
+\caption{Assembly drawing in mm. The front points up in (b) and left in (c).}\label{mech-views}
+\end{figure}
+
+Each mounting bracket wraps around a TT geared motor and screws to the chassis plate. Our first bracket held the motor in place, but we had overlooked the space needed to fit the wheel. During assembly, the inner face of the wheel hit the bracket before the hub could seat on the motor shaft.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{.734\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/mechanical/figures/drive.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{.235\linewidth}\centering
+\includegraphics[width=.86\linewidth]{sections/mechanical/figures/coupler.png}\par\smallskip
+\small\textbf{Shaft coupler}
+\end{minipage}
+\caption{Revised drive assembly. The enlarged detail shows the two ends of the coupler between the motor and wheel.}\label{mech-coupler}
+\end{figure}
+
+We kept the brackets and chassis holes in place and added a short coupler (Figure~\ref{mech-coupler}). One end fits over the motor shaft and the other engages the hub. The coupler transmits torque while moving the hub outboard, giving the wheel room to turn clear of the bracket.
+
+% MECH-GUIDE
+% Keep the opening paragraph near the guide illustration.
+\mechKeepHeading
+\subsubsection{Setting the front sensor height}\label{mech-adjustment}
+
+A probe lifted too far from the floor can read black even over bare flooring. A low housing risks catching a raised tape edge. We mounted all four probes on an adjustable guide (Figure~\ref{mech-guide}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.622\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/guide.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.35\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/front.jpg}
+\end{minipage}
+\caption{The MGN7 guide carries the front array. The team CAD view (left) omits the stop used on the vehicle. Team photograph at right.}\label{mech-guide}
+\end{figure}
+
+The fixed mount (1) holds the MGN7 miniature linear rail (2) upright. The slider (3) moves the bracket (4) and sensor board (5) together. The white bracket holds all four channels ahead of the front wheels at a common height. A rail stop limits slider travel. We can set the gap on site before checking each channel over tape and bare floor.
+
+% MECH-HANDLE
+\subsubsection{A removable handle for transport}\label{mech-transport}
+
+To lift the vehicle without gripping the electronics or the front array, we fitted a handle across the chassis (Figure~\ref{mech-handle}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.64\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/pins.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.288\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/lift.jpg}
+\end{minipage}
+\caption{Handle pins and C-shaped sockets in the team CAD detail, with a field photograph of the lift.}\label{mech-handle}
+\end{figure}
+
+A cylindrical pin at each end rotates in a C-shaped socket. The open slots let us remove the handle quickly before fitting the shell. The front sensor mount and the boards stay in place during the changeover.
+
+% MECH-COVER
+\subsubsection{Enclosure and battery access}\label{mech-service}
+
+For field use, the shell covers the modules from above and at the sides, giving the vehicle a more continuous outer profile. A fixed roof over the rear batteries would obstruct access for charging. We therefore gave the battery bay a gull-wing-style hinged rear cover (Figure~\ref{mech-cover}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.465\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/pivot.png}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.412\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/mechanical/figures/access.jpg}
+\end{minipage}
+\caption{Raising the rear cover exposes both blue battery packs. Team CAD at left and rear photograph at right. Compare the closed shell in Figure~\ref{mech-config}(c).}\label{mech-cover}
+\end{figure}
+
+A cylindrical pin on the rear cover turns in a matching hole. Both packs are accessible for charging while the front shell and board tray stay in place. The C-shaped chassis sockets accept the removable handle, and the shell has through-holes for additional attachments.
+
+% MECH-BUILD
+\subsubsection{Fabrication and assembly}\label{mech-manufacture}
+
+We modelled the custom parts in SolidWorks and used the university's 3D printing facilities to produce them in Bambu Lab PLA Basic. Printing the chassis, brackets and couplers separately let us correct the wheel interference by adding just the couplers. We assembled the printed parts with the purchased MGN7 rail, carriage, stop and fasteners.
+
+\begin{table}[H]
+\centering
+\caption{Selected printed parts from the team STL dimension manifest}\label{mech-checks}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Part} & \textbf{Model envelope (mm)} & \textbf{Function in the assembly}\\
+\midrule
+Chassis plate & $170 \times 200 \times 40$ & Supports the motor brackets and upper tray.\\
+Motor bracket & $27 \times 42 \times 15$ & Locates the motor on the chassis plate.\\
+Shaft coupler & $9 \times 8.975 \times 23$ & Moves the hub clear of the bracket and transmits torque.\\
+Shell (each half) & $150 \times 105 \times 105$ & The front shields the boards. The rear opens for charging.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Dimensions are the three axis spans of the STL models, assuming millimetres. The largest span among these parts is 200~mm, below the course limit of 240~mm per print.
+\end{minipage}
+\end{table}
+
+Table~\ref{mech-checks} checks print size. The team's printing guidelines\ifdefined\GroupDraft~\cite{printnotes}\fi{} also specify 1.2~mm minimum walls, a 2~mm target for slender features and 0.3--0.5~mm mating clearance. These require local section checks.

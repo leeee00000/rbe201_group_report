@@ -17,9 +17,9 @@ Save a .tex or .bib file to trigger a new build. Command-line watch alternative:
   latexmk -pvc -view=none main.tex
 
 Branch workflow
-- xi / hang / yi: member iterations.
+- he / xi / hang / yi: member iterations.
 - newest: latest working and integrated draft.
-- main: reviewed submission revisions.
+- main: the team review copy for this integration, followed by reviewed revisions.
 - Member PRs target newest; reviewed integration PRs target main.
 Avoid editing main directly during normal drafting. Pull before making changes; commit only
 reviewed source, figures and references. Large raw evidence stays in the project evidence package.
@@ -37,10 +37,19 @@ Use named paths with git add so that unrelated files are not accidentally includ
 Members substitute their own branch for newest. Synchronize shared changes from newest
 before continuing member work; resolve conflicts and rebuild before pushing.
 
-Teacher-template status
-The six original template source files remain unmodified by environment setup. Demonstration
-sections, sample references and placeholders must be replaced during writing. Set FormatDemofalse
-in metadata.tex when normal continuous writing starts. main is initially only a template baseline.
+Internal draft for team review, 18 December 2026
+The English report is built from main.tex in this checkout, with the original
+course class. The title and declaration identify this as a draft. See
+sections/group/HANDOFF.md for pending evidence and finalisation.
 
-Hardware is RDK X5 (4 GB); the X4 mention in earlier course material was a typo.
-Individual reports are not included in this repository.
+Alternative tested build with Tectonic and system fonts from the repository root
+  New-Item -ItemType Directory -Force -Path build
+  tectonic --keep-logs --outdir build main.tex
+The first run may download the TeX bundle. The embedded figures are tracked
+files. No MATLAB run or separate diagram build is required to typeset the report.
+Check the mapped data, triangles and exports separately with
+  python classroom_multirun/verify.py
+After proofreading build/main.pdf, the internal review copy can be updated with
+  Copy-Item -LiteralPath build/main.pdf -Destination RBE201TC_GroupProject_Draft.pdf
+
+Hardware is RDK X5 (4 GB). Individual reports are separate.

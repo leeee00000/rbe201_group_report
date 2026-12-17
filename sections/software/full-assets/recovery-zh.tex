@@ -1,0 +1,112 @@
+% SW-RECOVERY
+
+前两次转弯中，探头扫到出口，车身回中后沿新线驶离。调试时我们也遇到过反复转动仍扫不到出口，或只有外探头擦过黑带、车身迟迟对不正的情况。原地转动会让探头反复扫过相近的圆弧，短距离前后换位能把圆弧移到另一处，让探头有机会横穿出线。
+
+直段也曾短暂丢线。现场胶带厚薄不一、局部翘边，光照变化和人员走动也会干扰测试。我们把转弯和直段分开处理。图~\ref{sw-flowchart} 左侧根据出口位置决定是否换位，右侧在红外全白时先检查相机能否提供方向。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.985\linewidth]{sections/software/full-assets/control-zh.pdf}
+\caption{本组控制程序（field\_vision.py）。同号圆圈相接，1 恢复巡线，2 复查出口，3 复查红外。纯视觉摆动时见黑即可触发确认，双源丢失后须先居中。}\label{sw-flowchart}
+\end{figure}
+
+\textbf{两种确认方式。} 弯中必须先发现出口。若两侧外探头见白、至少一只内探头见黑，车辆前行确认，连续保持 220~ms 才结束转弯。中途偏离就重新计时。直段双源丢线后，车辆重新居中时则停车确认 40~ms，避免在判断期间再次冲过黑带。
+
+直段判断还要求相机帧龄不超过 0.6~s，画面中有可见直线且分类置信度至少为 0.70。
+
+下文按本组留存的控制程序解释判断条件，时间与驱动设置取自 12 月 14 日一次有记录的试验。板端清单未记录部署版本，无法据此确定外拍车辆当时的设置。
+
+\swKeepIntro
+
+\textbf{外拍中的短距离调整。} 图~\ref{sw-search} 中，相机也在跟随小车移动。以胶带折角为参照，可见小车斜对出口时短距离前后调整，随后车头转正，车尾越过入线并沿出口驶离。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{.29\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-102.jpg}\par
+\small\textcolor{teal!75!black}{\textbf{1}}\enspace 斜对出口\hfill 3.40~s
+\end{minipage}\quad%
+\begin{minipage}[t]{.29\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-186.jpg}\par
+\small\textcolor{teal!75!black}{\textbf{2}}\enspace 短距调整\hfill 6.20~s
+\end{minipage}\quad%
+\begin{minipage}[t]{.29\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-237.jpg}\par
+\small\textcolor{teal!75!black}{\textbf{3}}\enspace 接近出线\hfill 7.90~s
+\end{minipage}\par\medskip
+\begin{minipage}[t]{.29\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-306.jpg}\par
+\small\textcolor{teal!75!black}{\textbf{4}}\enspace 车头转正\hfill 10.20~s
+\end{minipage}\quad%
+\begin{minipage}[t]{.29\linewidth}\centering
+\includegraphics[width=\linewidth]{sections/software/figures/field-console/derived/turns/V03-384.jpg}\par
+\small\textcolor{teal!75!black}{\textbf{5}}\enspace 沿线驶离\hfill 12.80~s
+\end{minipage}
+\caption{本组直角弯外拍。时间相对片头。以胶带折角为参照，比较后轮与入线的间距。}\label{sw-search}
+\end{figure}
+
+这段录像缺少同步遥测。画面可以确认调整后的驶离过程，无法判定红外是否全白、触发了哪条控制分支，或某处胶带翘边是否影响了这次转弯。
+
+\textbf{什么情况下需要换位？} 在有日志的试验中，原地转向时左右轮反向驱动，通电 300~ms、停 300~ms。停顿时车轮没有收到倒车指令。普通弯和锐角首次扫线累计通电分别达到 3.6~s 和 5.4~s 仍未发现出口，就触发换位。若已见出口却对正停滞，红外仍见黑时等两个完整周期，全白时等一个。图~\ref{sw-reposition} 中，任一条件成立都会把下一步从继续扫线改为换位。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{\linewidth}
+\def\swkey#1{\textcolor{blue!55!black}{\textbf{#1}}}
+\def\swstr#1{\textcolor{teal!70!black}{#1}}
+\def\swrow#1#2{\noindent\makebox[4em][r]{\color{black!60}#1\quad}\strut#2\par}
+\textbf{C\quad 决定何时换位}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{1146}{stall\_cycles = 2 \swkey{if} self.decision[\swstr{'ir\_line'}] \swkey{else} 1}
+\swrow{1147}{stalled = (self.first\_exit\_seen \swkey{and}}
+\swrow{1148}{\hspace*{2.1em}cycle\_end - self.progress\_at >=}
+\swrow{}{\hspace*{2.1em}stall\_cycles * cycle\_ms / 1000 - 1e-6)}
+\swrow{1149}{\swkey{if} missed \swkey{or} stalled:}
+\swrow{1150}{\hspace*{2.1em}self.repositioning = \swkey{True}}
+\end{minipage}}
+\end{minipage}
+\caption{本组转弯控制程序节选。省略前面的扫线计时和后续换位调用，第 1148 行折行。}\label{sw-reposition}
+\end{figure}
+
+换位时先停 0.20~s，后退 0.70~s，停 0.20~s，前进 0.70~s，再观察 0.25~s。两侧车轮同向驱动。出现线索可提前转入弧行修正，回中就前行确认。换位后若仍未见出口，程序再扫四个周期。转弯总时限按实际经过时间计，达到 30~s 后另给两轮搜索，仍未回中就停车。
+
+\swKeepIntro
+
+% SW-ADJUST
+
+\textbf{仍有三个探头见黑，为什么还要后退？} 表~\ref{sw-adjust} 来自另一次有记录的右弯，与外拍没有时间对应关系。X1 至 X4 从左向右排列，0 表示黑，1 表示白。触发时的 1000 表明右外探头仍压在胶带上。控制器已经检测到出口，但对正停滞，因此停车观察并换位。
+
+\begin{table}[H]
+\caption{本组 12 月 14 日右弯日志。时间相对换位触发时刻，PWM 为电机指令。}\label{sw-adjust}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}rlX@{}}
+\toprule
+相对时间 & 红外 & 状态或指令\\
+\midrule
+0.000~s & 1000 & 对正停滞（\texttt{exit\_stalled}），停车观察\\
+1.084~s & 1000 & 四轮 PWM 均为 $-500$，后退\\
+2.342~s & 1000 & 四轮 PWM 均为 $+500$，前进\\
+4.761~s & 1001 & 回中确认完成，恢复巡线\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+后退期间，探头几次从 1000 变为 1001，车辆随即前行确认。其中一次，刚开始前行确认，右外探头便在 200~ms 后重新触黑。离规定的 220~ms 还差 20~ms，控制器中断确认并继续后退。表中同为 1000 的两条指令之间，实际经历了多次这样的修正。
+
+4.761~s 是从触发到恢复的完整间隔，包含观察、修正和确认。随后约 2.2~s 内，连续 11 条遥测都处于巡线状态，视觉均报直线，红外读数仍有变化。这支持短时恢复，无法据此推算全场成功率、节省的时间或无人干预的路程。
+
+% SW-LOSS
+
+\textbf{直段丢线时怎样退出搜索？} 四路全白时，若相机仍可靠识别直线，车辆左右摆动找线，探头触黑后停车确认。两路都无线索时先停 0.5~s。等待中视觉恢复可转回摆动，否则启动前后搜索。搜索一旦开始，单凭视觉恢复不会立即中断动作。两轮用尽时若视觉已恢复，可再摆动。仍无线索则停车。前后搜索达到 6~s 限时也会停车。
+
+另一段记录中，红外回中通过停车确认后仅 0.161~s，两路信号就再次丢失。图~\ref{sw-loss} 中相机始终未识别出直线。触黑只说明探头接触了胶带，通过确认也只说明当时满足判据，持续跟踪还要看后续记录。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.74\linewidth]{sections/software/figures/log-evidence/composites/F04.jpg}
+\caption{短暂回线前后的车载画面（本组 12 月 14 日记录）。图下时间相对首帧，探头变化见正文。}\label{sw-loss}
+\end{figure}
+
+停车和重试增加了用时，也给探头换个位置重新捕获出线的机会。限定搜索轮次和时长，可以避免反复空转。车辆在起转、回中和传感器返回读数之间仍会移动，因此拐点采样还要区分请求触发的位置与读数返回的时刻。

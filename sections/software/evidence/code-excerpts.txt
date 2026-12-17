@@ -1,0 +1,51 @@
+Sources/RBE201TC/field_vision.py   VisualTurnGuide
+https://github.com/leeee00000/rbe201project/blob/680c150d2dbf9d99d8cdf26305b2a991c05e3425/Sources/RBE201TC/field_vision.py
+newest SHA 680c150d2dbf9d99d8cdf26305b2a991c05e3425
+Implementation reference only. The field manifest has no source hash.
+Line numbers and separators added. Omitted code is identified below.
+
+A  entry_step (definition L966). L973–989.
+After direction lock, a clear anchor requires uninterrupted IR clearance
+(RECOVERY_IR_CONFIRM_SECONDS = 0.04 s), or expiry of the approach timer.
+L966–972 omitted (including same-side acute reclassification).
+973 |         anchor = self.entry.get('anchor', 'clear')
+974 |         approach_limit = self.entry.get('approach_seconds', 2.)
+975 |         if self.advance_at is None:
+976 |             if anchor == 'vision' or self.entry_seconds == 0:
+977 |                 self.advance_at = self.at
+978 |                 self.entry_trigger = 'vision'
+979 |             else:
+980 |                 if self.decision['ir_line']:
+981 |                     self.entry_clear_at = None
+982 |                 elif self.entry_clear_at is None:
+983 |                     self.entry_clear_at = now
+984 |                 if self.entry_clear_at is not None and now - self.entry_clear_at >= RECOVERY_IR_CONFIRM_SECONDS - 1e-9:
+985 |                     self.advance_at = now
+986 |                     self.entry_trigger = 'clear'
+987 |                 elif now - self.at >= approach_limit:
+988 |                     self.advance_at = now
+989 |                     self.entry_trigger = 'approach_limit'
+[... L990 onward omitted. L997–1010 drive forward until the selected
+advance expires, then set phase to turn. In this run the entry limit
+was 2 s and the acute advance was 0.20 s. See events 9130, 9202, 9214.]
+
+B  confirm_exit. L1055–1068.
+Caller turn_step L1113–1114 requires first_exit_seen and centered.
+L1182 requires both outer probes white and at least one inner black.
+L1115–1122 reset an interrupted confirmation. Events 9272, 9274,
+9302 and 9307 show why the first contact and alignment differ.
+1055 |     def confirm_exit(self, robot, now, command):
+1056 |         if self.center_since is None:
+1057 |             self.center_since = now
+1058 |             if self.recovery_arc is not None:
+1059 |                 self.backtrack_at += now - self.recovery_arc[0]
+1060 |                 self.recovery_arc = None
+1061 |         robot.drive_pwm(command, command)
+1062 |         if now - self.center_since < .22 - 1e-9:
+1063 |             self.decision.update(exit_stage='confirm', reason='探头回中，向前接线确认')
+1064 |             return self.decision['reason']
+1065 |         self.reset_backtrack()
+1066 |         self.phase = 'follow'
+1067 |         self.guard_until = now + .5
+1068 |         self.blocked_side = self.side
+[... remaining state cleanup and return omitted.]

@@ -1,0 +1,13 @@
+\subsection{Hardware and Electrical Integration}\label{hw-integration}
+
+Figure~\ref{hw-wiring} separates the two power paths. Pack A feeds the RDK X5 through a 12~V to 5~V converter and USB-C. The X5 supplies 5~V to the four-channel infrared module and powers the driver logic over USB. Pack B feeds the switched 12~V motor input. The driver can therefore acknowledge a command even when the motors have no power.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.985\linewidth]{sections/hardware/wiring-en.pdf}
+\caption{Vehicle wiring from the team's pin map, chassis photographs and confirmed connections, with the laboratory manual\ifdefined\GroupDraft~\cite[pp.~2--5]{manual}\else{} (pp.~2--5)\fi. The X5 supplies IR VCC at 5~V. The output high level remains unmeasured. Crossings without dots are separate.}\label{hw-wiring}
+\end{figure}
+
+The four comparators report black as 0 and white as 1. A lifted probe can also read 0, so we interpret the bits at running height. The camera supplies a view ahead over CSI-2. I2C sets its registers. The DHT11 uses a separate data line on pin 37, where the reader checks each 40-bit frame before accepting a sample.
+
+Our two-wire TT motors lack encoders. At start-up, \texttt{line\_follower.py} requires acknowledgement of \texttt{\$mtype:4\#} before sending open-loop PWM commands in M1--M4 order. In the team's 23 November jog test (lab log, entry~6), \texttt{0,0,600,600} turned the vehicle right. We corrected the earlier mapping by assigning M3 and M4 to the left wheels. The test established direction, leaving loaded speed unmeasured.

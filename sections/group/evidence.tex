@@ -1,0 +1,63 @@
+\UnnumberedSection{Engineering Evidence Index}\label{sec:index}
+\noindent Report files at \url{https://github.com/leeee00000/rbe201_group_report}\\
+Vehicle files at \url{https://github.com/leeee00000/rbe201project}\par
+Tables~\ref{tab:versions} and~\ref{tab:runs} identify the archived files and selected runs.
+The software snapshot does not establish which build ran on the vehicle.
+
+\begin{table}[H]
+\caption{Source records for the report. The vehicle archive contains selected
+runs. The three report snapshots preserve the supplied chapters and their source material.}
+\label{tab:versions}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Collection & Git commit\\
+\midrule
+Vehicle code and manual~\cite{manual,vehicle} & \texttt{680c150d2dbf9d99d8cdf26305b2a991c05e3425}\\
+Run archives~\cite{field} & \texttt{7911ba45fbc4843c2f8a2d62c65f68c278e79d8f}\\
+Mechanical and FEA~\cite{mechanical,fea} & \texttt{adaf59f35c4251647c43b8b46842d3d6f7f8eba1}\\
+Hardware and software & \texttt{9eeb7b327037a8f523c4498789e800351b1dd82a}\\
+Mapping~\cite{mapping} & \texttt{a5087745d12bdf7a708997ec82d4db7c4719c0b6}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Identifiers in the team's log archive~\cite{field} and
+\nolinkurl{classroom_multirun/inputs/index.csv}. Times are local (UTC+8), December 2026.}
+\label{tab:runs}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Start & Run identifier & Main use\\
+\midrule
+14 Dec 14:31 & \nolinkurl{run_20261214_143106_048088_0c45d461} & Timing only\\
+14 Dec 14:34 & \nolinkurl{run_20261214_143421_381801_458fff70} & Turn traces\\
+14 Dec 14:53 & \nolinkurl{run_20261214_145319_591644_3d9ac395} & Incomplete read\\
+15 Dec 14:42 & \nolinkurl{run_20261215_144215_000567_89f3e254} & Position checks\\
+15 Dec 14:48 & \nolinkurl{run_20261215_144858_297041_0a780535} & Final maps\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Build and analysis.} In \nolinkurl{sections/mechanical/},
+\nolinkurl{model-dimensions.csv} identifies the printed-part models.
+The team lead designed the assembly and the university provided printing facilities. The structural study archived by He.Liu under
+\nolinkurl{assets/fea/model-pro/} includes the displacement plot and
+\nolinkurl{Chassis_Topology_Optimization_Report_EN.docx}.
+The connection diagram in \nolinkurl{sections/hardware/wiring.tex} incorporates
+the team lead's confirmation of the infrared supply.
+
+\textbf{Control and video.} Under \nolinkurl{Sources/RBE201TC/}, see
+\nolinkurl{line_follower.py}, \nolinkurl{field_vision.py},
+\nolinkurl{console_navigation.js} and \nolinkurl{dht_reading.py}.
+The software chapter's \nolinkurl{full-assets/frames.csv} links the acute,
+right-angle and repositioning frames to clips V01, V02 and V03.
+The board traces are indexed in \nolinkurl{full-assets/sources.md}.
+The 14 December stop is documented in the field note numbered 09 in
+\nolinkurl{Sources/docs/}.
+
+\textbf{Mapping.} In \nolinkurl{classroom_multirun/}, run
+\nolinkurl{build_multirun.m} with the supplied inputs. Match
+\nolinkurl{results/D15_1448/stations.csv} to \nolinkurl{triangles.csv}
+using the one-based trigger row indices. The comparison folder contains \nolinkurl{interpolation_audit.csv}
+and \nolinkurl{edge_sensitivity.csv}. The event association and coverage
+checks are in \nolinkurl{verify.py}.

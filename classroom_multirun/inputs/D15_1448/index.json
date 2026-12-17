@@ -1,0 +1,136 @@
+{
+  "run_id": "run_20261215_144858_297041_0a780535",
+  "source_sha": "7911ba45fbc4843c2f8a2d62c65f68c278e79d8f",
+  "archive": "run_20261215_144858_297041_0a780535.zip",
+  "sha256": "6f0c82d30294b2677fd38e3e0b3839139141924210014a2137018f8f5f47a8bb",
+  "parts": [],
+  "events_sha256": "b46ef8d96066d9f4feea436979ee88ac1e5278b8544bb1194cf55e052d3f9759",
+  "observations_sha256": "0e2672effd03baabfbaff9f6116513c82a816bf1df17a7486101e8efe793f016",
+  "manifest": {
+    "run_id": "run_20261215_144858_297041_0a780535",
+    "state": "finished",
+    "started_at": "2026-12-15T14:48:58.297922+08:00",
+    "ended_at": "2026-12-15T14:53:39.482511+08:00",
+    "options": {
+      "mode": "vision",
+      "enable_dht": true,
+      "pwm_limit": 900,
+      "turn_pwm": 600,
+      "entry": {
+        "mode": "timed",
+        "seconds": 0.25,
+        "distance_mm": 0,
+        "pwm": 500,
+        "speed_mm_s": 0,
+        "anchor": "clear",
+        "approach_seconds": 2,
+        "acute_seconds": 0.2
+      },
+      "turn_timing": {
+        "on_ms": 300,
+        "off_ms": 300
+      },
+      "turn_timeouts": {
+        "normal_seconds": 30.0,
+        "acute_seconds": 30.0
+      },
+      "geometry": {
+        "wheelbase_mm": 75,
+        "sensor_to_axle_midpoint_mm": 143
+      },
+      "direction": "A",
+      "start_point": "A",
+      "backtrack_timing": {
+        "reverse_seconds": 0.7,
+        "forward_seconds": 0.7
+      },
+      "sweep_seconds": {
+        "normal": 3.6,
+        "acute": 5.4
+      }
+    },
+    "events": 7802,
+    "observations": 1841,
+    "images": 702,
+    "image_policy": "2 fps plus kind/decision changes; every observation and event recorded",
+    "error": "",
+    "result": {
+      "return_code": 0,
+      "error": "",
+      "state": "stopped",
+      "telemetry": {
+        "marker_count": 34,
+        "sensors": {
+          "X1": 1,
+          "X2": 1,
+          "X3": 1,
+          "X4": 1
+        },
+        "mode": "braking",
+        "message": "丢线回线 · 第 1 轮，换向前观察",
+        "motor_pwm": {
+          "M1": 0,
+          "M2": 0,
+          "M3": 0,
+          "M4": 0
+        },
+        "follow_mode": "vision",
+        "dht_enabled": true,
+        "pwm_limit": 900,
+        "phase": "follow",
+        "turn_index": 0,
+        "next_turn": null,
+        "fault": null,
+        "vision_fresh": false,
+        "turn_execution": null,
+        "straight_control": {
+          "recenter_brake_seconds": 0.0,
+          "soft_confirm_seconds": 0.04,
+          "soft_confirm_samples": 3,
+          "soft_min_actual_pwm": 500,
+          "candidate_side": null,
+          "candidate_samples": 0
+        },
+        "visual_turn_phase": "follow",
+        "visual_turn_side": "right",
+        "visual_turn_kind": null,
+        "visual_turn_timeout_seconds": 30.0,
+        "visual_turn_timeouts": {
+          "normal_seconds": 30.0,
+          "acute_seconds": 30.0
+        },
+        "visual_decision": {
+          "phase": "follow",
+          "raw_kind": "none",
+          "sensors": {
+            "X1": 1,
+            "X2": 1,
+            "X3": 1,
+            "X4": 1
+          },
+          "vision_fresh": true,
+          "ir_line": false,
+          "visual_straight": false,
+          "confirmed_side": null,
+          "confirmed_kind": null,
+          "turn_kind": null,
+          "turn_timeout_seconds": 30.0,
+          "recovery_phase": "backtrack_observe",
+          "backtrack_round": 1,
+          "backtrack_rounds": 2,
+          "backtrack_step": 0,
+          "backtrack_pwm": 500,
+          "backtrack_seconds": 0.06,
+          "backtrack_limit_seconds": 6.0,
+          "search_duration_ms": 200,
+          "reason": "丢线回线 · 第 1 轮，换向前观察"
+        }
+      }
+    }
+  },
+  "clock_offset_range_s": 0.074,
+  "stop": [
+    15303
+  ],
+  "recovery_after_last_marker": 15110
+}
