@@ -12,8 +12,20 @@
 | 13–16 | 电气集成、网页控制台和联调 | [接线](sections/hardware/) · [车载控制](sections/software/control-en.tex) |
 | 17–23 | 视觉辅助巡线、丢线后的找回、纯视觉巡线的验证范围和漏点补采 | [实车证据](sections/software/README.md) · [视觉试验](sections/group/visual-trials.tex) |
 | 24–28 | 温湿度采集与测绘 | [采集策略](sections/software/sampling-en.tex) · [五轮数据与 MATLAB 脚本](classroom_multirun/README.md) |
-| 29–32 | 讨论、结论、声明、参考文献与工程证据索引 | [小组章节](sections/group/) · [文献](references.bib) · [版本与场次](sections/group/evidence.tex) |
+| 29–32 | 局限性与后续改进、结论、声明、参考文献与工程证据索引 | [小组章节](sections/group/) · [文献](references.bib) · [版本与场次](sections/group/evidence.tex) |
 
-## 协作方式
+## 分支导航
 
-`main` 保存小组审阅稿，`newest` 保存合稿工作稿。成员在 `he`、`yi`、`hang`、`xi` 更新各自章节，先汇入 `newest`，审阅后再同步到 `main`。[教师原始模板](https://github.com/leeee00000/rbe201_group_report/tree/template) 保留在 `template` 分支。更新章节时沿用根目录模板，保留源数据与复现脚本。
+| 分支 | 用途 | 在哪里核对 |
+|---|---|---|
+| [main](https://github.com/leeee00000/rbe201_group_report/tree/main) | 小组共同审阅的双语版本 | 仓库根目录的两份 PDF |
+| [newest](https://github.com/leeee00000/rbe201_group_report/tree/newest) | 汇总各成员的更新，同步中英文正文、图表和交叉引用 | main.tex、main-zh.tex |
+| [he](https://github.com/leeee00000/rbe201_group_report/tree/he/sections/mechanical) | 机械设计、制造、有限元和本稿采用的直行仿真 | [Straight60 原始算例](https://github.com/leeee00000/rbe201_group_report/tree/15f51d402ea36467d75a39b2339ca309bf32cf98/sections/mechanical/assets/motion/Straight60) |
+| [yi](https://github.com/leeee00000/rbe201_group_report/tree/yi/sections) | 接线、车载控制、巡线与环境采集 | hardware 和 software |
+| [hang](https://github.com/leeee00000/rbe201_group_report/tree/hang/classroom_multirun) | 温湿度测绘、各轮数据及脚本 | classroom_multirun |
+| [xi](https://github.com/leeee00000/rbe201_group_report/tree/xi/sections/motion) | 保留早期运动分析资料供追溯 | 首次装配存在问题，合稿只使用上方 Straight60 |
+| [template](https://github.com/leeee00000/rbe201_group_report/tree/template) | 教师原始模板 | 课程文档类、校徽及元信息 |
+
+成员从各自分支提交对应章节与复现材料。整合时在 newest 核对双语 PDF 的页码、证据链接和原始数据版本，审阅后将同一提交同步到 main。成员分支仅保留各自负责的材料。
+
+视觉控制的迭代记录在[小车仓库的 mingxi 分支](https://github.com/leeee00000/rbe201project/tree/mingxi/Mingxi_Vision)。第 23 页和第 32 页标明了本稿使用的实验场次和版本。补充新场次时请同时标注红外在转向、停车和采样中的作用。

@@ -1,45 +1,45 @@
-\section{Discussion and Limitations}\label{sec:discussion}
+\section{Limitations and future work}\label{sec:discussion}
 
-\textbf{What equal wheel speeds predict.}
-Straight60 settled near the rolling speed after 0.12~s. The prescribed
-wheel speeds remove a source of variation present on the robot. A field
-check would need independent measurements of wheel speed and heading
-under the full payload. Neither the replay nor the static plate analysis
-measures electrical energy per run.
+\noindent\textbf{1. Battery charge before a run}\par\nobreak
+\noindent The controller and motors had separate lithium battery packs
+(Figure~\ref{hw-wiring}). Neither showed the remaining charge clearly.
+Some tests ended early when a pack ran out. Restoring power and repeating
+the interrupted section reduced the time available for tuning. We plan to test packs with readable charge levels on both
+circuits. Recording the charge before and after a complete run would help
+us decide when to change a pack before starting the next test.
 
-\textbf{What the turn evidence establishes.}
-The right-angle and acute sequences show the car leaving on the intended
-branch. The early return along the approach explains why the controller
-checks the exit while driving forward. In Table~\ref{sw-trace}, accepting
-the first centred reading would have ended the turn only 38~ms before the
-outer probe encountered tape again. Waiting for 220~ms filters that event,
-at the cost of extra time and motion. The recovery in Table~\ref{sw-adjust}
-also shows why a fixed pivot alone can be insufficient.
+\par\medskip\noindent\textbf{2. Wheel fit and turning response}\par\nobreak
+\noindent Small variations in the fit between the wheel hub and the short shaft
+coupler (Figure~\ref{mech-coupler}) initially caused the vehicle to wobble.
+Several revisions to the coupler largely eliminated the wobble. Turning
+response still varied during repeated tests. As the tread wore and picked
+up dirt from the floor, the robot responded more slowly to steering
+commands on bends. We attribute this to changes in tyre grip, although
+we did not measure the coefficient of friction.
 
-The team stopped the 14 December 14:34 trial manually. The log for the
-15 December 14:48 pass also records a stop request~\cite{vehicle,field}. The available clips and logs do not establish
-which sections, if any, were remotely steered. We cannot assign start or end
-positions to remote operation or claim an uninterrupted autonomous run.
-The clips, five mapping runs and later vision trials serve different purposes and
-do not form a denominator for a mission success rate.
+We would first repeat the same turns with the current wheels before and
+after cleaning. We would then compare them with Mecanum wheels under
+the same load, on the same floor and at the same approach speed. Time
+to regain the exit line and the fraction of successful exits
+would show whether a wheel change improves cornering.
 
-\textbf{Two ways to recover a reading.}
-On 15 December the controller retried failed reads and recovered six results.
-The two stationary readings on 18 December addressed a different problem.
-The infrared trigger had been missed, so the controller needed evidence
-that the robot was still near the intended bar before requesting a reading.
-A surveyed marker position and independent video of the stop would let
-us measure that error directly.
+\par\medskip\noindent\textbf{3. Limited sampling at different times of day}\par\nobreak
+\noindent The 50 sites in Figure~\ref{fig:hang-map} were sampled on a single pass. Temperatures spanned only $0.1\,^{\circ}\mathrm{C}$. At the 33 markers shared by two
+passes on 15 December, the later readings averaged
+$0.60\,^{\circ}\mathrm{C}$ lower and relative humidity averaged 1.36
+percentage points higher. These differences make it difficult to separate
+the effect of location from changes over time.
 
-\textbf{What the environment map resolves.}
-For the 15 December map, the position of the DHT11 at
-the instant of sampling remains uncertain. The drive has no encoder feedback,
-and the queue can deliver a reading after a turn. A constant offset from the
-trigger icon would be unreliable as heading changes. The small temperature
-step also coincided with time along the route. For a repeat test we would
-survey the right-hand cells, record probe position alongside the trigger and
-reply, and compare repeated passes with the stationary reference described
-in Section~\ref{sec:hang-room}.
+We plan to collect temperature and relative humidity at the same sites
+in the morning, at midday and in the evening over several days. Alternating
+the direction of travel and logging a fixed reference sensor throughout
+each pass would help us check whether the same differences recur at the
+same locations.
+
+\par\medskip\noindent \textit{Scope of the field evidence.} The team manually stopped the run that began at 14:34 on 14 December. The log for the 15 December 14:48 run also records a stop request~\cite{vehicle,field}. The records
+do not establish whether or when an operator steered remotely. The available trials
+support the individual manoeuvres and sampling results, but cannot
+establish a full-route autonomous completion rate.
 
 \section{Conclusion}\label{sec:conclusion}
 
