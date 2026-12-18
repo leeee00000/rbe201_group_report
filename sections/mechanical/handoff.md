@@ -1,10 +1,12 @@
-# 机械设计与制造 · xi 交接
+# 机械设计与制造 · 合稿交接
 
 [英文合稿正文](full-en.tex) · [中文审阅正文](full-zh.tex) · [英文预览](preview-en.pdf) · [中文预览](preview-zh.pdf)
 
 本节基于 [he 的原始素材提交 ed10275](https://github.com/leeee00000/rbe201_group_report/commit/ed1027558937c4d71c8316138d1a643a828765fb)。两份独立预览均为 4 页，含 7 组图和 1 张表。原始素材未改，课程模板、主稿和其他章节保持原样。
 
 ## 合稿与复现
+
+课程模板由 [template](https://github.com/leeee00000/rbe201_group_report/tree/template) 统一维护。单独编译时，将模板导出到空目录，再按原相对路径放入 `sections/mechanical/`，在该目录根部运行下方的编译步骤。合稿时只复制 `sections/mechanical/`，保留合稿现有的主文件、模板和元数据。请勿将整个 `he` 分支直接合并到合稿，以免同步删除模板。
 
 在仓库根目录的主文已有 section 下选用一个版本。两版共用 mech- 标签，同一文档只引入其中一版。预览入口中的父级计数仅供单章试排，合稿后图表自动重编号。
 
