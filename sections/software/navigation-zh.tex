@@ -1,0 +1,152 @@
+% SW-TURN-ENTRY
+\subsection{视觉辅助巡线}\label{sw-turns}
+
+在一次早期右弯试验中，小车前移 0.50~s 后起转，此时探头仍主要压在入线上。程序随后报告回中，现场却看到小车沿来路返回。为避免把原线当成出口，我们将起转位置和出口确认分开判断。图~\ref{sw-acute} 中的两支胶带说明了这个问题。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.229\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/top.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.229\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/side.jpg}
+\end{minipage}
+\caption{俯视可辨两支胶带，侧视显示前探头与车身的相对位置。本组静态照片。}\label{sw-acute}
+\end{figure}
+
+% SW-RIGHT
+\textbf{直角。} 相机能看到探头前方的胶带。若从看见弯道就开始计时，识别距离的变化会改变起转位置。图~\ref{sw-field-right} 中，车头先到达折角，再转向画面左侧。末帧中，原来向下延伸的入线已落在车尾之后。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-1.jpg}\par
+\textcolor{teal!75!black}{\textbf{1}}\enspace 接近折角\hfill 0.27~s
+\end{minipage}\qquad%
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-2.jpg}\par
+\textcolor{teal!75!black}{\textbf{2}}\enspace 车头转向\hfill 2.50~s
+\end{minipage}\par\medskip
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-3.jpg}\par
+\textcolor{teal!75!black}{\textbf{3}}\enspace 前端压住出线\hfill 4.13~s
+\end{minipage}\qquad%
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-4.jpg}\par
+\textcolor{teal!75!black}{\textbf{4}}\enspace 沿横线驶离\hfill 7.13~s
+\end{minipage}
+\caption{小车通过直角后沿左侧横线驶离。本组外部录像，时间相对片段起点（s）。}\label{sw-field-right}
+\end{figure}
+
+另一次直角试验中，小车向右转。主线在横向出口处终止，四路全黑未触发横标计数。探头越过线端后才开始计时前移，车身因而能更靠近折角再转。
+
+\swKeepIntro
+\input{sections/software/full-assets/corrections-zh}%
+\swRightObservation
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.71\linewidth]{sections/software/figures/log-evidence/composites/F02.jpg}
+\caption{转动中黑线一度离开视野，随后重新出现。本组 12 月 14 日车载序列，时间相对首图（s）。}\label{sw-right}
+\end{figure}
+
+相机尚未识别直线时，右外探头已触黑。控制器继续转动，待黑线移到内探头后向前确认。只有观察到车身沿新直线驶出，才能从外部验证走对了出口。
+
+% SW-V-RUN
+\textbf{锐角。} 图~\ref{sw-field-acute} 中的小车沿画面上方的支线接近尖端，车头绕过汇合处，最后沿下方斜线向右驶离。末帧中两支黑线已在车后分开，车头沿着下支，排除了沿上支原路折返的情况。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-1.jpg}\par
+\textcolor{teal!75!black}{\textbf{1}}\enspace 沿上支接近\hfill 0.00~s
+\end{minipage}\qquad%
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-2.jpg}\par
+\textcolor{teal!75!black}{\textbf{2}}\enspace 绕尖端转向\hfill 3.03~s
+\end{minipage}\par\medskip
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-3.jpg}\par
+\textcolor{teal!75!black}{\textbf{3}}\enspace 前端朝向下支\hfill 6.93~s
+\end{minipage}\qquad%
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-4.jpg}\par
+\textcolor{teal!75!black}{\textbf{4}}\enspace 沿斜线驶离\hfill 9.30~s
+\end{minipage}
+\caption{车头从 V 形入线转向另一支并沿下支驶离。本组外部录像，时间相对片段起点（s）。}\label{sw-field-acute}
+\end{figure}
+
+在另一次锐角试验中，相机已能分辨两支线，探头却仍在入线上（图~\ref{sw-v-run}）。控制器沿原线接近尖端，越线后再短暂前移。即使最初判断为直角，起转前看清同侧尖端仍可改用锐角时序。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{sections/software/figures/log-evidence/composites/F03.jpg}
+\caption{首图已见两支，末图恢复直线视野。本组 12 月 14 日锐角左转记录，时间相对首图（s）。}\label{sw-v-run}
+\end{figure}
+
+\swKeepIntro
+% SW-TRACE
+表~\ref{sw-trace} 中，外探头首次触线后仍需继续转动。第一次居中仅维持 38~ms，右外探头便再次触黑。车身沿弧线修正后，第二次确认持续了 220~ms。
+
+\begin{table}[!htb]
+\caption{锐角触线与确认。本组 12 月 14 日板端时间（UTC+8），X1 至 X4 中 0 表示黑。}\label{sw-trace}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+时间 & X1--X4 & 动作\\
+\midrule
+14:34:34.641 & 0111 & 左外探头触线，继续转动\\
+14:34:35.244 & 1001 & 向前确认\\
+14:34:35.282 & 1000 & 右外探头触黑，中断确认\\
+14:34:36.600 & 1001 & 重新计时\\
+14:34:36.820 & 1001 & 恢复巡线\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SW-ANCHOR
+\textbf{两类弯道的时序。} 方向锁定需要两个不同的相机帧指向同侧，间隔不超过 0.6~s，每帧置信度至少为 0.70。首次转动前，若新图像显示主线贯通且为横标，控制器可以撤销转向。
+
+12 月 14 日这轮试验采用越线计时。四路连续见白 40~ms 后，以 PWM 500 继续前移。若接近已达 2.0~s，程序也会开始计时，避免一直等待。直角前移 0.25~s，锐角前移 0.20~s。分开设置这两个时长，便可单独调整车身相对折角或尖端的起转位置。两者随后均以 PWM 600 脉冲转向，通电、停顿各 300~ms。
+
+% SW-EXIT
+直角出口通常从一侧扫入探头阵列。紧凑的 V 形却可能同时覆盖两侧外探头，转动中没有全白间隙。此时程序跟踪哪一侧先离开黑带，再向候选出口弧行对正。两种弯道都要求已找到候选出口，两外探头为白、至少一个内探头为黑，并在向前行驶时持续满足这一条件（图~\ref{sw-logic}）。
+
+% SW-CODE
+\begin{figure}[H]
+\centering
+\begin{minipage}{\linewidth}
+\def\swkey#1{\textcolor{blue!55!black}{\textbf{#1}}}
+\def\swstr#1{\textcolor{teal!70!black}{#1}}
+\def\swrow#1#2{\noindent\makebox[4em][r]{\color{black!60}#1\quad}\strut#2\par}
+\textbf{A\quad 越线后启动前移计时}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{984}{\swkey{if} self.entry\_clear\_at \swkey{is not None and} \textbackslash}
+\swrow{}{\hspace*{1.575em}now - self.entry\_clear\_at >= \textbackslash}
+\swrow{}{\hspace*{1.575em}RECOVERY\_IR\_CONFIRM\_SECONDS - 1e-9:}
+\swrow{985}{\hspace*{2.1em}self.advance\_at = now}
+\swrow{986}{\hspace*{2.1em}self.entry\_trigger = \swstr{'clear'}}
+\swrow{987}{\swkey{elif} now - self.at >= approach\_limit:}
+\swrow{988}{\hspace*{2.1em}self.advance\_at = now}
+\swrow{989}{\hspace*{2.1em}self.entry\_trigger = \swstr{'approach\_limit'}}
+\end{minipage}}\par\medskip
+\textbf{B\quad 向前接线并确认回中}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{1061}{robot.drive\_pwm(command, command)}
+\swrow{1062}{\swkey{if} now - self.center\_since < .22 - 1e-9:}
+\swrow{1063}{\hspace*{2.1em}\textcolor{black!60}{\# ... diagnostic update omitted}}
+\swrow{1064}{\hspace*{2.1em}\swkey{return} self.decision[\swstr{'reason'}]}
+\swrow{1065}{self.reset\_backtrack()}
+\swrow{1066}{self.phase = \swstr{'follow'}}
+\end{minipage}}
+\end{minipage}
+\caption{本组程序节选。保留源行号，长条件折行，省略诊断语句及两段以外的代码。}\label{sw-logic}
+\end{figure}
+
+A 段把识别方向和前移计时分开，减少远处提前识别造成的过早起转。B 段在 0.22~s 内保持确认状态。若中途偏离，调用方清空计时，因而表~\ref{sw-trace} 中第一次触线的时间不会计入第二次确认。
+
+\clearpage
+% SW-RECOVERY / SW-ADJUST / SW-LOSS
+\subsection{丢线后的找回}\label{sw-robust}
+\input{sections/software/full-assets/recovery-zh}

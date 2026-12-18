@@ -1,0 +1,37 @@
+\clearpage
+\UnnumberedSection{额外功能与验证结果}\label{sec:extensions}
+实验手册已包含电机测试、横标检测和带时间戳的传感器记录~\cite{manual}。下表列出小组在此基础上增加的功能。点击右栏页码可直接查看对应的实物、仿真或实车记录。
+\begin{table}[H]
+\caption{各项功能的实现情况、验证结果与证据位置~\cite{mechanical,vehicle,field,fea,mapping,platecheck,visionarchive,straight}。}\label{tab:extensions}
+\let\footnotesize\relax\fontsize{11}{13.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\go}[2]{\hyperlink{page.\getpagerefnumber{#1}}{\textcolor{teal!75!black}{\textbf{#2}}}}
+\newcommand{\atpg}[1]{\go{#1}{第~\pageref*{#1}~页}}
+\newcommand{\ppg}[2]{\go{#1}{第~\pageref*{#1}--\pageref*{#2}~页}}
+\newcommand{\feat}[1]{\textbf{\color{blue!32!black}#1}}
+\newcommand{\sepfeat}{\\[7pt]\specialrule{.22pt}{0pt}{7pt}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.193\linewidth}>{\raggedright\arraybackslash}p{.133\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.154\linewidth}@{}}\toprule
+\textbf{功能} & \textbf{验证状态} & \textbf{实现方式与结果} & \textbf{查阅位置}\\\midrule
+\feat{探头调节与换壳} & 已制作 & 用 MGN7 滑轨同步调节四个探头的高度。提手和翻盖外壳共用同一底盘。 & \ppg{mech-guide}{mech-cover}\par 图~\ref{mech-guide}--\ref{mech-cover}
+\sepfeat
+\feat{底盘减重} & 打印与仿真 & 保留两个后安装孔的完整孔缘，切片器预计每件\textbf{节省 13.17~g 耗材}。 & \atpg{tab:deck}\par 表~\ref{tab:deck}
+\sepfeat
+\feat{四轮直行分析} & 运动仿真 & 四轮各设 60~rpm，5 秒内\textbf{前进 1.01046~m}，终点横向偏移约 0.176~mm。 & \ppg{motion-study}{m:dir}\par Straight60
+\sepfeat
+\feat{网页监控与调参} & 实车验证 & 网页实时显示相机画面，支持调整驱动参数、保存直线参照。 & \ppg{sw-console}{sw-camera}\par 图~\ref{sw-console}、\ref{sw-camera}
+\sepfeat
+\feat{视觉辅助巡线} & 实车验证 & 相机与红外探头区分横标和弯道。小车在\textbf{直角弯和锐角弯}均驶入目标支线。 & \ppg{sw-field-right}{sw-v-run}\par \hyperref[sw-field-acute]{V01}、\hyperref[sw-field-right]{V02}
+\sepfeat
+\feat{丢线后的找回} & 实车验证 & 转弯时若无法对准出口，小车先后退再前进，换位找线。一次实测中，从触发到恢复巡线用时 \textbf{4.761~s}。 & \ppg{sw-flowchart}{sw-adjust}\par \hyperref[sw-search]{V03}、表~\ref{sw-adjust}
+\sepfeat
+\feat{纯视觉巡线} & \textcolor{brown!78!black}{\textbf{研发中}} & 直道录像回放中，视觉里程计将 331~ms 横偏预测的平均绝对误差从 3.739~mm 降至 0.815~mm。\par\textbf{关闭红外后的全程巡线尚未验证。} & \atpg{sec:odometry}\par 表~\ref{tab:prediction}
+\sepfeat
+\feat{漏点停车补采} & 局部实测 & 实车记录了 34 站中的 6 站。红外触发 4 站，另在 \textbf{S31 和 S29} 停车，用视觉里程计核对位置后补采。 & \atpg{sec:odometry}\par R6g
+\sepfeat
+\feat{拐点采样与重试} & 实车验证 & 新增 \textbf{16 个独立拐点编号}，保留 34 个横标的计数。12 月 15 日的一轮测试中，重试成功取得 6 次读数。 & \ppg{sw-route}{sw-points}\par 表~\ref{sw-results}
+\sepfeat
+\feat{温湿度测绘} & 数据分析 & 50 站均参与三角网格插值。有效面积占比\textbf{从 38.3\% 增至 64.1\%}。 & \ppg{fig:hang-map}{fig:hang-bends}\par MATLAB\\
+\bottomrule\end{tabularx}
+\end{table}
+\noindent 程序版本、实验场次和数据文件见\hyperref[sec:index]{\textcolor{teal!75!black}{第~\pageref*{sec:index}~页的工程证据索引}}。

@@ -1,0 +1,88 @@
+\begingroup
+\setlength{\intextsep}{8pt}
+\captionsetup{skip=7pt}
+\clearpage
+\subsection{Straight-line motion at 60 rpm}\label{motion-study}
+We used the Straight60 study in SOLIDWORKS Motion 2025 to check two aspects of the drive before applying steering feedback. How much distance does the vehicle lose as it starts moving? Once the wheels are rolling, does the chassis maintain its initial heading? In the five-second replay the chassis advanced 1.01046~m and finished 0.176~mm from the initial line~\cite{straight}.
+
+\subsubsection{Wheel assembly and contact model}
+We aligned all four wheel axes and fixed the motors and brackets to the chassis. Each wheel rotates with its short shaft relative to the motor body. The drive signs account for the opposite shaft directions on the two sides. We fixed the ground, released the chassis and defined one solid contact per wheel with precise contact enabled.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/model-en.pdf}
+\caption{Straight60 at launch and wheel centres in the body frame. The arrow points along the initial forward direction. The centre coordinates come from the first four axle records. The two plot axes have different scales.}\label{m:model}
+\end{figure}
+\begin{table}[H]
+\caption{Inputs and exported observations for Straight60 in \texttt{straight.SLDASM}.}\label{m:setup}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Parameter & Setting or source\\\midrule
+Wheel geometry & 65.0~mm diameter from the outer cylinder in \texttt{wheel.SLDPRT}\\
+Drive and gravity & Four prescribed speeds of 60~rpm, $g=9.80665$~m/s$^2$\\
+Time base & 5.00~s at 25~Hz, 126 poses and 125 speed intervals\\
+Axle checks & Four wheels at each pose, 504 records in \texttt{axles.csv}\\
+\bottomrule\end{tabularx}\end{table}
+\textbf{Rolling reference.} With diameter $D$ and prescribed speed $n$, each wheel turns once per second. If the chassis moved immediately at the no-slip speed, then over $T=5$~s it would travel five circumferences.
+\[
+v_0=\frac{\pi Dn}{60}=0.204204~\mathrm{m/s},\qquad
+s_0=v_0 T=1.021018~\mathrm{m}.
+\]
+This reference separates the launch transient from the distance covered at steady speed. The simplified assembly has prescribed wheel speeds. The robot uses motor commands without wheel-speed feedback.
+
+\clearpage
+\subsubsection{From replay frames to forward speed}
+The ground edge at the right stays fixed. After launch the chassis covers nearly equal distances in successive seconds.
+\begin{figure}[H]\centering
+\includegraphics[width=.93\linewidth]{sections/motion/straight60/sequence-en.pdf}
+\caption{Six frames of \href{https://github.com/leeee00000/rbe201_group_report/blob/15f51d402ea36467d75a39b2339ca309bf32cf98/sections/mechanical/assets/motion/Straight60/Straight60.mp4}{\texttt{Straight60.mp4}} in row order. Each uses the same crop and scale. The last video frame is at 4.96~s. The pose export includes the endpoint at 5.00~s.}\label{m:frames}
+\end{figure}
+Let $\mathbf r_i$ be the chassis origin at time $t_i$ and $\mathbf e_f$ the initial forward unit vector (local $-Y$). We projected each displacement onto that fixed axis and placed the interval speed at its midpoint.
+\[
+s_i=(\mathbf r_i-\mathbf r_0)\cdot\mathbf e_f,\qquad
+v_{i+1/2}=\frac{s_{i+1}-s_i}{0.04~\mathrm{s}}.
+\]
+\begin{figure}[H]\centering
+\includegraphics[width=.90\linewidth]{sections/motion/straight60/forward-speed.pdf}
+\caption{Forward speed from all 125 intervals. The dashed line marks the full-run mean of 0.20209~m/s. No smoothing was applied.}\label{m:speed}
+\end{figure}
+The mean over 1--5~s was 0.204196~m/s, with a population standard deviation of 0.000031~m/s across 100 intervals. The lower five-second mean includes the brief acceleration visible at the left of Figure~\ref{m:speed}.
+
+\clearpage
+\subsubsection{Why travel fell short by 10.56 mm}
+Over five seconds the chassis fell 10.560~mm short of ideal rolling, a difference of 1.03\%. By 0.12~s the difference had already reached 10.526~mm. This accounts for 99.7\% of the final shortfall. The remaining 4.88~s added only 0.034~mm.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/start-en.pdf}
+\caption{The first eight speed intervals and the cumulative shortfall $v_0t-s$. The first three speeds were 0.0311, 0.1186 and 0.1998~m/s.}\label{m:start}
+\end{figure}
+\textbf{Initial contact.} The origin moved down 1.349~mm in the first 40~ms. By 80~ms the downward offset was only 0.011~mm. This motion coincided with the rise in speed. The pose record alone cannot separate the effects of wheel slip, contact compliance and the initial placement.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/axle-en.pdf}
+\caption{Downward displacement of the chassis origin and the largest recorded axle angle among the four wheels at each frame. One millidegree (mdeg) equals $0.001^\circ$.}\label{m:axle}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.84\linewidth]{sections/motion/straight60/wheel-review.png}
+\caption{Wheel detail strip from the Straight60 archive. The rear right wheel is \texttt{wheel-7} in the axle file.}\label{m:wheel}
+\end{figure}
+Across 504 records the reported axis offset stayed below $2.1\times10^{-11}$~mm. The largest angle was $0.000696^\circ$ at 1.56~s. These values describe constraint consistency in the solver. Physical assembly tolerances require separate measurements.
+
+\clearpage
+\subsubsection{Forward travel and directional stability}
+We checked the launch axes against \texttt{initial.txt}. Lateral offset is the displacement along initial $+X$. Yaw is the angle of the moving forward axis projected onto the horizontal plane, measured from its launch direction. Figure~\ref{m:path} enlarges the lateral scale to reveal the small drift.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/path-en.pdf}
+\caption{Forward travel and plan view. Each dot marks one second. The plan view uses metres horizontally and millimetres vertically.}\label{m:path}
+\end{figure}
+\begin{table}[H]
+\caption{Travel during each second and cumulative position at the end of that second. Yaw is positive towards the initial $+X$ direction.}\label{m:cycle}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+Time (s) & Step (mm) & Forward (m) & Lateral (mm) & Yaw ($^\circ$)\\\midrule
+1 & 193.672 & 0.19367 & $-0.0366$ & $-0.00969$\\
+2 & 204.198 & 0.39787 & $-0.0713$ & $-0.00967$\\
+3 & 204.196 & 0.60207 & $-0.1067$ & $-0.00964$\\
+4 & 204.197 & 0.80626 & $-0.1413$ & $-0.00965$\\
+5 & 204.195 & 1.01046 & $-0.1756$ & $-0.00964$\\
+\bottomrule\end{tabular*}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/direction-en.pdf}
+\caption{Offset and heading relative to launch. Yaw settles close to $-0.01^\circ$ while the small lateral displacement continues to accumulate.}\label{m:dir}
+\end{figure}
+\textbf{Implication for steering.} Over the last four seconds, each revolution added about 204.2~mm of forward travel and 0.035~mm of lateral drift. Unequal loads, tyre contact and motor response on the robot still call for infrared feedback.
+\endgroup

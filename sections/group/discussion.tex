@@ -1,5 +1,12 @@
 \section{Discussion and Limitations}\label{sec:discussion}
 
+\textbf{What equal wheel speeds predict.}
+Straight60 settled near the rolling speed after 0.12~s. The prescribed
+wheel speeds remove a source of variation present on the robot. A field
+check would need independent measurements of wheel speed and heading
+under the full payload. Neither the replay nor the static plate analysis
+measures electrical energy per run.
+
 \textbf{What the turn evidence establishes.}
 The right-angle and acute sequences show the car leaving on the intended
 branch. The early return along the approach explains why the controller
@@ -13,11 +20,19 @@ The team stopped the 14 December 14:34 trial manually. The log for the
 15 December 14:48 pass also records a stop request~\cite{vehicle,field}. The available clips and logs do not establish
 which sections, if any, were remotely steered. We cannot assign start or end
 positions to remote operation or claim an uninterrupted autonomous run.
-The three clips and five selected sampling runs serve different purposes and
+The clips, five mapping runs and later vision trials serve different purposes and
 do not form a denominator for a mission success rate.
 
+\textbf{Two ways to recover a reading.}
+On 15 December the controller retried failed reads and recovered six results.
+The two stationary readings on 18 December addressed a different problem.
+The infrared trigger had been missed, so the controller needed evidence
+that the robot was still near the intended bar before requesting a reading.
+A surveyed marker position and independent video of the stop would let
+us measure that error directly.
+
 \textbf{What the environment map resolves.}
-The camera identifies route features, while the position of the DHT11 at
+For the 15 December map, the position of the DHT11 at
 the instant of sampling remains uncertain. The drive has no encoder feedback,
 and the queue can deliver a reading after a turn. A constant offset from the
 trigger icon would be unreliable as heading changes. The small temperature

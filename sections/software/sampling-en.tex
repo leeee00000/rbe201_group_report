@@ -1,0 +1,93 @@
+% SW-EXPAND
+\subsection{Sampling at markers and bends}\label{sw-sampling}
+
+The web display labels crossings P01--P34 and uses diamonds for T01--T16. The map registers crossings as S01--S34 after a position check. In the left panel of Figure~\ref{sw-route}, neither end of the course has a trigger between leaving the outermost marker row and returning on the next leg. The revised plan retains the same route and adds bend IDs along both ends and near the start.
+
+% SW-SVG
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.46\linewidth}\centering
+\textbf{Markers only}\quad 34 P\par\smallskip
+\includegraphics[width=\linewidth]{sections/software/full-assets/plan1.pdf}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.46\linewidth}\centering
+\textbf{With bends}\quad 34 P + 16 T\par\smallskip
+\includegraphics[width=\linewidth]{sections/software/full-assets/plan2.pdf}
+\end{minipage}
+\caption{Blue circles mark crossings and orange diamonds mark added bends. Team MATLAB schematics use one layout and the 15 December ID sequence to compare plans. Positions are schematic.}\label{sw-route}
+\end{figure}
+
+% SW-TRIGGER
+In the schematic, P28 used to be followed directly by P29. T13 and T14 now request readings as the robot leaves one leg and turns into the next. At the opposite edge, T03 and T04 fill the gap between P08 and P09. The console records pending and final readings separately from route progress.
+
+On 15 December, the shallow kink T01 between P01 and P02 triggered during line following. The other 15 bend requests were logged within 0--2~ms of the corresponding pivot events. This close timing applies only to the requests. A sensor reply could arrive considerably later.
+
+% SW-QUEUE
+\textbf{Missing readings and retries.} A missed marker creates no request to retry. Once a request exists, a blank cell may reflect a pending read, an invalid reply or a stale display. The queue retains the original ID and matches replies to the current attempt so that a late pending update cannot overwrite success.
+
+The archived implementation issues one DHT11 command at a time, at least 2~s apart. First attempts at new sites take priority. An invalid reply permits two more attempts within a 10~s deadline. Table~\ref{sw-results} separates course progress, requested IDs and final responses.
+
+% SW-RESULTS-TABLE
+\begin{table}[!htb]
+\caption{Team trial on 15 December. Progress, sampling IDs and returned values are counted separately.}\label{sw-results}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Measure & Result & Basis\\
+\midrule
+Markers passed & 34/34 & Marker events against plan, excluding bends\\
+Requested IDs & 34 P + 16 T & 50 distinct IDs in route order\\
+Successful replies & 50/50 & One final success per request, including retries\\
+Temperature and RH & 14.1--14.2~$^{\circ}$C, 53.0\,\% RH & Final readings only. All recorded RH values agree.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SW-OUTCOME
+Reaching 34 confirms that the program counted the planned number of marker passages. Each bend generated a separate request without advancing that count. To establish data completeness we checked the final status of every request. The archived code predates bend sampling. We therefore used the trial events to establish the bend timing\ifdefined\GroupDraft~\cite{field}\fi.
+
+\swKeepIntro
+% SW-POINTS
+The results in Figure~\ref{sw-points} include P28, T13, T14 and P29. Matching IDs and trigger times in the archive pairs each of the 50 pending requests with one final success. Five readings succeeded on the second attempt. T02 took three attempts.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.317\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/readings.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.317\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/history.jpg}
+\end{minipage}
+\caption{The results list reports 50 successes alongside the corresponding run archive. Team console, 15 December.}\label{sw-points}
+\end{figure}
+
+% SW-LATENCY
+T02 triggered at 14:49:21.056 and returned at 14:49:25.157. In those 4.101~s
+the robot could have moved away from the tip.
+\ifdefined\GroupDraft
+
+\textbf{From the console to the floor plan.}
+The console gives the operator a running count. To reconstruct the pass we
+kept the run, trigger order, station ID, request and reply times, and the
+temperature and RH from the final valid response. Sorting by reply time
+could place a delayed read after a later station. Pairing it with its request
+keeps it at the planned location and makes the delay visible.
+
+The request for bend T13 between crossings P28 and P29 in Figure~\ref{sw-points}
+was logged at 14:52:32.940. Its second attempt returned $14.1\,^{\circ}\mathrm{C}$
+and 53\% RH at 14:52:35.037. The map uses one observation at T13 with a
+2.097~s delay. Section~\ref{sec:hang-room}
+checks those locations against the route and tests which of them support
+the interpolated surface.
+\else
+% SW-LIMITS
+\subsubsection{Validation and limits}\label{sw-limits}
+
+All three clips show the car driving away along the exit tape. Independent onboard evidence explains comparable turns, with no common time base for frame matching. The team stopped the robot manually on 14 December. A stop request was logged on 15 December. Remote steering and the extent of uninterrupted autonomous travel in the clips remain unverified. These cases cannot establish a full-course autonomy rate.
+
+\swInterpolationResult
+
+% SW-HANDOFF
+The MATLAB input retains run ID, order, site ID, source events, trigger and result times, temperature and humidity. Registration requires the actual start and direction, flags for delays and gaps for missing values. The earlier map of 14 December used a separate dataset.
+
+\noindent See \nolinkurl{full-assets/sources.md} in the software section for sources and methods.
+\fi

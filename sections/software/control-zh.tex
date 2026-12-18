@@ -1,0 +1,125 @@
+% SW-TITLE
+% Prefer a break if the introduction and its illustration would separate.
+\providecommand{\swKeepIntro}{%
+  \par\begingroup
+  \dimen0=17\baselineskip
+  \vskip 0pt plus \dimen0\penalty-100
+  \vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+  \vskip-\dimen0\vskip0pt
+  \endgroup}
+
+
+% SW-ARCH
+\subsection{车载控制与网页控制台}\label{sw-architecture}\label{sw-system}
+
+在教室的蛇形胶带路线上，小车需要在横标处直行，在路线尽头转入下一段。两段录像展示正常直角和锐角转弯，第三段记录直角处短距离换位后回线。另一轮采集把触发位置从四排横标扩展到两侧回转区，34 个横标和 16 个拐点编号都收到了温湿度读数。测绘时可按编号和时间把这些记录与路线对应起来。
+
+% SW-FIELD
+图~\ref{sw-track} 中，横标集中在直道上，连接相邻直道的短边则位于横标以外。出发前，操作员在网页选择起点和方向，设置驱动上限并启用采集。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.64\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/track.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.274\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/basic.jpg}
+\end{minipage}
+\caption{教室胶带路线及启动设置。本组场地照片经裁切和明暗调整，右图为移动端界面。}\label{sw-track}
+\end{figure}
+
+% SW-FLOW
+启动时，网页将电机板、红外输入和 DHT11 接口的控制权交给板端程序。图~\ref{sw-flow} 展示板端如何把同一次路线判断用于运动控制和采集。
+
+\begin{figure}[!htb]
+\centering
+\begin{tabular}{@{}c@{\enspace$\longrightarrow$\enspace}c@{\enspace$\longrightarrow$\enspace}c@{}}
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering 网页设置\\相机与四路红外}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering 板端巡线\\与转弯判断}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering 串口驱动板\\与四个电机}} \\
+\multicolumn{3}{c}{$\downarrow$} \\
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering 横标与拐点\\路线编号}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering 事件触发\\DHT11 读取队列}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering 网页读数\\与带时间戳的存档}}
+\end{tabular}
+\caption{运动决策产生采集事件，传感器回复另行归档。根据本组程序和实车记录绘制。}\label{sw-flow}
+\end{figure}
+
+网页显示已通过的横标及下一目标。车标只能指示所在区间，无法显示区间内的准确进度~\cite{vehicle}。相机先看前方路线的形状，四路下视红外探头再判断车底的胶带位置。控制器可在等待读数时继续更新电机指令，因此网页上的读数可能晚于车辆经过该处的时刻。
+
+\swKeepIntro
+% SW-ITER
+\subsection{从底层联调到稳定巡线}\label{sw-validation}
+
+% SW-CONSOLE
+网页提供手动调试和自动运行两种工作方式（图~\ref{sw-console}）。手动模式用于逐路检查硬件。切换到自动运行后，操作员仍可查看遥测或停车，两次网页刷新之间的转向由板端独立完成。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.4\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/status.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.46\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/nav.jpg}
+\end{minipage}
+\caption{设备连接状态与运行模式可分别查看。本组移动端控制台。}\label{sw-console}
+\end{figure}
+
+% SW-BOARD
+\textbf{从指令到车轮。} 电机板启动时四路输出归零。我们先点动左侧的 M3、M4，再核对右侧的 M1、M2。左右两组均能按指令前进后，才用两侧驱动差来纠偏。图~\ref{sw-io} 说明了为什么必须同时查看编辑值、下发值和探头电平。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.34\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ready.jpg}\par\smallskip
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ir.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.41\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/pwm.jpg}
+\end{minipage}
+\caption{停车时 M2 编辑值为 3600，最近下发的四路指令仍为零。本组手动调试界面。}\label{sw-io}
+\end{figure}
+
+% SW-STRAIGHT
+图中四路探头均为白底电平 1，压到黑带时对应通道变为 0。直行时，程序对见黑探头的横向权重取平均值，降低偏向黑线一侧的脉宽调制（PWM）指令。每侧两台 TT 电机共用一组指令。探头提供方向反馈，驱动板没有轮速反馈，单凭 PWM 无法推算行驶距离。
+
+轻微偏线曾引起反复点刹。我们取消了每次微调后的 80~ms 制动，改为至少三次采样同向偏离、跨度达到 40~ms 才纠偏。车底信号能修正当前偏差，但无法单独判断前方黑带是否继续延伸。
+
+\swKeepIntro
+% SW-CAMERA
+\textbf{建立直线参考。} 将车身沿直线摆正，保存相机各采样行的胶带中心。行驶时，我们把新检测到的中心与参考位置逐行比较（图~\ref{sw-camera}）。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.295\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/calibrate.jpg}\par\smallskip
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/decision.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.30\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/live.jpg}
+\end{minipage}
+\caption{左侧为标定和空闲诊断，右侧为直线上的实时检测。本组控制台分次截图。}\label{sw-camera}
+\end{figure}
+
+右图红线连接参考中心，蓝点是当前中心。此帧帧龄为 0.22~s，偏差中位数为 5.8 像素。这个量描述图像偏移，换算为地面距离还需要相机几何标定。左下的提示来自空闲界面，不能据此判定行驶中丢线。
+
+% SW-TEST
+\textbf{区分横标和出口。} 为检验压过一条宽线会不会重复计数，我们先用双横标工具单独检查锁存，再对照实车相机中两种相似的横向黑带（图~\ref{sw-test}）。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.255\linewidth}\centering
+\includegraphics[width=1\linewidth,trim=0 920 0 0,clip]{sections/software/figures/field-console/derived/test.jpg}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 360 0 615,clip]{sections/software/figures/field-console/derived/test.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.42\linewidth}\centering
+\includegraphics[width=1\linewidth,trim=0 556 0 278,clip]{sections/software/figures/log-evidence/composites/F01.jpg}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 0 0 834,clip]{sections/software/figures/log-evidence/composites/F01.jpg}
+\end{minipage}
+\caption{左为双横标工具初态，右为直角与横标的原图及标注。本组调试界面及 12 月 14 日车载图像。}\label{sw-test}
+\end{figure}
+
+% SW-CROSS
+左侧尚未启动，计数为 0/2。工具以 50~Hz 检查，四路全黑持续 40~ms 后计一次，退出全黑持续 100~ms 才重新允许计数。右下主线穿过横标，该次全黑使计数增至 1。右上主线只向一侧拐出，入弯时同样四路全黑，计数却保持为 5。
+
+全场程序允许近期视觉确认的近处横标立即响应全黑。刚发现弯道后的 0.45~s 内，程序抑制未经视觉确认的触发。这能减少误计，但车辆还需决定何时离开入线。

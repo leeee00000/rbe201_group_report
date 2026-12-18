@@ -6,15 +6,17 @@ The software snapshot does not establish which build ran on the vehicle.
 
 \begin{table}[H]
 \caption{Source records for the report. The vehicle archive contains selected
-runs. The three report snapshots preserve the supplied chapters and their source material.}
+runs. The report snapshots preserve the supplied chapters and their source material.}
 \label{tab:versions}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 Collection & Git commit\\
 \midrule
 Vehicle code and manual~\cite{manual,vehicle} & \texttt{680c150d2dbf9d99d8cdf26305b2a991c05e3425}\\
+Vision trials~\cite{visionarchive} & \texttt{5787a0605587b3b13982c8891709a5b600fa14cc}\\
 Run archives~\cite{field} & \texttt{7911ba45fbc4843c2f8a2d62c65f68c278e79d8f}\\
 Mechanical and FEA~\cite{mechanical,fea} & \texttt{adaf59f35c4251647c43b8b46842d3d6f7f8eba1}\\
+Straight60~\cite{straight} & \texttt{15f51d402ea36467d75a39b2339ca309bf32cf98}\\
 Hardware and software & \texttt{9eeb7b327037a8f523c4498789e800351b1dd82a}\\
 Mapping~\cite{mapping} & \texttt{a5087745d12bdf7a708997ec82d4db7c4719c0b6}\\
 \bottomrule
@@ -40,11 +42,13 @@ Start & Run identifier & Main use\\
 
 \textbf{Build and analysis.} In \nolinkurl{sections/mechanical/},
 \nolinkurl{model-dimensions.csv} identifies the printed-part models.
-The team lead designed the assembly and the university provided printing facilities. The structural study archived by He.Liu under
+The team lead designed the assembly and the university provided printing facilities. The study under
 \nolinkurl{assets/fea/model-pro/} includes the displacement plot and
 \nolinkurl{Chassis_Topology_Optimization_Report_EN.docx}.
 The connection diagram in \nolinkurl{sections/hardware/wiring.tex} incorporates
 the team lead's confirmation of the infrared supply.
+
+\textbf{Motion.} The saved study requested an update after solving. We used the archived replay and verified both derived CSVs against \nolinkurl{poses.csv}~\cite{straight}.
 
 \textbf{Control and video.} Under \nolinkurl{Sources/RBE201TC/}, see
 \nolinkurl{line_follower.py}, \nolinkurl{field_vision.py},
@@ -52,8 +56,12 @@ the team lead's confirmation of the infrared supply.
 The software chapter's \nolinkurl{full-assets/frames.csv} links the acute,
 right-angle and repositioning frames to clips V01, V02 and V03.
 The board traces are indexed in \nolinkurl{full-assets/sources.md}.
-The 14 December stop is documented in the field note numbered 09 in
-\nolinkurl{Sources/docs/}.
+
+
+\textbf{Extensions.} The individual study~\cite{platecheck} documents the hole sections
+(Fig.~4), static response (Table~3) and slicer totals (Table~8).
+In the vision archive~\cite{visionarchive}, see \nolinkurl{02_vo/trim/results.json},
+\nolinkurl{03_light/L05a} and \nolinkurl{04_route/141805/points.csv}.
 
 \textbf{Mapping.} In \nolinkurl{classroom_multirun/}, run
 \nolinkurl{build_multirun.m} with the supplied inputs. Match

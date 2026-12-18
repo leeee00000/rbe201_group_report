@@ -1,0 +1,83 @@
+% SW-EXPAND
+\subsection{从横标采样到拐点采样}\label{sw-sampling}
+
+原方案只在四排横标处触发。图~\ref{sw-route} 左图中，从一列驶出最外排横标到下一列重新进场，两侧回转区都没有直接触发机会。右图沿用相同路线，在直道两端及起点附近的缓折处加入拐点编号。
+
+% SW-SVG
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.46\linewidth}\centering
+\textbf{原方案}\quad 34 P\par\smallskip
+\includegraphics[width=\linewidth]{sections/software/full-assets/plan1.pdf}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.46\linewidth}\centering
+\textbf{扩展方案}\quad 34 P + 16 T\par\smallskip
+\includegraphics[width=\linewidth]{sections/software/full-assets/plan2.pdf}
+\end{minipage}
+\caption{蓝圆为横标，橙菱形为新增拐点。本组 MATLAB 图按同一路线定义和 12 月 15 日编号绘制，比较触发方案，非实测轨迹。}\label{sw-route}
+\end{figure}
+
+% SW-TRIGGER
+以图中下侧为例，原先 P28 之后要等到 P29 才能再触发。现在小车在离开这一列和转入下一列时分别触发 T13 和 T14。上侧的 T03、T04 同样补在 P08 和 P09 之间。这样，测绘时能在两排外侧获得带有回转区编号的读数，减少对相邻直道读数的依赖。
+
+12 月 15 日的记录中，P01 与 P02 之间的缓折 T01 在巡线阶段触发。另 15 个拐点的请求与相应起转事件相差 0--2~ms。这个时间差说明请求与路线事件接近同步，传感器返回则可能明显更晚。
+
+% SW-QUEUE
+\textbf{漏采与重读。} 若程序漏检横标，队列中就没有该请求，重读也无从补救。若请求已经发出，网页空白可能表示仍在等待、读取无效或显示滞后。程序保留原编号，把每次回复与当前尝试匹配，以免迟到的等待状态覆盖成功结果。
+
+归档的控制程序一次只发送一条 DHT11 读取命令，间隔至少 2~s。新编号的首次读取优先。一次读取无效后，程序可在 10~s 期限内再试两次。表~\ref{sw-results} 分别列出横标进度、采样编号和最终回复。
+
+% SW-RESULTS-TABLE
+\begin{table}[!htb]
+\caption{本组 12 月 15 日单轮采集。进度、编号和读数按不同口径统计。}\label{sw-results}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+统计对象 & 结果 & 依据\\
+\midrule
+横标通过 & 34/34 & 横标事件数与路线计划数，不包括拐点\\
+触发编号 & 34 P + 16 T & 按采集顺序配对，共 50 个不同编号\\
+成功返回 & 50/50 & 每个请求均有一条成功终态，含重读\\
+温度与相对湿度 & 14.1--14.2~$^{\circ}$C，53.0\,\% RH & 仅取成功终态，湿度记录值相同\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SW-OUTCOME
+横标计数达到 34，只说明程序记录了计划数量的通过事件。新增的 16 个拐点各产生一个独立请求，不占用横标序号。是否实际取得读数，还要逐个检查请求的最终状态。板端未记录部署版本，拐点触发时机依据本轮事件判断。
+
+\swKeepIntro
+% SW-POINTS
+图~\ref{sw-points} 的读数列表同时列出了 P28、T13、T14 和 P29。按归档中的触发时刻和编号逐条配对，50 条等待记录各有一次成功返回。五条记录在第二次读取成功，T02 则需要第三次读取。
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.317\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/readings.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.317\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/history.jpg}
+\end{minipage}
+\caption{读数列表报告 50 条成功结果，右侧列出对应的运行归档。本组 12 月 15 日控制台。}\label{sw-points}
+\end{figure}
+
+% SW-LATENCY
+T02 的请求在 14:49:21.056 触发，读数在 14:49:25.157 返回。相隔 4.101~s，期间小车可能已经离开尖端。若将这个读数直接画在触发图标上，地图就会隐去这段位置不确定性。
+
+
+\ifdefined\GroupDraft
+\textbf{从控制台记录到平面图。} 匹配读数时，我们保留场次、触发顺序、编号、请求和返回时间以及最后一组有效温湿度。若直接按返回顺序排列，较早请求的结果可能出现在后一个站点之后。按请求匹配既保留原始站序，也能识别读数延迟。
+
+在图~\ref{sw-points} 的 P28 与 P29 之间，T13 于 14:52:32.940 触发，第二次尝试在 14:52:35.037 返回 $14.1\,^{\circ}\mathrm{C}$ 和 53\% RH。地图只在 T13 保留这一组结果，同时记录 2.097~s 的延迟。第~\ref{sec:hang-room} 节进一步核对点位和插值覆盖范围。
+\else
+% SW-LIMITS
+\subsubsection{验证结论与边界}\label{sw-limits}
+
+三段外拍均记录到小车沿出口线驶离。车载图像和探头记录解释了同类弯道的判断，尚无共同时间基准可将其与录像逐帧对应。12 月 14 日有人工停车，15 日记录了停止请求。现有资料无法确认录像中的遥控介入情况或连续自主行驶区间，因此不能据此估计全程自主成功率。
+
+\swInterpolationResult
+
+% SW-HANDOFF
+用于 MATLAB 测绘的明细保留运行编号、采集顺序、点号、源事件、触发和返回时间及温湿度。按实际起点与方向配准时，应标出延迟读数并保留缺测空位。12 月 14 日早期测绘使用独立数据。
+
+\noindent 资料索引见软件章节目录下的 \nolinkurl{full-assets/sources.md}。
+\fi

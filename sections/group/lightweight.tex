@@ -1,0 +1,61 @@
+\clearpage
+\begingroup\setlength{\intextsep}{7pt}\captionsetup{skip=6pt}
+\subsection{Chassis mass and mounting strength}\label{sec:fea}
+A cutout that weakens a screw seat can force a full reprint. We compared two designs from the 50\% topology studies
+by cutting sections through the four platform mounts. The wider opening
+removed part of the rim at both rear mounts. We chose the smaller opening
+for the full-scale print. The 50\% target applied to the design studies. We calculated the mass saving from the exported geometry~\cite{fea,platecheck}.
+
+
+The electronics platform rests on four standoffs. At each of the two rear
+holes (P1 and P2), the selected plate retained a continuous rim in all
+seven sections sampled at 1~mm intervals through the 8~mm deck. The
+wider cut retained a rim in only one section per hole. Figure~\ref{fig:deckchoice}
+shows where the cut reached the holes.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\linewidth]{sections/group/deck.pdf}
+\caption{Chassis sections 4~mm above the base. The battery end faces down.
+White regions are voids. The labels give solid-equivalent PLA mass for the
+entire part. Reproduced from the individual study~\cite[Fig.~4]{platecheck}.}
+\label{fig:deckchoice}
+\end{figure}
+
+\textbf{Load check.} We compared the selected plate with the original design under the same equipment loads
+with the chassis supported at the motor mounts. On the revised mesh,
+surface pressures reproduced the force and moments of the front slide.
+The front edge moved most in both models. The increase was only
+$0.75\,\mu\mathrm{m}$, but this check omits screw preload.
+At P4 the rim still opened in two sections, so we would inspect that seat
+before tightening the front-right standoff. The stress peak occurred at a restrained motor
+bore, where the local mesh and support assumptions limit the comparison.
+
+\begin{table}[H]
+\caption{Original plate and selected print design. The mass calculation assumes
+solid PLA. The slicer counts all extrusion and predicts build time. The static
+results are from the grounded studies~\cite{fea,platecheck}.}
+\label{tab:deck}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Quantity & Original & Selected & Change\\
+\midrule
+Solid-equivalent mass (g) & 374.865 & 282.465 & $-24.65\%$\\
+Slicer filament estimate (g) & 136.20 & 123.03 & $-9.67\%$\\
+Slicer build time (min) & 183 & 242 & $+59$\\
+\addlinespace
+Peak displacement (mm) & 0.02801 & 0.02876 & $+0.00075$\\
+Peak von Mises stress (MPa) & 0.5265 & 0.52945 & $+0.00295$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Material per completed run.} The slicer predicts a saving of
+13.17~g at the cost of 59 extra minutes per print. To save filament per
+successful run, the redesigned chassis must last more than
+$123.03/136.20=90.33\%$ as many runs as the original. One replacement
+during the same project would erase that saving. Both print totals are
+estimates. Applying the two PLA production scenarios in the individual
+study~\cite{platecheck} to the filament saving gives 6.60 or 8.17~g
+of avoided CO$_2$ equivalent per print. These estimates cover resin
+production alone. Printer electricity and service life remain unmeasured.
+\endgroup

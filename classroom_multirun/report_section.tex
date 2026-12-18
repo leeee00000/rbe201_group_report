@@ -1,6 +1,5 @@
-% Include once in Testing, Mapping and Results. The review copy uses the same labels.
 \ifdefined\GroupDraft
-\section{Testing, Mapping and Results}
+\subsection{From sensor requests to usable observations}
 \else
 \section{Indoor Temperature and Relative Humidity Mapping}
 \fi
@@ -12,7 +11,7 @@ at 14:48, the robot recorded temperature and relative humidity (RH) at all
 34 crossings and 16 bends\ifdefined\GroupDraft~\cite{field,mapping}\fi. Using the same interpolation rule, adding the bend
 readings extended the mapped area from 31.30 to 52.41~m$^2$.
 
-\subsection{From sensor requests to usable observations}
+\ifdefined\GroupDraft\else\subsection{From sensor requests to usable observations}\fi
 
 For each run in Table~\ref{tab:hang-qc}, we matched DHT11 requests to results
 by software ID and trigger time. We counted each request once, including

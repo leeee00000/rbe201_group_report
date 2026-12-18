@@ -1,0 +1,23 @@
+\clearpage
+\subsection{纯视觉巡线的验证范围与漏点补采}\label{sec:odometry}
+若红外探头漏掉横标，采集队列里就没有对应请求，重试机制也无法起作用。12 月 18 日的实车试验中，我们结合先前拍到的横标和之后行驶的距离，判断停车后是否仍处于该站的采样范围~\cite{visionarchive}。
+
+\textbf{两站之间的相对运动。} 我们根据轮位确定车体坐标轴，将图像投影到地面，并测量车前 300~mm 处的胶带中心。视觉里程计（VO）跟踪胶带以外的地板纹理，估算平移和旋转，再将上一次看见的胶带位置换算到当前车体坐标系。表~\ref{tab:prediction} 的三种时间跨度中，采用 VO 更新后的横向预测误差均更小。该试验只能检验短时间内相对位置的预测，不能给出小车在路线上的绝对位置精度。
+\begin{table}[H]
+\caption{12 月 16 日直道录像的横偏预测平均绝对误差。两种方法使用同一批有效窗口，以各窗口末帧的相机观测为参照。相邻窗口存在重叠~\cite{visionarchive}。}\label{tab:prediction}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+时间跨度 & 有效窗口 & 保持起点横偏 & 用 VO 更新\\\midrule
+99~ms & 307/310 & 1.427~mm & 0.434~mm\\
+165~ms & 297/302 & 2.217~mm & 0.551~mm\\
+331~ms & 272/282 & 3.739~mm & 0.815~mm\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{看清地面与辨认胶带。} 在强反光环境中缩短曝光时间后（图~\ref{fig:exposure}），稳定阶段的 11 对相邻图像全部可以匹配地板纹理，但 12 帧中仍没有一帧被判为直线。在另一组暗光录像的回放中，对地面图像进行滤波使匹配成功的帧对从 0/59 增至 38/59。判断是否有足够信息控制转向时，仍应单独检查胶带形状。
+\begin{figure}[H]\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.3pt}
+\fbox{\includegraphics[width=.485\linewidth]{sections/group/base.jpg}}\hfill
+\fbox{\includegraphics[width=.485\linewidth]{sections/group/settled.jpg}}
+\caption{12 月 17 日同一朝向静止实拍。左图曝光 2.891~ms，地面投影像素中约 95.3\% 接近饱和。右图曝光 0.306~ms，比例降至 0.09\%，胶带仍受镜面反光干扰~\cite{visionarchive}。}\label{fig:exposure}
+\end{figure}
+\textbf{两轮实车结果。} R6d 漏记 S31 后停车。R6g 从 F 出发，经过两个左转，记录了 S34 至 S29 共 6 站，全程计划有 34 站。其中 4 次由红外触发，S31 和 S29 则停车后用横标投影及站距交叉核验，再实际读取温湿度。以 S31 为例，32 帧画面与里程推算显示横标约在车体中心前方 32~mm，按站距推算则约为 14~mm，均处在静止采样允许范围内。
+
+此后地面跟踪失效。停车搜索后回溯第 4006 至 4007 帧，估算位移 7.04~mm，超过该步允许的 4.72~mm，小车保持停车。本轮补采结果未混入 12 月 15 日的 50 点地图。关闭红外反馈后的全程巡线仍待验证。

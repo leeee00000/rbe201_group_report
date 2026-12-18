@@ -4,22 +4,39 @@
 \newcommand{\GroupDraft}{}
 \Urlmuskip=0mu plus 2mu\relax
 \setcounter{tocdepth}{1}
+\DeclareMathSizes{11}{10}{7}{6}
 \begin{document}
 \makereportfront
 \input{sections/group/objectives}
+\input{sections/group/extensions}
+
 \clearpage
-\section{System Design}\label{sec:design}
+\renewcommand{\HeaderModuleCode}{\ModuleCode\quad\hyperlink{page.\getpagerefnumber{sec:extensions}}{\textcolor{teal!75!black}{Back to feature table}}}
+\section{Chassis design and simulation}\label{sec:design}
 \input{sections/mechanical/full-en}
+\input{sections/group/lightweight}
+\input{sections/motion/straight60/en}
+
 \clearpage
+\section{Electrical integration and vehicle control}\label{sec:implementation}
 \input{sections/hardware/full-en}
 \clearpage
-\section{Implementation and Integration}\label{sec:implementation}
-% The Full source opens Section 4 after commissioning and straight tracking.
-\input{sections/software/full-en}
+\input{sections/software/control-en}
+
+\clearpage
+\section{Line following and recovery}\label{sec:assist}
+\input{sections/software/navigation-en}
+\input{sections/group/visual-trials}
+
+\clearpage
+\section{Temperature and humidity sampling and mapping}\label{sec:sampling}
+\input{sections/software/sampling-en}
+
 \clearpage
 \newcommand{\HangPreviewBreak}{\clearpage}
 \input{classroom_multirun/report_section}
 \input{sections/group/vehicle-tests}
+
 \clearpage
 \input{sections/group/discussion}
 \clearpage

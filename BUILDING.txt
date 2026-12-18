@@ -2,16 +2,18 @@ RBE201TC Group Report: local editing and preview
 
 Prerequisites
 - TeX Live with XeLaTeX, latexmk, BibTeX and the template packages.
+- Chinese edition only — xeCJK, SimSun, Microsoft YaHei and Microsoft YaHei Bold.
 - Times New Roman: regular, bold, italic and bold italic, available to fontconfig/XeLaTeX.
 - VS Code with James-Yu.latex-workshop for an integrated editor and PDF preview.
 - Git and authenticated access to leeee00000/rbe201_group_report.
 
 Build from this repository root
   latexmk main.tex
+  latexmk main-zh.tex
 
 The .latexmkrc and VS Code recipe both select XeLaTeX. latexmk runs BibTeX and repeat
 passes as necessary. Generated files and the PDF go to build/ and are ignored by Git.
-Open build/main.pdf after a successful build. In VS Code, open main.tex and use
+Open build/main.pdf or build/main-zh.pdf after a successful build. In VS Code, open main.tex and use
 "LaTeX Workshop: View LaTeX PDF file" for an editor tab that refreshes after compilation.
 Save a .tex or .bib file to trigger a new build. Command-line watch alternative:
   latexmk -pvc -view=none main.tex
@@ -28,6 +30,7 @@ Example on newest
   git switch newest
   git pull --ff-only
   latexmk main.tex
+  latexmk main-zh.tex
   git status --short
   git add path/to/changed-file.tex
   git commit -m "Update system design section"
@@ -45,11 +48,13 @@ sections/group/HANDOFF.md for pending evidence and finalisation.
 Alternative tested build with Tectonic and system fonts from the repository root
   New-Item -ItemType Directory -Force -Path build
   tectonic --keep-logs --outdir build main.tex
+  tectonic --keep-logs --outdir build main-zh.tex
 The first run may download the TeX bundle. The embedded figures are tracked
 files. No MATLAB run or separate diagram build is required to typeset the report.
 Check the mapped data, triangles and exports separately with
   python classroom_multirun/verify.py
 After proofreading build/main.pdf, the internal review copy can be updated with
   Copy-Item -LiteralPath build/main.pdf -Destination RBE201TC_GroupProject_Draft.pdf
+  Copy-Item -LiteralPath build/main-zh.pdf -Destination RBE201TC_GroupProject_Draft_ZH.pdf
 
 Hardware is RDK X5 (4 GB). Individual reports are separate.

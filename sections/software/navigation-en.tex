@@ -1,0 +1,152 @@
+% SW-TURN-ENTRY
+\subsection{Vision-assisted line following}\label{sw-turns}
+
+In an early right turn the robot advanced for 0.50~s and pivoted with the probes still largely over the incoming tape. The controller reported alignment, yet the robot drove back along its approach. We therefore separated the decision to pivot from the test for a valid exit. Figure~\ref{sw-acute} illustrates the ambiguity.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.229\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/top.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.229\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/side.jpg}
+\end{minipage}
+\caption{Two tape branches from above and the forward probe position from the side. Static team photographs.}\label{sw-acute}
+\end{figure}
+
+% SW-RIGHT
+\textbf{Right angle.} The camera sees beyond the probes. Starting a timer at first sight would move the pivot whenever detection range changed. In Figure~\ref{sw-field-right} the nose reaches the elbow and swings towards the left of the image. The vertical approach is behind the rear wheels in the last frame.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-1.jpg}\par
+\textcolor{teal!75!black}{\textbf{1}}\enspace Approach\hfill 0.27~s
+\end{minipage}\qquad%
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-2.jpg}\par
+\textcolor{teal!75!black}{\textbf{2}}\enspace Pivot\hfill 2.50~s
+\end{minipage}\par\medskip
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-3.jpg}\par
+\textcolor{teal!75!black}{\textbf{3}}\enspace Nose over exit\hfill 4.13~s
+\end{minipage}\qquad%
+\begin{minipage}{.438\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V02-4.jpg}\par
+\textcolor{teal!75!black}{\textbf{4}}\enspace Departure\hfill 7.13~s
+\end{minipage}
+\caption{The robot leaves the elbow along the tape to image left. Team video, seconds from clip start.}\label{sw-field-right}
+\end{figure}
+
+A separate onboard record captures a rightward exit. The controller left the marker count unchanged on all-black input and timed the advance from probe clearance. The field clips show the motion. Without a shared clock they cannot identify the trigger for each pivot.
+
+\swKeepIntro
+\input{sections/software/full-assets/corrections-en}%
+\swRightObservation
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.71\linewidth]{sections/software/figures/log-evidence/composites/F02.jpg}
+\caption{Tape leaves view and returns. Team onboard right turn, 14 December. Seconds from first panel.}\label{sw-right}
+\end{figure}
+
+The right outer probe found tape before the camera classified a straight. As contact moved inwards the robot drove forward to check alignment.
+
+% SW-V-RUN
+\textbf{Acute bend.} In Figure~\ref{sw-field-acute} the vehicle approaches the tip on the upper branch and swings its nose around the junction. In the last panel the nose follows the lower diagonal to the right. The upper branch is visible behind it, ruling out a return along the approach in this clip.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-1.jpg}\par
+\textcolor{teal!75!black}{\textbf{1}}\enspace Approach\hfill 0.00~s
+\end{minipage}\qquad%
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-2.jpg}\par
+\textcolor{teal!75!black}{\textbf{2}}\enspace Pivot at tip\hfill 3.03~s
+\end{minipage}\par\medskip
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-3.jpg}\par
+\textcolor{teal!75!black}{\textbf{3}}\enspace Facing lower leg\hfill 6.93~s
+\end{minipage}\qquad%
+\begin{minipage}{.403\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/turns/V01-4.jpg}\par
+\textcolor{teal!75!black}{\textbf{4}}\enspace Departure\hfill 9.30~s
+\end{minipage}
+\caption{The robot takes the lower leg of the V and clears the tip. Team video, seconds from clip start.}\label{sw-field-acute}
+\end{figure}
+
+In another trial the camera saw both legs while the probes were still on the approach (Figure~\ref{sw-v-run}). The robot kept tracking towards the tip. A clearer view of a same-side apex before pivoting can still switch the controller to acute timing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.71\linewidth]{sections/software/figures/log-evidence/composites/F03.jpg}
+\caption{From a split V to one line. Team onboard left turn, 14 December. Seconds from first panel.}\label{sw-v-run}
+\end{figure}
+
+\swKeepIntro
+% SW-TRACE
+In Table~\ref{sw-trace} the first centred pattern lasted just 38~ms before the right edge went black. After an arc correction the probes held centre for 220~ms.
+
+\begin{table}[!htb]
+\caption{Exit checks at the acute bend. Team log, 14 December, board time (UTC+8). Zero denotes black.}\label{sw-trace}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Time & X1--X4 & Response\\
+\midrule
+14:34:34.641 & 0111 & Left edge touches tape. Continue turning.\\
+14:34:35.244 & 1001 & Drive forward to check alignment.\\
+14:34:35.282 & 1000 & Right edge goes black. Cancel confirmation.\\
+14:34:36.600 & 1001 & Restart the alignment timer.\\
+14:34:36.820 & 1001 & Resume line following.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SW-ANCHOR
+\textbf{Timing the two manoeuvres.} Two frames within 0.6~s must agree on direction, each with confidence of at least 0.70. A new image showing a through-line at a bar can cancel the pivot before it starts.
+
+On 14 December, 40~ms of continuous white across the array started the advance timer. A 2.0~s approach limit bounded the wait. At PWM 500 the robot advanced for 0.25~s at a right angle or 0.20~s at an acute bend. Separate durations allow independent placement of the pivot at an elbow or tip. Both pivots used PWM 600 with 300~ms on and 300~ms off.
+
+% SW-EXIT
+At an elbow the exit sweeps in from one side. A tight V can cover both outer probes with no white gap. The controller tracks which edge clears first and arcs towards the exit. In either case, after exit detection, both edges must stay white and at least one inner probe black during forward motion (Figure~\ref{sw-logic}).
+
+% SW-CODE
+\begin{figure}[H]
+\centering
+\begin{minipage}{\linewidth}
+\def\swkey#1{\textcolor{blue!55!black}{\textbf{#1}}}
+\def\swstr#1{\textcolor{teal!70!black}{#1}}
+\def\swrow#1#2{\noindent\makebox[4em][r]{\color{black!60}#1\quad}\strut#2\par}
+\textbf{A\quad Start the advance timer after clearance}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{984}{\swkey{if} self.entry\_clear\_at \swkey{is not None and} \textbackslash}
+\swrow{}{\hspace*{1.575em}now - self.entry\_clear\_at >= \textbackslash}
+\swrow{}{\hspace*{1.575em}RECOVERY\_IR\_CONFIRM\_SECONDS - 1e-9:}
+\swrow{985}{\hspace*{2.1em}self.advance\_at = now}
+\swrow{986}{\hspace*{2.1em}self.entry\_trigger = \swstr{'clear'}}
+\swrow{987}{\swkey{elif} now - self.at >= approach\_limit:}
+\swrow{988}{\hspace*{2.1em}self.advance\_at = now}
+\swrow{989}{\hspace*{2.1em}self.entry\_trigger = \swstr{'approach\_limit'}}
+\end{minipage}}\par\medskip
+\textbf{B\quad Verify alignment while driving forward}\par\smallskip
+\colorbox{black!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily
+\swrow{1061}{robot.drive\_pwm(command, command)}
+\swrow{1062}{\swkey{if} now - self.center\_since < .22 - 1e-9:}
+\swrow{1063}{\hspace*{2.1em}\textcolor{black!60}{\# ... diagnostic update omitted}}
+\swrow{1064}{\hspace*{2.1em}\swkey{return} self.decision[\swstr{'reason'}]}
+\swrow{1065}{self.reset\_backtrack()}
+\swrow{1066}{self.phase = \swstr{'follow'}}
+\end{minipage}}
+\end{minipage}
+\caption{Team code excerpts with original line numbers. Long condition wrapped. Diagnostics and surrounding code omitted.}\label{sw-logic}
+\end{figure}
+
+Block A prevents a distant sighting from starting the timer early. Block B requires 0.22~s of alignment. The caller restarts the check after any interruption.
+
+\clearpage
+% SW-RECOVERY / SW-ADJUST / SW-LOSS
+\subsection{Line recovery after signal loss}\label{sw-robust}
+\input{sections/software/full-assets/recovery-en}

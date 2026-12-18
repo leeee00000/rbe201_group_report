@@ -1,0 +1,88 @@
+\begingroup
+\setlength{\intextsep}{8pt}
+\captionsetup{skip=7pt}
+\clearpage
+\subsection{四轮同速下的直行仿真}\label{motion-study}
+在 SOLIDWORKS Motion 2025 的 Straight60 算例中，我们关闭转向反馈，考察两个问题。首先，起步时底盘比理想滚动少走了多远？其次，四轮同速后，底盘能否保持初始航向？在 5 秒的仿真回放中，底盘前进 1.01046~m，终点距初始直线约 0.176~mm~\cite{straight}。
+
+\subsubsection{车轮装配与接触模型}
+我们对齐四根轮轴，将电机本体及固定件锁定在底盘上。每个车轮与对应短轴刚性连接，短轴相对电机本体旋转。左右两侧轴向相反，因此分别设置驱动方向，使四轮均向前滚动。地面固定，底盘可自由运动，每个车轮与地面单独建立实体接触，并启用精确接触。
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/model-zh.pdf}
+\caption{左图为 Straight60 起步帧，箭头标出初始前向。右图按轮轴文件首帧的四组记录标出轮心，横纵坐标采用不同显示比例。}\label{m:model}
+\end{figure}
+\begin{table}[H]
+\caption{\texttt{straight.SLDASM} 中 Straight60 算例的输入与导出记录。}\label{m:setup}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+项目 & 设置与来源\\\midrule
+车轮几何 & \texttt{wheel.SLDPRT} 的外圆柱面直径为 65.0~mm\\
+驱动与重力 & 四轮各设 60~rpm，重力加速度 $g=9.80665$~m/s$^2$\\
+采样 & 时长 5.00~s，采样率 25~Hz，126 组位姿和 125 个速度区间\\
+轮轴检查 & 每帧记录四轮，\texttt{axles.csv} 共 504 条记录\\
+\bottomrule\end{tabularx}\end{table}
+\textbf{纯滚动参照。} 轮径为 $D$，转速为 $n$，每个车轮每秒转一圈。若从起步瞬间就以纯滚动速度前进，底盘在 $T=5$~s 内应走过五个轮周长。
+\[
+v_0=\frac{\pi Dn}{60}=0.204204~\mathrm{m/s},\qquad
+s_0=v_0 T=1.021018~\mathrm{m}.
+\]
+这个参照便于区分起步阶段与稳定行驶阶段的位移差。简化装配体直接指定轮速。实车通过电机驱动指令控制行驶，没有轮速反馈。
+
+\clearpage
+\subsubsection{从回放画面到前向速度}
+回放中始终保留同一地面视窗，右侧地面边界提供固定参照。起步后，相邻等时间隔内的前进距离基本一致。要看清最初几帧的变化，需要回到底盘位姿记录。
+\begin{figure}[H]\centering
+\includegraphics[width=.93\linewidth]{sections/motion/straight60/sequence-zh.pdf}
+\caption{从左至右逐行读取的六帧 \href{https://github.com/leeee00000/rbe201_group_report/blob/15f51d402ea36467d75a39b2339ca309bf32cf98/sections/mechanical/assets/motion/Straight60/Straight60.mp4}{\texttt{Straight60.mp4}} 回放。各帧裁切和缩放相同。视频末帧为 4.96~s，位姿文件另含 5.00~s 的终点。}\label{m:frames}
+\end{figure}
+以 $\mathbf r_i$ 表示 $t_i$ 时刻的底盘原点，以 $\mathbf e_f$ 表示初始前向单位向量（局部 $-Y$）。将每帧相对起点的位移投影到这条固定轴上，再把区间平均速度标在时间中点。
+\[
+s_i=(\mathbf r_i-\mathbf r_0)\cdot\mathbf e_f,\qquad
+v_{i+1/2}=\frac{s_{i+1}-s_i}{0.04~\mathrm{s}}.
+\]
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{sections/motion/straight60/speed-zh.pdf}
+\caption{全部 125 个区间的前向速度，未作平滑。虚线表示全程平均速度 0.20209~m/s。}\label{m:speed}
+\end{figure}
+第 1 至第 5 秒的 100 个区间内，平均速度为 0.204196~m/s，总体标准差为 0.000031~m/s。全程均速稍低，原因在于图~\ref{m:speed} 左端的短暂加速阶段。
+
+\clearpage
+\subsubsection{前向位移为什么少了 10.56 毫米}
+仿真全程比纯滚动参照少走 10.560~mm，相差 1.03\%。到 0.12~s，差值已达 10.526~mm，占最终差值的 99.7\%。余下 4.88~s 内，差值仅增加约 0.034~mm。由此可见，行程差主要产生于起步阶段。
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/start-zh.pdf}
+\caption{左图放大最初八个速度区间，右图给出理想位移减仿真位移 $v_0t-s$。前三个区间的速度依次为 0.0311、0.1186 和 0.1998~m/s。}\label{m:start}
+\end{figure}
+\textbf{起步接触。} 前 40~ms 内，底盘原点向下移动 1.349~mm。到 80~ms，原点相对初始位置的向下位移已回到 0.011~mm。竖向变化与加速同时发生，仅凭位姿记录无法区分打滑、接触变形和初始摆放各自的影响。
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/axle-zh.pdf}
+\caption{左图为底盘原点向下位移，右图为各帧四轮中最大的轮轴角度记录。1 毫度（mdeg）等于 $0.001^\circ$。}\label{m:axle}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.84\linewidth]{sections/motion/straight60/wheel-review.png}
+\caption{Straight60 归档中的轮部局部画面。轮轴记录中的右后轮编号为 \texttt{wheel-7}。}\label{m:wheel}
+\end{figure}
+504 条记录中，轴线偏移量均小于 $2.1\times10^{-11}$~mm，最大角度为 $0.000696^\circ$，出现在 1.56~s。这组数据可以检查求解器内的几何约束一致性。实车装配公差仍需独立测量。
+
+\clearpage
+\subsubsection{前向行程与方向稳定性}
+我们用 \texttt{initial.txt} 核对起始位姿，沿初始局部 $+X$ 测量横向偏移。将当前车体前向轴投影到水平面，测量其相对初始航向的夹角，即为偏航角。底盘前向位移紧随纯滚动参照。图~\ref{m:path} 右侧放大了横向尺度，便于观察偏移。
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/path-zh.pdf}
+\caption{前向位移与平面轨迹。右图相邻圆点间隔 1 秒，横轴单位为米，纵轴单位为毫米。}\label{m:path}
+\end{figure}
+\begin{table}[H]
+\caption{各秒内的前进量及该秒结束时的累计位置。偏航角朝初始 $+X$ 偏转为正。}\label{m:cycle}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+时刻 (s) & 每秒前进量 (mm) & 累计前进 (m) & 横向偏移 (mm) & 偏航角 ($^\circ$)\\\midrule
+1 & 193.672 & 0.19367 & $-0.0366$ & $-0.00969$\\
+2 & 204.198 & 0.39787 & $-0.0713$ & $-0.00967$\\
+3 & 204.196 & 0.60207 & $-0.1067$ & $-0.00964$\\
+4 & 204.197 & 0.80626 & $-0.1413$ & $-0.00965$\\
+5 & 204.195 & 1.01046 & $-0.1756$ & $-0.00964$\\
+\bottomrule\end{tabular*}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{sections/motion/straight60/direction-zh.pdf}
+\caption{相对起始直线的偏移和偏航。偏航角稳定在约 $-0.01^\circ$，很小的横向偏移仍随行程累积。}\label{m:dir}
+\end{figure}
+\textbf{对巡线控制的意义。} 后四秒内，车轮每转一圈，底盘前进约 204.2~mm，横向偏移增加约 0.035~mm。仿真给出了等轮速条件下的参照。实际各轮接触状态、载荷和电机响应可能不同，实车仍需用四路红外反馈修正方向。
+\endgroup

@@ -1,73 +1,37 @@
 \clearpage
-\section{Additional Functions and Technical Development}\label{sec:extensions}
-
-The laboratory procedure already provides motor and probe tests, marker
-events and time-stamped environmental logging~\cite{manual}. Table~\ref{tab:extensions}
-identifies what changed beyond that starting point. The evidence index on page~\pageref{sec:index}
-locates each record in the engineering files.
-
+\UnnumberedSection{Additional functions and evidence}\label{sec:extensions}
+The laboratory baseline includes drive checks, marker detection and timestamped sensor logs~\cite{manual}. The table separates field results from simulations and work in progress. Select a page number to inspect the evidence.
 \begin{table}[H]
-\caption{Extensions to the laboratory baseline. Built features have prototype,
-console or run evidence. Analysis and development carry separate status.
-Sources are the team's design files, controller, field records and maps~\cite{mechanical,vehicle,field,fea,mapping}.}
-\label{tab:extensions}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.245\linewidth}@{}}
-\toprule
-Area and status & Change from baseline and observed result & Report and project evidence\\
-\midrule
-1. Vehicle Design\par Built &
-An MGN7 slide adjusts four probes together. One chassis accepts a handle or a hinged shell. &
-Figures~\ref{mech-guide}--\ref{mech-cover}.
-Assembly CAD and build photographs.\\
-\addlinespace
-2. Vehicle Sustainability\par Design analysis &
-Static analysis of the baseline plate predicted a peak displacement of 0.028~mm. &
-Section~\ref{sec:fea}. SolidWorks study record and displacement plot.\\
-\addlinespace
-3. Line Following and Navigation\par Built and tested &
-Camera and probe checks distinguish bars from turns. The robot took both
-right-angle and acute exits. &
-Figures~\ref{sw-field-right}--\ref{sw-v-run}. Clips V01 and V02, plus onboard frames.\\
-\addlinespace
-3. Line Following and Navigation\par Built and tested &
-Bounded searches change the probe path after a stalled turn. A logged case
-returned to tracking in 4.761~s. The browser provides live views, settings and
-a saved straight reference. &
-Figures~\ref{sw-console}, \ref{sw-camera} and~\ref{sw-flowchart}.
-Table~\ref{sw-adjust}. Console images, V03 and \nolinkurl{turn-events.txt}.\\
-\addlinespace
-3. Line Following and Navigation\par In development &
-Camera-only steering would remove dependence on infrared steering.
-No validated result is claimed. &
-The tests here use infrared feedback. Excluded from completed work.\\
-\addlinespace
-4. Temperature and Humidity Data Collection\par Built and tested &
-Separate bend IDs leave the marker count unchanged. The console and log show six readings recovered by retry on the final pass. &
-Figures~\ref{sw-route} and~\ref{sw-points}. Table~\ref{sw-results}.
-15 Dec 14:48 event pairs.\\
-\addlinespace
-5. Temperature and Humidity Mapping\par Analysed field data &
-Matching triggers to the plan and checking the mesh confirmed that all 50 sites contributed. Support rose
-from 38.3\% to 64.1\% of the plan. &
-Figures~\ref{fig:hang-map} and~\ref{fig:hang-bends}.
-MATLAB \nolinkurl{stations.csv} and \nolinkurl{triangles.csv}.\\
-\bottomrule
-\end{tabularx}
+\caption{What each feature adds and how we checked it~\cite{mechanical,vehicle,field,fea,mapping,platecheck,visionarchive,straight}.}\label{tab:extensions}
+\let\footnotesize\relax\fontsize{11}{13.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\go}[2]{\hyperlink{page.\getpagerefnumber{#1}}{\textcolor{teal!75!black}{\textbf{#2}}}}
+\newcommand{\atpg}[1]{\go{#1}{p.~\pageref*{#1}}}
+\newcommand{\ppg}[2]{\go{#1}{pp.~\pageref*{#1}--\pageref*{#2}}}
+\newcommand{\feat}[1]{\textbf{\color{blue!32!black}#1}}
+\newcommand{\sepfeat}{\\[6pt]\specialrule{.22pt}{0pt}{6pt}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.218\linewidth}>{\raggedright\arraybackslash}p{.143\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.154\linewidth}@{}}\toprule
+\textbf{Feature} & \textbf{Evidence} & \textbf{What changed and what we observed} & \textbf{Where to look}\\\midrule
+\feat{Adjustable probes and shell} & Prototype & One MGN7 slide sets all four probe heights. The handle and hinged shell fit the same base. & \ppg{mech-guide}{mech-cover}\par Figs.~\ref{mech-guide}--\ref{mech-cover}
+\sepfeat
+\feat{Lighter chassis} & Print and FEA & Both rear mounting rims remain intact. The slicer predicts \textbf{13.17~g less filament} per print. & \atpg{tab:deck}\par Table~\ref{tab:deck}
+\sepfeat
+\feat{Straight-line motion} & Simulation & At 60~rpm the chassis advanced \textbf{1.01046~m} in 5~s with 0.176~mm lateral drift. & \ppg{motion-study}{m:dir}\par Straight60
+\sepfeat
+\feat{Web console} & Vehicle test & The browser shows live video, adjusts drive settings and saves a straight-line reference. & \ppg{sw-console}{sw-camera}\par Figs.~\ref{sw-console}, \ref{sw-camera}
+\sepfeat
+\feat{Vision-assisted line following} & Vehicle test & Camera and infrared probes distinguish crossings from bends. The robot completed \textbf{right-angle and acute turns}. & \ppg{sw-field-right}{sw-v-run}\par \hyperref[sw-field-acute]{V01}, \hyperref[sw-field-right]{V02}
+\sepfeat
+\feat{Line recovery after signal loss} & Vehicle test & If the robot cannot align with the exit, it reverses and advances to search a new path. One logged recovery took \textbf{4.761~s}. & \ppg{sw-flowchart}{sw-adjust}\par \hyperref[sw-search]{V03}, Table~\ref{sw-adjust}
+\sepfeat
+\feat{Camera-only line following} & \textcolor{brown!78!black}{\textbf{In progress}} & On replay, visual odometry cut mean absolute lateral error at 331~ms from 3.739 to 0.815~mm. \textbf{A full run without infrared remains unverified.} & \atpg{sec:odometry}\par Table~\ref{tab:prediction}
+\sepfeat
+\feat{Missed station recovery} & Partial trial & The robot recorded 6 of 34 stations. Infrared triggered four. Visual odometry helped recover \textbf{S31 and S29}. & \atpg{sec:odometry}\par R6g
+\sepfeat
+\feat{Bend sampling and retries} & Vehicle test & \textbf{16 bend IDs} leave the 34-marker count intact. Retries recovered six readings on 15 December. & \ppg{sw-route}{sw-points}\par Table~\ref{sw-results}
+\sepfeat
+\feat{Temperature and humidity maps} & Field data & All 50 sites contributed to interpolation. Coverage rose from \textbf{38.3\% to 64.1\%} of the floor plan. & \ppg{fig:hang-map}{fig:hang-bends}\par MATLAB\\
+\bottomrule\end{tabularx}
 \end{table}
-
-\subsection{Changing the body without moving the sensors}\label{sec:forms}
-The open base gives access to the boards. The handle and shell occupy the
-same space, so we remove the handle before fitting the protective shell.
-The hinged rear panel gives access to both packs for charging
-(Figures~\ref{mech-config}, \ref{mech-handle} and~\ref{mech-cover}).
-
-\subsection{Structural check of the baseline chassis}\label{sec:fea}
-The mechanical team modelled the original PLA plate in SolidWorks to
-check deflection before removing material~\cite{fea}. The ground-supported
-model predicted a peak von Mises stress of 0.527~MPa and a maximum displacement
-of 0.028~mm. These values apply only to the baseline under static load.
-The proposed topology remains a design study.
-
-\input{sections/group/vision-only}
-\clearpage
-\subsection{Camera-assisted turns and recovery}\label{sec:assist}
+\noindent See the \hyperref[sec:index]{\textcolor{teal!75!black}{engineering index on page~\pageref*{sec:index}}} for software versions, run IDs and analysis files.

@@ -1,0 +1,124 @@
+% SW-TITLE
+% Prefer a break if the introduction and its illustration would separate.
+\providecommand{\swKeepIntro}{%
+  \par\begingroup
+  \dimen0=17\baselineskip
+  \vskip 0pt plus \dimen0\penalty-100
+  \vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+  \vskip-\dimen0\vskip0pt
+  \endgroup}
+
+
+% SW-ARCH
+\subsection{Onboard control and the web console}\label{sw-architecture}\label{sw-system}
+
+The controller has two jobs at a junction. It must steer onto the intended leg and decide whether to advance the crossing counter. We checked wheel direction first, then calibrated the forward view and tested counting on a short strip. The field sequences in Section~\ref{sw-turns} show how these checks transfer to corners.
+
+In Figure~\ref{sw-track}, the short links between adjacent straights lie beyond the outer rows of markers. Before launch, the operator selects the start and direction, limits motor output and enables sampling in the browser.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.64\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/track.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.274\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/basic.jpg}
+\end{minipage}
+\caption{The tape course and launch settings. Team photograph cropped and tone-adjusted, with a mobile console capture.}\label{sw-track}
+\end{figure}
+
+% SW-FLOW
+At launch the console releases the motor board, infrared (IR) inputs and DHT11 interface to the onboard process. Figure~\ref{sw-flow} shows how one route decision serves both motion and sampling.
+
+\begin{figure}[!htb]
+\centering
+\begin{tabular}{@{}c@{\enspace$\longrightarrow$\enspace}c@{\enspace$\longrightarrow$\enspace}c@{}}
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Web settings,\\camera and IR}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Onboard tracking\\and turn decisions}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Serial driver and\\four motors}} \\
+\multicolumn{3}{c}{$\downarrow$} \\
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Marker and\\bend IDs}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Event-driven\\DHT11 queue}} &
+\fbox{\parbox[c][3em][c]{.245\linewidth}{\centering Web results and\\timestamped log}}
+\end{tabular}
+\caption{Motion decisions trigger sampling. Results are logged separately. Based on team software and field records.}\label{sw-flow}
+\end{figure}
+
+The browser streams the camera view and accepts changes to speed limits, entry timing and search settings. The SVG marks completed crossings and the next target. This version places the vehicle icon between successive markers. It cannot resolve progress within the interval\ifdefined\GroupDraft~\cite{vehicle}\fi.
+
+\swKeepIntro
+% SW-ITER
+\subsection{Drive checks and line following}\label{sw-validation}
+
+% SW-CONSOLE
+The console separates manual checks from automatic operation (Figure~\ref{sw-console}). Manual mode lets the operator test one output at a time. In automatic mode the operator can monitor telemetry or stop the vehicle. Steering continues onboard between browser updates.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.4\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/status.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.46\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/nav.jpg}
+\end{minipage}
+\caption{Device status and operating modes on the team’s mobile console.}\label{sw-console}
+\end{figure}
+
+% SW-BOARD
+\textbf{From command to wheel motion.} All four outputs start at zero. After the wheel checks\ifdefined\GroupDraft{} in Section~\ref{hw-integration}\fi, we used a difference between sides to steer. Figure~\ref{sw-io} shows why we checked the command history alongside the editor and the probe inputs.
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.34\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ready.jpg}\par\smallskip
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/ir.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.41\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/pwm.jpg}
+\end{minipage}
+\caption{At rest the M2 editor shows 3600 while all four last commands are zero. Team manual test console.}\label{sw-io}
+\end{figure}
+
+% SW-STRAIGHT
+All four probes read 1 over white flooring and switch to 0 over black tape. On a straight, the controller averages the lateral weights of the active probes and reduces pulse-width modulation (PWM) on the side nearest the tape. Each side drives two TT motors. The probes close the steering loop, but the open-loop drive supplies no wheel speed from which to infer distance.
+
+Small deviations used to provoke repeated braking. We removed the 80~ms brake after each small correction and required at least three samples on the same side over 40~ms before correcting. The time filter suppresses brief fluctuations. A camera reference helps distinguish a continuing line from a turn.
+
+\swKeepIntro
+% SW-CAMERA
+\textbf{Straight-line reference.} With the chassis aligned on straight tape, we saved the tape centre in each sampled image row. The live view compares new detections with those centres (Figure~\ref{sw-camera}).
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.295\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/calibrate.jpg}\par\smallskip
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/decision.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.30\linewidth}\centering
+\includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/live.jpg}
+\end{minipage}
+\caption{Reference setup and idle diagnostics at left, live tracking at right. Separate team console captures.}\label{sw-camera}
+\end{figure}
+
+The red reference joins the saved centres. Blue dots show detections. The frame age is 0.22~s. Converting the median offset of 5.8 pixels to distance requires calibration. The idle warning at left does not indicate loss of tape in motion.
+
+% SW-TEST
+\textbf{Counting a crossing once.} We isolated the counter on a two-marker course, then compared two transverse features in the onboard images (Figure~\ref{sw-test}).
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.255\linewidth}\centering
+\includegraphics[width=1\linewidth,trim=0 920 0 0,clip]{sections/software/figures/field-console/derived/test.jpg}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 360 0 615,clip]{sections/software/figures/field-console/derived/test.jpg}
+\end{minipage}\qquad%
+\begin{minipage}[c]{0.42\linewidth}\centering
+\includegraphics[width=1\linewidth,trim=0 556 0 278,clip]{sections/software/figures/log-evidence/composites/F01.jpg}\par\smallskip
+\includegraphics[width=1\linewidth,trim=0 0 0 834,clip]{sections/software/figures/log-evidence/composites/F01.jpg}
+\end{minipage}
+\caption{Two-marker tool before launch. Right, a bend above a crossing, each paired with its overlay. Team console and onboard images, 14 December.}\label{sw-test}
+\end{figure}
+
+% SW-CROSS
+The idle count is 0/2. At 50~Hz the tool counts after 40~ms of all-black input and rearms 100~ms after it clears. At lower right the line crosses the bar and the count reached one. At upper right all probes also saw black at the elbow, yet the count stayed at five.
+
+With a recent visual match, all-black input counts immediately. A bend detection suppresses unconfirmed triggers for 0.45~s. Pivot timing is a separate decision.

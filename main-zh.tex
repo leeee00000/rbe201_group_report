@@ -1,0 +1,61 @@
+\documentclass[report]{rbe-zh}
+\input{metadata.tex}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\captionsetup[figure]{name=图}
+\captionsetup[table]{name=表}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\ReportTitle}{循迹小车的教室温湿度测绘}
+\renewcommand{\AssessmentName}{小组项目报告}
+\renewcommand{\ModuleTitle}{机器人计算机辅助设计、仿真与可持续发展}
+\renewcommand{\HeaderReportType}{小组项目报告 \textbar{} 中文审阅稿}
+\renewcommand{\AuthorLine}{RBE201TC 项目组\\内部审阅稿}
+\renewcommand{\SchoolName}{机器人学院}
+\renewcommand{\UniversityName}{西交利物浦大学}
+\renewcommand{\ReportDate}{2026 年 12 月 18 日（审阅稿）}
+\newcommand{\GroupDraft}{}
+\Urlmuskip=0mu plus 2mu\relax
+\setcounter{tocdepth}{1}
+\DeclareMathSizes{11}{10}{7}{6}
+\begin{document}
+\makereportfront
+\input{sections/group/objectives-zh}
+\input{sections/group/extensions-zh}
+
+\clearpage
+\renewcommand{\HeaderModuleCode}{\ModuleCode\quad\hyperlink{page.\getpagerefnumber{sec:extensions}}{\textcolor{teal!75!black}{返回额外功能表}}}
+\section{底盘设计与仿真}\label{sec:design}
+\input{sections/mechanical/full-zh}
+\input{sections/group/lightweight-zh}
+\input{sections/motion/straight60/zh}
+
+\clearpage
+\section{电气集成与车辆控制}\label{sec:implementation}
+\input{sections/hardware/full-zh}
+\clearpage
+\input{sections/software/control-zh}
+
+\clearpage
+\section{巡线与丢线恢复}\label{sec:assist}
+\input{sections/software/navigation-zh}
+\input{sections/group/visual-trials-zh}
+
+\clearpage
+\section{温湿度采集与测绘}\label{sec:sampling}
+\input{sections/software/sampling-zh}
+
+\clearpage
+\newcommand{\HangPreviewBreak}{\clearpage}
+\input{classroom_multirun/report_section-zh}
+
+\clearpage
+\input{sections/group/discussion-zh}
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\clearpage
+\input{sections/group/evidence-zh}
+\end{document}
