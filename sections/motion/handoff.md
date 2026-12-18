@@ -4,6 +4,8 @@
 
 ## 插入位置
 
+单独预览请按 [README](README.md) 使用 [template](https://github.com/leeee00000/rbe201_group_report/tree/template) 分支。合稿只引入章节目录，避免直接合并整个分支带入模板删除记录。
+
 已对照 `main` 与 `newest` 的 `db698f3abec738a40606fe38fbe60ebc04a3f37e`。将整个 `sections/motion/` 保留在仓库内，在 `sections/group/extensions.tex` 的底板静力分析之后、`\input{sections/group/vision-only}` 之前插入
 
 ```tex
@@ -26,7 +28,7 @@
 ## 组长可用的条目
 
 - 扩展功能汇总表第 2 类 Vehicle Sustainability，可在静力分析行补充 “Open-loop motion analysis predicted 1.039 m of forward travel and 68.51 mm of lateral drift in 5 s.” 证据填 `Section~\ref{motion-study}, Figures~\ref{motion-velocity}--\ref{motion-direction}`。限于仿真设计分析，无节能结论。
-- 工程证据索引可用 `git log -1 --format=%H -- sections/motion` 取得本节提交的完整哈希。算例标识为 `car-motion.SLDASM` 中的运动算例 2。请将报告提交与原始求解版本分开记录。
+- 工程证据索引可用 `git log -1 --format=%H -- sections/motion` 取得本节提交的完整哈希。算例标识为 `car-motion.SLDASM` 中的运动算例 2。运动分析原始交付为 [d689cddaea179527af8d160ca483c04889bfdc81](https://github.com/leeee00000/rbe201_group_report/commit/d689cddaea179527af8d160ca483c04889bfdc81)。请将报告提交与原始求解版本分开记录。
 - 按课程要求，由成员核实、实质性编辑并承担责任，在参考文献前的全组 AI Use Declaration 中加入本节用途。建议条目为 “OpenAI Codex | Assisted with CAD dimension extraction, numerical analysis, replay frame selection, figure scripts, bilingual drafting and layout checks. | SolidWorks Motion Analysis, its plots and post-processing scripts.” 原始 CAD、求解和回放由小组提供。附录 A 据实区分这些贡献。
 
 ## 待组长确认

@@ -6,7 +6,9 @@ The team's SOLIDWORKS 2025 Motion Analysis study 2 drives four wheels at 60 rpm 
 
 ## Build the previews
 
-Use the repository root, the unmodified course class and metadata, and Times New Roman. The Chinese preview also uses xeCJK, SimSun and Microsoft YaHei Bold. In PowerShell with XeLaTeX installed, run
+For a standalone build, export the [course template](https://github.com/leeee00000/rbe201_group_report/tree/template) to an empty directory. Copy this chapter into it as `sections/motion/` and run the commands below from the template root. To integrate into an existing report, copy only `sections/motion/` and keep the report's root files. Merging the entire `xi` branch could remove the template files.
+
+The previews use the course class, metadata and Times New Roman. The Chinese preview also uses xeCJK, SimSun and Microsoft YaHei Bold. In PowerShell with XeLaTeX installed, run
 
 ```powershell
 New-Item -ItemType Directory -Force build-motion | Out-Null
