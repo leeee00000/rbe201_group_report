@@ -47,17 +47,17 @@ Reaching 34 confirms that the program counted the planned number of marker passa
 
 \swKeepIntro
 % SW-POINTS
-The results in Figure~\ref{sw-points} include P28, T13, T14 and P29. Matching IDs and trigger times in the archive pairs each of the 50 pending requests with one final success. Five readings succeeded on the second attempt. T02 took three attempts.
+The results in Figure~\ref{sw-points} include P28, T13, T14 and P29. Matching IDs and trigger times in the archive pairs each of the 50 pending requests with one final success. Five took two attempts and T02 took three.
 
 \begin{figure}[!htb]
 \centering
-\begin{minipage}[c]{0.317\linewidth}\centering
+\begin{minipage}[c]{0.250\linewidth}\centering
 \includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/readings.jpg}
 \end{minipage}\qquad%
-\begin{minipage}[c]{0.317\linewidth}\centering
+\begin{minipage}[c]{0.250\linewidth}\centering
 \includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/history.jpg}
 \end{minipage}
-\caption{The results list reports 50 successes alongside the corresponding run archive. Team console, 15 December.}\label{sw-points}
+\caption{Team console, 15 December. All 50 successful readings and their run archive.}\label{sw-points}
 \end{figure}
 
 % SW-LATENCY
@@ -75,9 +75,18 @@ keeps it at the planned location and makes the delay visible.
 The request for bend T13 between crossings P28 and P29 in Figure~\ref{sw-points}
 was logged at 14:52:32.940. Its second attempt returned $14.1\,^{\circ}\mathrm{C}$
 and 53\% RH at 14:52:35.037. The map uses one observation at T13 with a
-2.097~s delay. Section~\ref{sec:hang-room}
-checks those locations against the route and tests which of them support
-the interpolated surface.
+2.097~s delay. We checked positions before interpolation.
+
+\medskip\noindent\textbf{Turns during the mapping pass.} On 15 December at 14:48 all 15 turn entries had a recentring event. The median interval was 5.897~s (range 3.420--13.784~s). A search and stop request followed the last marker. Section~\ref{sec:discussion} reports whole-route trials separately.
+
+\begin{table}[H]\centering
+\caption{Area supported by the same pass after filtering by site and read attempt. Counts in parentheses are valid pairs. Each mesh uses a 1.85~m edge limit~\cite{mapping,field}.}\label{tab:retry-area}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Sites & First attempt only & Including retries\\\midrule
+Crossings & 26.78~m$^2$ (31) & 31.30~m$^2$ (34)\\
+Crossings and bends & 42.11~m$^2$ (44) & 52.41~m$^2$ (50)\\\bottomrule
+\end{tabularx}\end{table}
+Of the 44 first successes in Table~\ref{tab:retry-area}, T14 lay outside every retained triangle. With six recovered pairs, all 50 sites contributed and support grew by 10.30~m$^2$. This comparison reuses the same pass and overlaps the gain from adding bends. The gains cannot be added.
 \else
 % SW-LIMITS
 \subsubsection{Validation and limits}\label{sw-limits}

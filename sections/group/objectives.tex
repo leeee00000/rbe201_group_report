@@ -24,7 +24,7 @@ Follow the route & Take the intended exit, regain the centre line and continue.
 For a complete autonomous run, document an uninterrupted path from start to finish
 without remote steering. &
 Right-angle and acute exits in Figures~\ref{sw-field-right} and~\ref{sw-field-acute}.
-Full-route limits in Section~\ref{sec:discussion}.\\
+5/5 autonomous runs reported in Section~\ref{sec:discussion}.\\
 \addlinespace
 Record the room & Retain one timestamped, valid pair per requested station.
 Identify retries, missing outcomes and uncertain locations separately. &
@@ -54,3 +54,6 @@ identifier and time lets us associate a late result with its original station
 even after the vehicle has moved. The last check is geometric. A point can be
 drawn on the route yet contribute to no interpolation triangle. We check this
 explicitly for the two outer strips of the classroom.
+
+\par\medskip\noindent\textbf{Which system produced each result?}
+The main robot combined camera and infrared steering on \texttt{newest}. Its console showed the interval between markers. The 50 sites recorded on 15 December supplied the classroom maps. V04 tested obstacle bypass separately. In another experiment, Mingxi estimated progress within an interval, including a position about 508~mm from S34 towards S33 (page~\pageref{v:climate}). Neither experiment contributed readings to the classroom maps.

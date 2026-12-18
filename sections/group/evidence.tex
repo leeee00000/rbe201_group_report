@@ -1,10 +1,14 @@
-\UnnumberedSection{Engineering Evidence Index}\label{sec:index}
-\noindent Report files at \url{https://github.com/leeee00000/rbe201_group_report}\\
-Vehicle files at \url{https://github.com/leeee00000/rbe201project}\par
-Tables~\ref{tab:versions} and~\ref{tab:runs} identify the archived files and selected runs.
-Deployment versions are unconfirmed.
+\UnnumberedSection{Appendix A\quad Individual Contribution Declaration}\label{sec:index}
+\noindent Each row records one member's tasks and shared work. Tables~\ref{tab:versions} and~\ref{tab:runs} identify the archived versions and sampling runs. Deployment hashes remain unconfirmed.
 
-\setlength{\intextsep}{5pt}\captionsetup{skip=5pt}\begin{table}[H]
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.215\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.29\linewidth}@{}}\toprule
+Name and ID & Role, report sections and technical work & Joint work and evidence\\\midrule
+\memA & Sections 2, 4 and 6. Designed the chassis, ran FEA and the revised Straight60 study, developed \texttt{newest} line control and tested the route. & Vehicle integration and route tests. Figures 1--16 and \nolinkurl{field_vision.py}.\\\addlinespace
+\memB & Sections 3, 4 and 6.1. Documented wiring and software, drew the recovery logic and checked turn and sampling records. & Control integration and field evidence. Figures 17 and 30, clips V01--V03.\\\addlinespace
+\memC & Sections 4.3 and 5. Developed obstacle bypass, camera calibration, odometry, recovery and position-linked sampling. & Camera and drive integration. V04, B15e, R6h and report 14.\\\addlinespace
+\memD & Sections 6.2--6.5. Registered stations, built the MATLAB maps and checked coverage and repeat visits. & Report integration and map review. Figures 54--55 and \nolinkurl{build_multirun.m}.\\\bottomrule
+\end{tabularx}
+\setlength{\intextsep}{4pt}\captionsetup{skip=5pt}\begin{table}[H]
 \caption{Versioned software, experiments and chapter sources.}
 \label{tab:versions}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -40,32 +44,4 @@ Start & Run identifier & Main use\\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\textbf{Build and analysis.} In \nolinkurl{sections/mechanical/},
-\nolinkurl{model-dimensions.csv} identifies the printed-part models.
-The team lead designed the assembly and the university provided printing facilities. The study under
-\nolinkurl{assets/fea/model-pro/} includes the displacement plot and
-\nolinkurl{Chassis_Topology_Optimization_Report_EN.docx}.
-The team lead confirmed the infrared supply used in the wiring diagram.
-
-\textbf{Motion.} The saved study requested an update after solving. We used the archived replay and verified both derived CSVs against \nolinkurl{poses.csv}~\cite{straight}.
-
-\textbf{Control and video.} Under \nolinkurl{Sources/RBE201TC/}, see
-\nolinkurl{line_follower.py}, \nolinkurl{field_vision.py},
-\nolinkurl{console_navigation.js} and \nolinkurl{dht_reading.py}.
-The software chapter's \nolinkurl{full-assets/frames.csv} links the acute,
-right-angle and repositioning frames to clips V01, V02 and V03.
-The board traces are indexed in \nolinkurl{full-assets/sources.md}.
-
-
-\textbf{Extensions.} The individual study~\cite{platecheck} documents the hole sections
-(Fig.~4), static response (Table~3) and slicer totals (Table~8).
-In the vision archive~\cite{visionarchive}, see \nolinkurl{02_vo/trim/results.json},
-\nolinkurl{03_light/L05a} and \nolinkurl{04_route/141805/points.csv}.
-
-\textbf{Additional records.} V04 frame times and source checksums are in \nolinkurl{sections/vision/README.md}. For R6h use \nolinkurl{climate_r6h.csv} and \nolinkurl{events.jsonl} in report 14~\cite{mxreport}.
-
-\textbf{Mapping.} In \nolinkurl{classroom_multirun/}, run
-\nolinkurl{build_multirun.m} with the supplied inputs. Match
-\nolinkurl{results/D15_1448/stations.csv} to \nolinkurl{triangles.csv}
-using the one-based trigger row indices. See \nolinkurl{verify.py} for event and coverage checks, and the comparison folder for edge sensitivity.
+\noindent The package includes wiring, settings and test notes in \nolinkurl{docs/} and the five raw runs in \nolinkurl{data/raw/}. Run \nolinkurl{check_retries.py} for Table~\ref{tab:retry-area} and the 15 turn intervals. The five full-route attempts come from the operator's account.

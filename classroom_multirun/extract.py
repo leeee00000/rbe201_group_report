@@ -31,6 +31,10 @@ def table(path,rows):
 
 def collect(repo,run):
     def show(path):
+        # The offline submission preserves the pinned blobs in data/raw/logs.
+        local = repo / "logs" / path
+        if local.is_file() and not (repo / ".git").exists():
+            return local.read_bytes()
         return subprocess.check_output(["git","-C",str(repo),"show",SHA+":logs/"+path])
     if run.startswith("run_20261214"):
         meta=json.loads(show(run+"/archive_index.json"))
@@ -163,7 +167,7 @@ def process(repo,run):
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
-    cli.add_argument("data_repo",type=Path,help="Local git repository containing the pinned data commit")
+    cli.add_argument("data_repo",type=Path,help="Package data/raw directory or Git checkout of the data archive")
     args=cli.parse_args()
     table_rows=[process(args.data_repo,run) for run in ARCHIVES]
     table(DATA/"index.csv",table_rows)

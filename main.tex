@@ -5,6 +5,11 @@
 \Urlmuskip=0mu plus 2mu\relax
 \setcounter{tocdepth}{1}
 \DeclareMathSizes{11}{10}{7}{6}
+\IfFileExists{members-local.tex}{
+\renewcommand{\AuthorLine}{\textbf{Group 25}\quad WD\\\memA\qquad\memB\\\memC\qquad\memD}
+\renewcommand{\HeaderReportType}{Group Project Report}
+\renewcommand{\ReportDate}{2026-12-18}
+}{}
 \begin{document}
 \makereportfront
 \input{sections/group/objectives}
@@ -46,7 +51,6 @@
 \patchcmd{\thebibliography}{\setlength{\itemsep}{12pt}}{\setlength{\itemsep}{6pt}}{}{}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-\input{sections/group/contributions}
 \clearpage
 \input{sections/group/evidence}
 \end{document}

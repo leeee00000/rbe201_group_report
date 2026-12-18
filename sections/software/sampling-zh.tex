@@ -51,10 +51,10 @@
 
 \begin{figure}[!htb]
 \centering
-\begin{minipage}[c]{0.317\linewidth}\centering
+\begin{minipage}[c]{0.250\linewidth}\centering
 \includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/readings.jpg}
 \end{minipage}\qquad%
-\begin{minipage}[c]{0.317\linewidth}\centering
+\begin{minipage}[c]{0.250\linewidth}\centering
 \includegraphics[width=1\linewidth]{sections/software/figures/field-console/derived/history.jpg}
 \end{minipage}
 \caption{读数列表报告 50 条成功结果，右侧列出对应的运行归档。本组 12 月 15 日控制台。}\label{sw-points}
@@ -67,7 +67,18 @@ T02 的请求在 14:49:21.056 触发，读数在 14:49:25.157 返回。相隔 4.
 \ifdefined\GroupDraft
 \textbf{从控制台记录到平面图。} 匹配读数时，我们保留场次、触发顺序、编号、请求和返回时间以及最后一组有效温湿度。若直接按返回顺序排列，较早请求的结果可能出现在后一个站点之后。按请求匹配既保留原始站序，也能识别读数延迟。
 
-在图~\ref{sw-points} 的 P28 与 P29 之间，T13 于 14:52:32.940 触发，第二次尝试在 14:52:35.037 返回 $14.1\,^{\circ}\mathrm{C}$ 和 53\% RH。地图只在 T13 保留这一组结果，同时记录 2.097~s 的延迟。第~\ref{sec:hang-room} 节进一步核对点位和插值覆盖范围。
+在图~\ref{sw-points} 的 P28 与 P29 之间，T13 于 14:52:32.940 触发，第二次尝试在 14:52:35.037 返回 $14.1\,^{\circ}\mathrm{C}$ 和 53\% RH。地图只在 T13 保留这一组结果，同时记录 2.097~s 的延迟。后文分别核对站位和插值范围。
+
+\medskip\noindent\textbf{同一轮中的转弯与采样。}12 月 15 日 14:48 的记录中，15 次入弯均有对应的回中事件。按入弯至回中的时间差计算，中位数为 5.897~s，范围为 3.420 至 13.784~s。最后一个横标之后仍有找线与停止请求。这里统计的是回中事件，全程完成情况见第~\ref{sec:discussion} 节。
+
+\begin{table}[H]\centering
+\caption{同轮数据按采样点和读取结果重新筛选。括号内为有效读数。各组三角网的边长上限均为 1.85~m~\cite{mapping,field}。}\label{tab:retry-area}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+计入的站点 & 仅首次成功 & 包含重试成功\\\midrule
+仅横标 & 26.78~m$^2$（31 组） & 31.30~m$^2$（34 组）\\
+横标与拐点 & 42.11~m$^2$（44 组） & 52.41~m$^2$（50 组）\\\bottomrule
+\end{tabularx}\end{table}
+表~\ref{tab:retry-area} 中，仅取首次成功的 44 组时，T14 虽有读数，却未参与任何保留的三角形。计入 6 组重试成功的读数，全部 50 点均参与插值，面积增加 10.30~m$^2$。这是同轮数据的筛选比较，与增加拐点的收益有重叠，不能相加。
 \else
 % SW-LIMITS
 \subsubsection{验证结论与边界}\label{sw-limits}

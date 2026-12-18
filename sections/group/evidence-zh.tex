@@ -1,9 +1,14 @@
-\UnnumberedSection{工程证据索引}\label{sec:index}
-\noindent 报告仓库 \url{https://github.com/leeee00000/rbe201_group_report}\\
-小车仓库 \url{https://github.com/leeee00000/rbe201project}\par
-表~\ref{tab:versions} 和表~\ref{tab:runs} 列出文件版本及选取的场次。源码快照无法确认实车部署版本。
+\UnnumberedSection{附录 A\quad 个人贡献声明与工程证据索引}\label{sec:index}
+\noindent 个人任务与共同工作分列如下。表~\ref{tab:versions} 和表~\ref{tab:runs} 对应工程包中的文件版本与采集场次。源码版本与具体实车部署的对应关系尚未全部核实。
 
-\setlength{\intextsep}{8pt}\begin{table}[H]
+\noindent\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}Xp{.29\linewidth}@{}}\toprule
+姓名与学号 & 个人任务、报告章节与技术成果 & 共同工作与证据\\\midrule
+\memA & 第 2、4、6 节。设计底盘，开展有限元分析及修正版 Straight60 仿真，开发 \texttt{newest} 巡线并验证全程运行。 & 整车集成及路线验证。图 1--16，\nolinkurl{field_vision.py}。\\\addlinespace
+\memB & 第 3、4、6.1 节。整理电气连接与控制流程，绘制接线和找线逻辑图，核对转弯及采样记录。 & 软硬件验证与实车证据整理。图 17、30，V01--V03。\\\addlinespace
+\memC & 第 4.3、5 节。实现直道避障、视觉标定、里程计及失跟恢复，开展站间采样试验。 & 视觉与车辆控制联调。V04、B15e、R6h，技术报告 14。\\\addlinespace
+\memD & 第 6.2--6.5 节。核对站号与位置，完成 MATLAB 插值、多轮比较及覆盖面积检查。 & 整合测绘与小组报告。图 54--55，\nolinkurl{build_multirun.m}。\\\bottomrule
+\end{tabularx}
+\setlength{\intextsep}{4pt}\begin{table}[H]
 \caption{报告、控制程序与实验资料的版本。}
 \label{tab:versions}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -39,15 +44,4 @@ Straight60~\cite{straight} & \texttt{15f51d402ea36467d75a39b2339ca309bf32cf98}\\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\textbf{结构与供电。} 打印件清单见机械章节的 \nolinkurl{model-dimensions.csv}。组长设计装配体，学校提供打印设备。静力研究、位移图及拓扑报告见 \nolinkurl{assets/fea/model-pro/}。接线图依据实车供电确认绘制。
-
-\textbf{运动仿真。} Straight60 完成求解后，保存状态提示需要更新。本报告采用该次保存的回放，并从 \nolinkurl{poses.csv} 重新计算轨迹和速度，与两份导出表逐项核对~\cite{straight}。
-
-\textbf{控制与视频。} 在 \nolinkurl{Sources/RBE201TC/} 中查阅 \nolinkurl{line_follower.py}、\nolinkurl{field_vision.py}、\nolinkurl{console_navigation.js} 与 \nolinkurl{dht_reading.py}。软件章节的 \nolinkurl{full-assets/frames.csv} 对应 V01 至 V03 的锐角、直角和换位画面，\nolinkurl{full-assets/sources.md} 索引板端记录。
-
-\textbf{额外功能。} 个人报告~\cite{platecheck} 图 4、表 3、表 8 分别记录孔位、静载和切片结果。视觉归档~\cite{visionarchive} 见 \nolinkurl{02_vo/trim/results.json}、\nolinkurl{03_light/L05a} 与 \nolinkurl{04_route/141805/points.csv}。
-
-\textbf{新增记录。} V04 取帧时间与源文件校验值见 \nolinkurl{sections/vision/README.md}。R6h 见第 14 组技术报告的 \nolinkurl{climate_r6h.csv} 和 \nolinkurl{events.jsonl}~\cite{mxreport}。
-
-\textbf{测绘。} 在 \nolinkurl{classroom_multirun/} 中运行 \nolinkurl{build_multirun.m}。对照 \nolinkurl{results/D15_1448/stations.csv} 与 \nolinkurl{triangles.csv}，按从 1 开始的行号检查站点。比较目录中保留插值核验与边长敏感性数据，\nolinkurl{verify.py} 复核事件与面积。
+\noindent 工程包 \nolinkurl{docs/} 收录接线、参数和实车验证说明，\nolinkurl{data/raw/} 保存五轮原始记录。用 \nolinkurl{check_retries.py} 复核表~\ref{tab:retry-area} 与 15 次回中时间。全程 5 次测试的统计来自实车负责人确认。

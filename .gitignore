@@ -16,3 +16,6 @@
 
 # Local exports of the standalone motion section
 /Motion-xi-*.zip
+
+# Registered names and IDs for local course submission only
+/members-local.tex

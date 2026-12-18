@@ -20,6 +20,11 @@
 \Urlmuskip=0mu plus 2mu\relax
 \setcounter{tocdepth}{1}
 \DeclareMathSizes{11}{10}{7}{6}
+\IfFileExists{members-local.tex}{
+\renewcommand{\AuthorLine}{\textbf{第 25 组}\quad WD\\\memA\qquad\memB\\\memC\qquad\memD}
+\renewcommand{\HeaderReportType}{小组项目报告}
+\renewcommand{\ReportDate}{2026-12-18}
+}{}
 \begin{document}
 \makereportfront
 \input{sections/group/objectives-zh}

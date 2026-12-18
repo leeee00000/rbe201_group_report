@@ -5,11 +5,10 @@ The root PDFs are for internal review. Match the page links in Table 2 across bo
 The member snapshots, run IDs, code and data paths are in the engineering evidence index.
 Standalone previews in the member folders have their own numbering. Read the root PDF for the integrated text.
 
-## Checks before submission
+## Course submission
 
-- Confirm the group number, author names and IDs in [metadata.tex](../../metadata.tex). Replace the internal title, date, header and filename only when the team approves the final copy.
-- In [vehicle-tests.tex](vehicle-tests.tex), record E-to-F attempts, completed runs, failures, interventions and the start and end positions of all remote and autonomous segments. A manual stop on 14 December and a stop request on 15 December do not tell us where steering was remote. Match each trial to the deployed revision, settings and clock. The archived implementation predates bend sampling. Record measured energy for successful and failed trials if available.
-- In [contributions.tex](contributions.tex), complete Appendix A from each member's actual work, paths and commit evidence. Check the peer assessment form, including attribution of the structural analysis. Archiving a file does not by itself identify its analyst.
-- The visual tracking chapter covers B15e, R3f-PC and R6d through R6h. Keep [vision-only.tex](vision-only.tex) disabled until there is a full run with evidence of the steering inputs and infrared fallback settings. V04 proves one bypass. The two CV04 camera inputs were recorded separately.
-- Confirm the four-channel output levels and interface separately from the confirmed X5 5 V supply. Verify local wall thickness and mating clearances against the CAD models before claiming manufacturing compliance. Check the floor plan against a survey before claiming precise coverage.
-- Each author should edit and verify the technical text, references and [AI declaration](declaration.tex), including any further tools used. Rebuild, inspect the PDF and recheck the final body length with the new test material.
+Page 40 combines Appendix A and the evidence index. Registered names and IDs are supplied by an ignored members-local.tex in the private course copy only. Public builds use four member numbers. Keep the AI declaration in its existing form pending author review.
+
+The operator confirmed five successful full-route attempts with autonomous steering and no remote control on newest. This is a separate account from the five sampling archives. Do not infer the exact deployed hash, task energy or completion rate from the sampling logs. The final route result does not extend to V04 or camera-only runs.
+
+Run classroom_multirun/check_retries.py and classroom_multirun/verify.py to check the comparison in Section 6 and the archived measurements. The equivalent MATLAB function is check_retries.m. See the engineering package README for local reproduction.

@@ -20,3 +20,10 @@
 \renewcommand{\UniversityLogo}{assets/xjtlu-university-cropped.png}
 
 \AtBeginDocument{\hypersetup{pdftitle={\ReportTitle},pdfauthor={\AuthorMetadata},pdfsubject={\ModuleCode\ coursework, \AcademicYear}}}
+
+% Keep private registration details outside Git.
+\newcommand{\memA}{Member 1}
+\newcommand{\memB}{Member 2}
+\newcommand{\memC}{Member 3}
+\newcommand{\memD}{Member 4}
+\IfFileExists{members-local.tex}{\input{members-local.tex}}{}
