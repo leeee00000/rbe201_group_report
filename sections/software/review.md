@@ -19,7 +19,7 @@ RunID 为 `run_20261214_143421_381801_458fff70`。口述 114334 与记录不一�
 
 H01 菱形 T01 位于 P01 与 P02 之间，对应事件 7674、7681，附近事件 7676 为 follow。T02–T16 的 triggered_at 与 15 次 entry 转 turn 的首次日志时间相差 0–2 ms，详见 CSV 后两列。T02 的事件为 8042、8045、8095。没有根据时间差推断代码级去重、精确位置或板端版本。15303 是停止请求。归档源码只解释此前控制逻辑。新增点位依据开发者说明、截图与事件。
 
-[hang 的测绘包](https://github.com/leeee00000/rbe201_group_report/blob/hang/RBE201_Classroom_20261214_1453.zip) 属于 14 日 14:53，未并入 458fff70 或 0a780535。覆盖面积提升未量化。
+[hang 的测绘包](https://github.com/leeee00000/rbe201_group_report/blob/c3b3e9519d096adafd11818118e54f83a600c468/RBE201_Classroom_20261214_1453.zip) 属于 14 日 14:53，未并入 458fff70 或 0a780535。覆盖面积提升未量化。
 
 ## 统稿提示
 

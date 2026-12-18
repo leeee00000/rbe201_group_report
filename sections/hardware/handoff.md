@@ -2,6 +2,8 @@
 
 英文正文用 `\input{sections/hardware/full-en}`，中文审阅用 `\input{sections/hardware/full-zh}`。放在 System Design 或 Implementation and Integration 的节标题下。两版共享 `hw-integration` 和 `hw-wiring`，一次选一种语言。根目录运行课程模板，中文需 xeCJK。preview-en.pdf、preview-zh.pdf 各 1 页，图号在合稿时自动更新。
 
+课程模板由 [template](https://github.com/leeee00000/rbe201_group_report/tree/template) 统一维护。单独编译时，将模板导出到空目录，再按原相对路径放入 `sections/hardware/`，在该目录根部运行下方的编译步骤。合稿时只复制 `sections/hardware/`，保留合稿现有的主文件、模板和元数据。请勿将整个 `yi` 分支直接合并到合稿，以免同步删除模板。
+
 ## 重画接线图
 
 在本目录编辑 `wiring.tex`，用 Tectonic 或 XeLaTeX 分别编译 `wiring-en.tex` 和 `wiring-zh.tex`。依赖 standalone、TikZ、fontspec、Arial，中文另需 Microsoft YaHei。合稿直接引用已提交的矢量 PDF 即可。预览只需在报告根目录按相同引擎编译 `sections/hardware/preview-en.tex` 或 `sections/hardware/preview-zh.tex`。

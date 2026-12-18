@@ -42,7 +42,7 @@ V02 和 V01 使用 OpenCV 顺序解码 216 和 280 帧，原片均为 2560 × 10
 **run_20261215_144858_297041_0a780535** · [原 ZIP](https://github.com/leeee00000/rbe201project/blob/7911ba45fbc4843c2f8a2d62c65f68c278e79d8f/logs/run_20261215_144858_297041_0a780535.zip) · [逐点明细](../evidence/run-0a780535-sampling.csv) · [配对口径](../review.md)
 
 - sw-route 使用 [console_navigation.py 的 DEFAULT_LAYOUT](https://github.com/leeee00000/rbe201project/blob/02c1d695f28423ff5e329aed9eb9890c31dadb78/Sources/RBE201TC/console_navigation.py)（blob 1ab23598d3565b4de897011d0e774eb5e765a186）。该历史路线与 H01 的 map.jpg 一致。[sampling.m](sampling.m) 用四行与折线的交点生成 P，用内部顶点生成 T，校验编号顺序与配对表相同。两图使用相同方向与坐标范围。A、B 仅为示意端点。
-- sw-results 的 34 次 marker 事件来自归档核查记录，独立于 50 组 measurement 配对。sw-points 中 T01 对应 7674、7681。T02 对应 8042、8045、8095。T02–T16 对比 triggered_at 与 rotation_logged_at。停止请求 15303 不能单独证明遥控驾驶。另一个 [12 月 14 日 14:53 测绘包](https://github.com/leeee00000/rbe201_group_report/blob/hang/RBE201_Classroom_20261214_1453.zip) 未并入。
+- sw-results 的 34 次 marker 事件来自归档核查记录，独立于 50 组 measurement 配对。sw-points 中 T01 对应 7674、7681。T02 对应 8042、8045、8095。T02–T16 对比 triggered_at 与 rotation_logged_at。停止请求 15303 不能单独证明遥控驾驶。另一个 [12 月 14 日 14:53 测绘包](https://github.com/leeee00000/rbe201_group_report/blob/c3b3e9519d096adafd11818118e54f83a600c468/RBE201_Classroom_20261214_1453.zip) 未并入。
 
 ## 实车外拍 V03
 
