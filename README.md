@@ -1,8 +1,8 @@
 # RBE201TC 小组报告
 
-[英文 PDF](RBE201TC_GroupProject_Draft.pdf) · [中文 PDF](RBE201TC_GroupProject_Draft_ZH.pdf) · [英文入口](main.tex) · [中文入口](main-zh.tex) · [编译说明](BUILDING.txt) · [提交前核对清单](sections/group/HANDOFF.md)
+[英文 PDF](RBE201TC_GroupProject_25.pdf) · [中文 PDF](RBE201TC_GroupProject_25_ZH.pdf) · [英文入口](main.tex) · [中文入口](main-zh.tex) · [编译说明](BUILDING.txt) · [提交与复现说明](sections/group/HANDOFF.md)
 
-两份审阅稿页码一致。第 3 页的表 2 汇总额外功能、验证状态和观测结果。点击右栏页码查看证据，点击正文页眉即可回到表格。第 40 页为附录 A，列出个人贡献、版本和场次。公开版使用成员编号，提交版通过本地文件载入姓名及学号。
+两份报告页码一致。第 3 页的表 2 汇总额外功能、验证状态和观测结果。点击右栏页码查看证据，点击正文页眉即可回到表格。第 40 页为附录 A，列出个人贡献、版本和场次。公开版使用成员编号，提交版通过本地文件载入姓名及学号。
 
 | 页码 | 阅读顺序 | 正文与材料 |
 |---|---|---|
@@ -19,17 +19,17 @@
 
 | 分支 | 用途 | 在哪里核对 |
 |---|---|---|
-| [main](https://github.com/leeee00000/rbe201_group_report/tree/main) | 小组共同审阅的双语版本 | 仓库根目录的两份 PDF |
+| [main](https://github.com/leeee00000/rbe201_group_report/tree/main) | 公开的双语报告 | 仓库根目录的两份 PDF |
 | [newest](https://github.com/leeee00000/rbe201_group_report/tree/newest) | 汇总各成员的更新，同步中英文正文、图表和交叉引用 | main.tex、main-zh.tex |
-| [he](https://github.com/leeee00000/rbe201_group_report/tree/he/sections/mechanical) | 机械设计、制造、有限元和本稿采用的直行仿真 | [Straight60 原始算例](https://github.com/leeee00000/rbe201_group_report/tree/15f51d402ea36467d75a39b2339ca309bf32cf98/sections/mechanical/assets/motion/Straight60) |
+| [he](https://github.com/leeee00000/rbe201_group_report/tree/he/sections/mechanical) | 机械设计、制造、有限元和报告采用的直行仿真 | [Straight60 原始算例](https://github.com/leeee00000/rbe201_group_report/tree/15f51d402ea36467d75a39b2339ca309bf32cf98/sections/mechanical/assets/motion/Straight60) |
 | [yi](https://github.com/leeee00000/rbe201_group_report/tree/yi/sections) | 接线、车载控制、巡线与环境采集 | hardware 和 software |
 | [hang](https://github.com/leeee00000/rbe201_group_report/tree/hang/classroom_multirun) | 温湿度测绘、各轮数据及脚本 | classroom_multirun |
 | [xi](https://github.com/leeee00000/rbe201_group_report/tree/xi/sections/motion) | 保留早期运动分析资料供追溯 | 首次装配存在问题，合稿只使用上方 Straight60 |
 | [template](https://github.com/leeee00000/rbe201_group_report/tree/template) | 教师原始模板 | 课程文档类、校徽及元信息 |
 
-成员从各自分支提交对应章节与复现材料。整合时在 newest 核对双语 PDF 的页码、证据链接和原始数据版本，审阅后将同一提交同步到 main。成员分支仅保留各自负责的材料。
+成员从各自分支提交对应章节与复现材料。整合时在 newest 核对双语 PDF 的页码、证据链接和原始数据版本，核对后将同一提交同步到 main。成员分支仅保留各自负责的材料。
 
-视觉控制的迭代记录在[小车仓库的 mingxi 分支](https://github.com/leeee00000/rbe201project/tree/mingxi/Mingxi_Vision)。第 23–31 页和第 40 页标明了本稿使用的实验场次和版本。补充新场次时请同时标注红外在转向、停车和采样中的作用。
+视觉控制的迭代记录在[小车仓库的 mingxi 分支](https://github.com/leeee00000/rbe201project/tree/mingxi/Mingxi_Vision)。第 23–31 页和第 40 页标明了报告使用的实验场次和版本。补充新场次时请同时标注红外在转向、停车和采样中的作用。
 
 ## 补充核验
 

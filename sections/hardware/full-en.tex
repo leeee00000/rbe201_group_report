@@ -5,7 +5,7 @@ Figure~\ref{hw-wiring} separates the two power paths. Pack A feeds the RDK X5 th
 \begin{figure}[H]
 \centering
 \includegraphics[width=.985\linewidth]{sections/hardware/wiring-en.pdf}
-\caption{Vehicle wiring from the team's pin map, chassis photographs and confirmed connections, with the laboratory manual\ifdefined\GroupDraft~\cite[pp.~2--5]{manual}\else{} (pp.~2--5)\fi. The X5 supplies IR VCC at 5~V. The output high level remains unmeasured. Crossings without dots are separate.}\label{hw-wiring}
+\caption{Vehicle wiring from the team's pin map, chassis photographs and confirmed connections, with the laboratory manual\ifdefined\IntegratedReport~\cite[pp.~2--5]{manual}\else{} (pp.~2--5)\fi. The X5 supplies IR VCC at 5~V. The output high level remains unmeasured. Crossings without dots are separate.}\label{hw-wiring}
 \end{figure}
 
 The four comparators report black as 0 and white as 1. A lifted probe can also read 0, so we interpret the bits at running height. The camera supplies a view ahead over CSI-2. I2C sets its registers. The DHT11 uses a separate data line on pin 37, where the reader checks each 40-bit frame before accepting a sample.

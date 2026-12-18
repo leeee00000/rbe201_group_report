@@ -1,40 +1,33 @@
-\UnnumberedSection{AI Use Declaration}
+\UnnumberedSection{AI Declaration}
 
-During preparation of this internal draft, the team used OpenAI Codex for
-the activities listed in Table~\ref{tab:ai}. The experimental records,
-prototype photographs and simulation records came from the project team.
-This draft awaits the authors' review of the technical claims, sources and
-scope of assistance.
+During the preparation of this work, the authors used OpenAI Codex to assist with bilingual writing, analysis of recorded data, verification scripts, figure preparation and report formatting. Table~\ref{tab:ai} identifies the affected sections and files. The authors reviewed and edited the outputs, verified the technical content and sources, and take full responsibility for the submitted work.
 
 \begin{table}[H]
-\caption{Generative AI assistance reported in the section handovers and the
-integration record for this draft.}
+\centering
+\caption{Use of generative AI in the group report and engineering package.}
 \label{tab:ai}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+{\footnotesize\rmfamily
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}X@{}}
 \toprule
-Tool & Purpose & Affected material\\
+Field & Declaration details\\
 \midrule
-OpenAI Codex & Organise existing CAD views and photos, assist with cropping
-scripts, check recorded dimensions and prepare bilingual drafts. &
-Mechanical text, figures and part table in Section~\ref{mech-system}.\\
+Tool & OpenAI Codex.\\
+\addlinespace[5pt]
+Purpose & Organise the authors' technical records, assist with writing and translation, prepare diagrams and code excerpts, extract stills from existing recordings, develop and check analysis scripts, interpret comparisons and check citations and page layout.\\
+\addlinespace[5pt]
+Affected material & \textbf{Report text and structure.} Both language editions, the objectives and feature summary in Section~1, the discussion and conclusions in Sections~7 and~8, references and Appendix~A.\\
 \addlinespace
-OpenAI Codex & Check wiring and code against team records, select existing
-frames, prepare extraction scripts, format code excerpts and draw circuit
-and control diagrams. &
-Electrical integration, console, navigation and sampling in
-Sections~\ref{sec:implementation}--\ref{sec:assist} and Section~\ref{sw-sampling}.\\
+& \textbf{Mechanical design and simulation (Section~2).} CAD views and photographs, dimension checks, chassis comparisons, and calculations and plots of speed, travel and yaw from the Straight60 records.\\
 \addlinespace
-OpenAI Codex & Assist with event extraction, station matching, MATLAB analysis,
-interpolation checks, verification code, figures and interpretation. &
-Section~\ref{sec:hang-room}, both maps, the sampling comparison and the
-associated scripts and tables.\\
+& \textbf{Electrical integration and navigation (Sections~3 and~4).} Wiring and control diagrams, code excerpts, image selection and extraction for clips V01--V04, and the description of the control logic.\\
 \addlinespace
-OpenAI Codex & Recalculate speed and heading, check wheel geometry and axle records, select replay frames and prepare bilingual plots and text. & Straight60 in Section~\ref{motion-study}.\\
+& \textbf{Visual tracking (Section~5).} Summaries of the team's experiments, English labels and plots reproduced from the archived observations using \mbox{\nolinkurl{plot_details.py}} and \mbox{\nolinkurl{plot_trajectories.py}}.\\
 \addlinespace
-OpenAI Codex & Integrate the team chapters, draft linking text, summarise the
-chassis and vision results, extract V04 frames, redraw plots from archived CSVs and check references and layout. &
-Objectives, extensions, visual tracking, limitations, conclusion and
-evidence index.\\
+& \textbf{Sampling and mapping (Section~6).} Event extraction, station matching, MATLAB maps, interpolation and retry comparisons, and related code in \mbox{\nolinkurl{extract.py}}, \mbox{\nolinkurl{build_multirun.m}}, \mbox{\nolinkurl{verify.py}}, \mbox{\nolinkurl{check_retries.py}} and \mbox{\nolinkurl{check_retries.m}}.\\
+\addlinespace
+& \textbf{Engineering package.} File organisation, reproduction instructions, version records and the checks in \mbox{\nolinkurl{verify_package.py}}.\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 \end{table}
+
+The team supplied the prototype photographs, vehicle recordings, field logs and simulation outputs. Sections~2--6 identify the sources and distinguish physical observations, simulations and calculations based on those records.

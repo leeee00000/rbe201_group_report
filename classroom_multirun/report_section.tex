@@ -1,17 +1,17 @@
-\ifdefined\GroupDraft
+\ifdefined\IntegratedReport
 \subsection{From sensor requests to usable observations}
 \else
 \section{Indoor Temperature and Relative Humidity Mapping}
 \fi
 \label{sec:hang-room}
 
-\ifdefined\GroupDraft The two layouts in Figure~\ref{sw-route} differ only in the use of bend readings. The first used 34 crossings.\else The robot initially sampled at 34 tape crossings.\fi{} The turns lay beyond the outer
+\ifdefined\IntegratedReport The two layouts in Figure~\ref{sw-route} differ only in the use of bend readings. The first used 34 crossings.\else The robot initially sampled at 34 tape crossings.\fi{} The turns lay beyond the outer
 columns of crossings, leaving gaps on both sides of the route. On 15 December
 at 14:48, the robot recorded temperature and relative humidity (RH) at all
-34 crossings and 16 bends\ifdefined\GroupDraft~\cite{field,mapping}\fi. Using the same interpolation rule, adding the bend
+34 crossings and 16 bends\ifdefined\IntegratedReport~\cite{field,mapping}\fi. Using the same interpolation rule, adding the bend
 readings extended the mapped area from 31.30 to 52.41~m$^2$.
 
-\ifdefined\GroupDraft\else\subsection{From sensor requests to usable observations}\fi
+\ifdefined\IntegratedReport\else\subsection{From sensor requests to usable observations}\fi
 
 For each run in Table~\ref{tab:hang-qc}, we matched DHT11 requests to results
 by software ID and trigger time. We counted each request once, including

@@ -1,6 +1,6 @@
 # 实车巡线图像与事件
 
-[18 组原图与标注图](contact-sheet.jpg) 按实车事件整理为五组图版。可在[英文正文](../../full-en.tex)、[中文审阅稿](../../full-zh.tex)和[控制与恢复材料](../../full-assets/)核对使用位置。
+[18 组原图与标注图](contact-sheet.jpg) 按实车事件整理为五组图版。可在[英文正文](../../full-en.tex)、[中文版](../../full-zh.tex)和[控制与恢复材料](../../full-assets/)核对使用位置。
 
 | 图版 | 证据与限制 |
 |---|---|
@@ -49,9 +49,9 @@ The line stays near the edge as the classification alternates, then returns towa
 
 - [data · 7911ba45fbc4843c2f8a2d62c65f68c278e79d8f](https://github.com/leeee00000/rbe201project/tree/7911ba45fbc4843c2f8a2d62c65f68c278e79d8f/logs/run_20261214_143421_381801_458fff70)。逐一核对 18 片的长度和 SHA-256，依 archive_index.json 顺序重组。完整 ZIP 为 12,738,191 字节，SHA-256 为 `e6d2ad309f68a636fe11ed6018533857b93323fed4e5eea6effcb47d1c594def`。1935 个文件，9415 个事件、1719 条观测、643 个已存图像对。只使用本次运行。现场日志经过筛选，无法计算总体成功率。
 - [newest · 680c150d2dbf9d99d8cdf26305b2a991c05e3425](https://github.com/leeee00000/rbe201project/blob/680c150d2dbf9d99d8cdf26305b2a991c05e3425/Sources/RBE201TC/field_vision.py) 与上一版引用一致。定位到 entry_step 和 confirm_exit 的[两段代码](../../evidence/code-excerpts.txt)仅说明实现。manifest 未记板端哈希，不能断言该版本逐字节运行在实车上。
-- [面板索引](index.csv)以 RunID 和 frame_id 对应[原始观测行](../../evidence/turn-observations.jsonl)。zip_path 对应 ZIP 内原文件，本目录 originals/RunID 下保持文件名不变。F01 为分类对照，delta_s 留空。其他组按 captured_at 单调时钟计算相对秒。配对的 debug 文件只在 F01 和审阅总览使用。原 JPEG 全部保留。reference.json 是 rotate180 标定参数和参考行，未把它当作网页截图。
+- [面板索引](index.csv)以 RunID 和 frame_id 对应[原始观测行](../../evidence/turn-observations.jsonl)。zip_path 对应 ZIP 内原文件，本目录 originals/RunID 下保持文件名不变。F01 为分类对照，delta_s 留空。其他组按 captured_at 单调时钟计算相对秒。配对的 debug 文件只在 F01 和图片总览使用。原 JPEG 全部保留。reference.json 是 rotate180 标定参数和参考行，未把它当作网页截图。
 - [事件摘录](../../evidence/turn-events.txt)按原序号、UTC+8 时间保留字段，省略中间记录及非关键键。frame_event 仅在 field_observation 的帧号相同才填写。near_decision 是估算邻近的控制记录。将 130 个有帧号的事件中最小的“事件 Unix 秒减 captured_at”作为偏移，最大和最小相差约 125 ms。该方法无法消除接收延迟。estimated_gap_ms 为决策时间减估算帧时刻，不能作处理延迟。ir_X1_X4 为邻近决策 X1 至 X4 的读数，前缀 X 保留前导零，0 为黑。PWM 为遥测指令，不同于轮速。图像、事件与物理路线分别核查，不能据此确认实际点位或整场覆盖。
-- 在本目录用 Python 3 和 Pillow 运行 `python build_figures.py`。脚本先校验原图，按参考方向将 raw 转 180°，debug 保持存档方向。未裁切、重绘或补帧。额外类别、帧号和时间在照片外排版。审阅总览按比例缩小，字体优先 Arial Bold。图版由真实素材拼排。
+- 在本目录用 Python 3 和 Pillow 运行 `python build_figures.py`。脚本先校验原图，按参考方向将 raw 转 180°，debug 保持存档方向。未裁切、重绘或补帧。额外类别、帧号和时间在照片外排版。图片总览按比例缩小，字体优先 Arial Bold。图版由真实素材拼排。
 - 本轮使用 OpenAI Codex 辅助整理日志、选帧、编写脚本、索引和中英文图注，供统稿人合并至 AI 使用声明。
 
 ## 现有素材与缺口

@@ -1,6 +1,6 @@
 # 机械设计与制造 · xi 交接
 
-[英文合稿正文](full-en.tex) · [中文审阅正文](full-zh.tex) · [英文预览](preview-en.pdf) · [中文预览](preview-zh.pdf)
+[英文合稿正文](full-en.tex) · [中文正文](full-zh.tex) · [英文预览](preview-en.pdf) · [中文预览](preview-zh.pdf)
 
 本节基于 [he 的原始素材提交 ed10275](https://github.com/leeee00000/rbe201_group_report/commit/ed1027558937c4d71c8316138d1a643a828765fb)。两份独立预览均为 4 页，含 7 组图和 1 张表。原始素材未改，课程模板、主稿和其他章节保持原样。
 
@@ -10,7 +10,7 @@
 
 ```tex
 \input{sections/mechanical/full-en}
-% 中文审阅稿改用以下一行，导言区中文设置见 preview-zh.tex
+% 中文版改用以下一行，导言区中文设置见 preview-zh.tex
 % \input{sections/mechanical/full-zh}
 ```
 

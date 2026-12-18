@@ -68,4 +68,4 @@ Open the board's local address on port 8080. Verify channel order, sensing and s
 
 ## Report source
 
-The report directory contains both LaTeX entry points, local roster, classes, bibliography and artwork. See BUILDING.txt in that directory. Build with XeLaTeX and BibTeX using latexmk. The grading copy is the English report. The Chinese copy is provided for review. The report and package should stay together. Project video, slide deck and peer assessments are separate submission items.
+The report directory contains both LaTeX entry points, local roster, classes, bibliography and artwork. See BUILDING.txt in that directory. Build with XeLaTeX and BibTeX using latexmk. The grading copy is the English report. The Chinese edition uses the same pagination. Both PDFs are included under report/. The report and package should stay together. Project video, slide deck and peer assessments are separate submission items.

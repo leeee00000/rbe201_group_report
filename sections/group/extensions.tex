@@ -34,7 +34,7 @@
 \sepfeat
 \feat{3\enspace Visual odometry and delay correction} & Replay & Time alignment cut the median gap to later straight-line estimates from \textbf{16.04 to 1.51~mm}. & \ppg{v:vo}{v:timing}\par Table~\ref{v:timingtable}
 \sepfeat
-\feat{3\enspace Camera-only line following} & \textbf{\color{brown!78!black}Partial} & Visual turn control is logged. A full run without infrared is \textbf{unverified}. & \atpg{v:camera}\par B15e
+\feat{3\enspace Camera-only line following} & \textbf{\color{brown!78!black}Partial} & B15e records visual steering on part of the route. Infrared fallback could still operate. & \atpg{v:camera}\par B15e
 \sepfeat
 \feat{3\enspace Recovery after tracking loss} & Vehicle test & After stopping and checking its pose, the robot resumed a left turn and \textbf{regained cruise}. & \atpg{v:resume}\par R3f-PC
 \sepfeat

@@ -1,13 +1,28 @@
 \UnnumberedSection{Appendix A\quad Individual Contribution Declaration}\label{sec:index}
-\noindent Each row records one member's tasks and shared work. Tables~\ref{tab:versions} and~\ref{tab:runs} identify the archived versions and sampling runs. Deployment hashes remain unconfirmed.
+\noindent Each record lists one member's tasks and shared work. Tables~\ref{tab:versions} and~\ref{tab:runs} identify the archived versions and sampling runs. The run logs do not identify every deployed revision.
 
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.215\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.29\linewidth}@{}}\toprule
-Name and ID & Role, report sections and technical work & Joint work and evidence\\\midrule
-\memA & Sections 2, 4 and 6. Designed the chassis, ran FEA and the revised Straight60 study, developed \texttt{newest} line control and tested the route. & Vehicle integration and route tests. Figures 1--16 and \nolinkurl{field_vision.py}.\\\addlinespace
-\memB & Sections 3, 4 and 6.1. Documented wiring and software, drew the recovery logic and checked turn and sampling records. & Control integration and field evidence. Figures 17 and 30, clips V01--V03.\\\addlinespace
-\memC & Sections 4.3 and 5. Developed obstacle bypass, camera calibration, odometry, recovery and position-linked sampling. & Camera and drive integration. V04, B15e, R6h and report 14.\\\addlinespace
-\memD & Sections 6.2--6.5. Registered stations, built the MATLAB maps and checked coverage and repeat visits. & Report integration and map review. Figures 54--55 and \nolinkurl{build_multirun.m}.\\\bottomrule
-\end{tabularx}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memA} & \textbf{Sections 2, 4 and 6}\quad Designed the chassis, ran FEA and the revised Straight60 study, developed \texttt{newest} line control and tested the route.\\
+Joint work and evidence & Vehicle integration and route tests. Figures 1--16 and \nolinkurl{field_vision.py}.\\
+\end{tabularx}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memB} & \textbf{Sections 3, 4 and 6.1}\quad Documented wiring and software, drew the recovery logic and checked turn and sampling records.\\
+Joint work and evidence & Control integration and field evidence. Figures 17 and 30, clips V01--V03.\\
+\end{tabularx}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memC} & \textbf{Sections 4.3 and 5}\quad Developed obstacle bypass, camera calibration, odometry, recovery and position-linked sampling.\\
+Joint work and evidence & Camera and drive integration. V04, B15e, R6h and report 14.\\
+\end{tabularx}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memD} & \textbf{Sections 6.2--6.5}\quad Registered stations, built the MATLAB maps and checked coverage and repeat visits.\\
+Joint work and evidence & Report integration and map review. Figures 54--55 and \nolinkurl{build_multirun.m}.\\
+\end{tabularx}\par\smallskip
+}
 \setlength{\intextsep}{4pt}\captionsetup{skip=5pt}\begin{table}[H]
 \caption{Versioned software, experiments and chapter sources.}
 \label{tab:versions}

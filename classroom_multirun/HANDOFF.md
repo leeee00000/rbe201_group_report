@@ -96,7 +96,7 @@ MATLAB 桌面可直接运行 `summary = build_multirun();`。仅核对数据表�
 
 注册姓名、学号及贡献分配由本人和组长按实际分工与互评表核对。下列内容仅覆盖测绘部分。
 
-| Member contribution record | Draft for review |
+| Member contribution record | Contribution details |
 |---|---|
 | Role and tasks | Reconstruct the five selected runs, check station identities and timing, analyse the effect of bend observations and prepare the mapping section. |
 | Report sections | Indoor Temperature and Relative Humidity Mapping, Section `\ref{sec:hang-room}`. |
@@ -104,10 +104,10 @@ MATLAB 桌面可直接运行 `summary = build_multirun();`。仅核对数据表�
 | Joint work | The team provided the robot, acquisition software, field logs, camera frames and classroom drawing. The mapping analysis uses these shared inputs and the earlier project geometry. |
 | Supporting evidence | `classroom_multirun/inputs/index.csv`, `results/comparison/interpolation_audit.csv`, `results/comparison/edge_sensitivity.csv`, `results/D15_1448/` and the report commits identified above. |
 
-请在参考文献前将下列内容合入模板的 **If generative AI was used** 声明，补齐其他成员使用情况并去除未用选项和说明文字。作者需亲自核查代码、证据与文字，完成必要修改后再确认模板中的作者责任声明。
+本节涉及的工具及用途已列入小组报告参考文献前的声明。
 
 | Field | Declaration details |
 |---|---|
 | Tool | OpenAI Codex |
-| Purpose | Assisted with developing and checking the log extraction, MATLAB analysis, plotting and verification code, auditing the interpolation mesh and edge limit, interpreting the results, drafting the English text and captions, preparing the Chinese review copy and checking typesetting. |
+| Purpose | Assisted with developing and checking the log extraction, MATLAB analysis, plotting and verification code, auditing the interpolation mesh and edge limit, interpreting the results, writing the English text and captions, preparing the Chinese edition and checking typesetting. |
 | Affected material | Section `\ref{sec:hang-room}`, Table `\ref{tab:hang-qc}`, Figures `\ref{fig:hang-map}` and `\ref{fig:hang-bends}`, the analysis scripts and generated artefacts in `classroom_multirun/`, both review PDFs and the handover notes. |

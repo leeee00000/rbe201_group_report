@@ -22,14 +22,35 @@
 
 \clearpage
 \UnnumberedSection{生成式人工智能使用声明}
-本组在准备内部审阅稿时使用 OpenAI Codex 协助完成下表所列工作。原始实验记录、实物照片、CAD 及仿真记录由项目组提供。各作者仍需核对技术表述、来源和工具使用范围。
+
+在准备本作品期间，全体作者使用 OpenAI Codex 辅助中英文写作、实验数据分析、核验脚本编写、图表制作及报告排版。表~\ref{tab:ai} 列明具体用途、涉及的章节及文件。全体作者已审阅并编辑相关输出，核实技术内容及资料来源，并对所提交的作品承担全部责任。
+
 \begin{table}[H]
-\caption{根据各章交接说明及本次整合记录汇总的辅助工作。}\label{tab:ai}
-\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}Xp{.29\linewidth}@{}}\toprule
-工具 & 辅助工作 & 涉及内容\\\midrule
-OpenAI Codex & 整理 CAD 视图与实拍照片，辅助裁切、尺寸核对和双语初稿编写。 & 第~\ref{mech-system} 节机械说明、图片和零件表。\\\addlinespace
-OpenAI Codex & 核对接线与代码，选取已有画面，编写提取脚本，排版代码节选，绘制接线与控制流程图。 & 硬件、电控、巡线与采集。\\\addlinespace
-OpenAI Codex & 辅助提取事件、匹配站点、整理 MATLAB 计算、核验插值，制作图表并解释结果。 & 第~\ref{sec:hang-room} 节测绘、比较图及相关脚本。\\\addlinespace
-OpenAI Codex & 核对轮径、车体位姿和轮轴数据，复算速度与偏航，选取回放帧并制作双语图文。 & 第~\ref{motion-study} 节 Straight60。\\\addlinespace
-OpenAI Codex & 整合底盘与视觉试验，截取 V04 画面，用原始数据重绘英文曲线，核对引文与版面。 & 项目目标、额外功能、视觉章节、局限、结论与索引。\\\bottomrule
-\end{tabularx}\end{table}
+\centering
+\caption{小组报告与工程包中生成式人工智能的使用情况。}
+\label{tab:ai}
+{\footnotesize\rmfamily
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}X@{}}
+\toprule
+项目 & 声明内容\\
+\midrule
+使用工具 & OpenAI Codex。\\
+\addlinespace[5pt]
+使用目的 & 整理作者的技术记录，辅助撰写和翻译，绘制示意图，整理代码节选，从已有录像中提取画面，编写和检查数据分析脚本，解读对照结果，核对引用及版面。\\
+\addlinespace[5pt]
+涉及材料 & \textbf{报告文字与结构。} 中英文两版正文、第 1 节的项目目标与额外功能汇总、第 7 至 8 节的讨论与结论、参考文献及附录 A。\\
+\addlinespace
+& \textbf{机械设计与仿真（第 2 节）。} CAD 视图和实物照片排版、零件尺寸核对、底盘方案比较，以及依据 Straight60 记录完成的速度、位移和偏航角计算与绘图。\\
+\addlinespace
+& \textbf{电气集成与导航（第 3 至 4 节）。} 接线图、控制流程图、代码节选、V01 至 V04 原始录像的画面选取和提取，以及控制逻辑说明。\\
+\addlinespace
+& \textbf{视觉跟踪（第 5 节）。} 汇总小组试验结果，使用 \mbox{\nolinkurl{plot_details.py}} 和 \mbox{\nolinkurl{plot_trajectories.py}} 根据归档观测数据重绘图表并制作英文标注。\\
+\addlinespace
+& \textbf{采样与测绘（第 6 节）。} 事件提取、站点匹配、MATLAB 制图、插值与重试效果对比。相关代码包括 \mbox{\nolinkurl{extract.py}}、\mbox{\nolinkurl{build_multirun.m}}、\mbox{\nolinkurl{verify.py}}、\mbox{\nolinkurl{check_retries.py}} 和 \mbox{\nolinkurl{check_retries.m}}。\\
+\addlinespace
+& \textbf{工程包。} 整理文件、编写复现说明、记录版本及编写 \mbox{\nolinkurl{verify_package.py}} 中的核验程序。\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+原型照片、实车录像、场地测试日志及仿真输出均由小组提供。第 2 至 6 节列明各项结果的来源，并区分实车观测、仿真结果与依据上述记录完成的计算。

@@ -1,4 +1,4 @@
-RBE201TC Group Report: local editing and preview
+RBE201TC Group Report: building the bilingual editions
 
 Prerequisites
 - TeX Live with XeLaTeX, latexmk, BibTeX and the template packages.
@@ -20,10 +20,10 @@ Save a .tex or .bib file to trigger a new build. Command-line watch alternative:
 
 Branch workflow
 - he / xi / hang / yi: member iterations.
-- newest: latest working and integrated draft.
-- main: the team review copy for this integration, followed by reviewed revisions.
+- newest: integrated report.
+- main: published report.
 - Member PRs target newest; reviewed integration PRs target main.
-Avoid editing main directly during normal drafting. Pull before making changes; commit only
+Avoid editing main directly during chapter edits. Pull before making changes; commit only
 reviewed source, figures and references. Large raw evidence stays in the project evidence package.
 
 Example on newest
@@ -40,10 +40,11 @@ Use named paths with git add so that unrelated files are not accidentally includ
 Members substitute their own branch for newest. Synchronize shared changes from newest
 before continuing member work; resolve conflicts and rebuild before pushing.
 
-Internal draft for team review, 18 December 2026
-The English report is built from main.tex in this checkout, with the original
-course class. The title and declaration identify this as a draft. See
-sections/group/HANDOFF.md for pending evidence and finalisation.
+Report editions
+The public version identifies Group 25 and uses member numbers in Appendix A.
+The private course package includes members-local.tex with the registered names
+and IDs. Keep this file and the named PDFs out of the public repository.
+The English and Chinese versions use the same filenames in separate folders.
 
 Alternative tested build with Tectonic and system fonts from the repository root
   New-Item -ItemType Directory -Force -Path build
@@ -53,8 +54,10 @@ The first run may download the TeX bundle. The embedded figures are tracked
 files. No MATLAB run or separate diagram build is required to typeset the report.
 Check the mapped data, triangles and exports separately with
   python classroom_multirun/verify.py
-After proofreading build/main.pdf, the internal review copy can be updated with
-  Copy-Item -LiteralPath build/main.pdf -Destination RBE201TC_GroupProject_Draft.pdf
-  Copy-Item -LiteralPath build/main-zh.pdf -Destination RBE201TC_GroupProject_Draft_ZH.pdf
+  python classroom_multirun/check_retries.py
+In the private course package only, copy the two builds into its report directory.
+  Copy-Item -LiteralPath build/main.pdf -Destination RBE201TC_GroupProject_25.pdf
+  Copy-Item -LiteralPath build/main-zh.pdf -Destination RBE201TC_GroupProject_25_ZH.pdf
+Check whether members-local.tex is present before distributing any PDF.
 
 Hardware is RDK X5 (4 GB). Individual reports are separate.

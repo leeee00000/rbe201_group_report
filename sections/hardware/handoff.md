@@ -1,6 +1,6 @@
 # 硬件与电气集成 · 合稿交接
 
-英文正文用 `\input{sections/hardware/full-en}`，中文审阅用 `\input{sections/hardware/full-zh}`。放在 System Design 或 Implementation and Integration 的节标题下。两版共享 `hw-integration` 和 `hw-wiring`，一次选一种语言。根目录运行课程模板，中文需 xeCJK。preview-en.pdf、preview-zh.pdf 各 1 页，图号在合稿时自动更新。
+英文正文用 `\input{sections/hardware/full-en}`，中文版用 `\input{sections/hardware/full-zh}`。放在 System Design 或 Implementation and Integration 的节标题下。两版共享 `hw-integration` 和 `hw-wiring`，一次选一种语言。根目录运行课程模板，中文需 xeCJK。preview-en.pdf、preview-zh.pdf 各 1 页，图号在合稿时自动更新。
 
 ## 重画接线图
 
@@ -24,8 +24,8 @@
 
 ## AI 使用范围
 
-将本次记录与其他组员和前期记录一起纳入参考文献前的声明。作者还需实质审阅和编辑，复核技术细节与资料来源。
+第 38 页的生成式人工智能使用声明涵盖以下工作。
 
 | Tool | Purpose | Affected material |
 | --- | --- | --- |
-| OpenAI Codex | Cross-check team records and controller logic, draft and translate text, draw TikZ diagrams and inspect compiled pages | Hardware and Electrical Integration, vehicle wiring schematic, bilingual Full recovery flowchart and its caption |
+| OpenAI Codex | Cross-check team records and controller logic, write and translate text, draw TikZ diagrams and inspect compiled pages | Hardware and Electrical Integration, vehicle wiring schematic, bilingual Full recovery flowchart and its caption |

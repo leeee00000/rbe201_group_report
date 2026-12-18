@@ -1,13 +1,28 @@
 \UnnumberedSection{附录 A\quad 个人贡献声明与工程证据索引}\label{sec:index}
-\noindent 个人任务与共同工作分列如下。表~\ref{tab:versions} 和表~\ref{tab:runs} 对应工程包中的文件版本与采集场次。源码版本与具体实车部署的对应关系尚未全部核实。
+\noindent 各成员的工作及证据分列如下。表~\ref{tab:versions} 和表~\ref{tab:runs} 对应工程包中的文件版本与采集场次。部分实车日志未记录部署版本。
 
-\noindent\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}Xp{.29\linewidth}@{}}\toprule
-姓名与学号 & 个人任务、报告章节与技术成果 & 共同工作与证据\\\midrule
-\memA & 第 2、4、6 节。设计底盘，开展有限元分析及修正版 Straight60 仿真，开发 \texttt{newest} 巡线并验证全程运行。 & 整车集成及路线验证。图 1--16，\nolinkurl{field_vision.py}。\\\addlinespace
-\memB & 第 3、4、6.1 节。整理电气连接与控制流程，绘制接线和找线逻辑图，核对转弯及采样记录。 & 软硬件验证与实车证据整理。图 17、30，V01--V03。\\\addlinespace
-\memC & 第 4.3、5 节。实现直道避障、视觉标定、里程计及失跟恢复，开展站间采样试验。 & 视觉与车辆控制联调。V04、B15e、R6h，技术报告 14。\\\addlinespace
-\memD & 第 6.2--6.5 节。核对站号与位置，完成 MATLAB 插值、多轮比较及覆盖面积检查。 & 整合测绘与小组报告。图 54--55，\nolinkurl{build_multirun.m}。\\\bottomrule
-\end{tabularx}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memA} & \textbf{第 2、4、6 节}\quad 设计底盘，开展有限元分析及修正版 Straight60 仿真，开发 \texttt{newest} 巡线并验证全程运行。\\
+共同工作与证据 & 整车集成及路线验证。图 1--16，\nolinkurl{field_vision.py}。\\
+\end{tabularx}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memB} & \textbf{第 3、4、6.1 节}\quad 整理电气连接与控制流程，绘制接线和找线逻辑图，核对转弯及采样记录。\\
+共同工作与证据 & 软硬件验证与实车证据整理。图 17、30，V01--V03。\\
+\end{tabularx}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memC} & \textbf{第 4.3、5 节}\quad 实现直道避障、视觉标定、里程计及失跟恢复，开展站间采样试验。\\
+共同工作与证据 & 视觉与车辆控制联调。V04、B15e、R6h，技术报告 14。\\
+\end{tabularx}\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\memD} & \textbf{第 6.2--6.5 节}\quad 核对站号与位置，完成 MATLAB 插值、多轮比较及覆盖面积检查。\\
+共同工作与证据 & 整合测绘与小组报告。图 54--55，\nolinkurl{build_multirun.m}。\\
+\end{tabularx}\par\smallskip
+}
 \setlength{\intextsep}{4pt}\begin{table}[H]
 \caption{报告、控制程序与实验资料的版本。}
 \label{tab:versions}

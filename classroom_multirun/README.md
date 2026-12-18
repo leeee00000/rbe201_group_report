@@ -4,7 +4,7 @@
 
 [英文正文](report_section.tex) · [英文试排，3 页](results/comparison/report_preview.pdf) · [中文核对稿](report_section-zh.tex) · [中文试排，3 页](results/comparison/report_preview-zh.pdf) · [证据索引与交接单](HANDOFF.md)
 
-在仓库根目录的 Testing, Mapping and Results 部分加入 `\input{classroom_multirun/report_section}`。两个语言版本引用相同的矢量图并共用标签，中文只供单独审阅。试排时单独分页，拼接时由总报告排版。合并后请检查图表编号与分页。
+在仓库根目录的 Testing, Mapping and Results 部分加入 `\input{classroom_multirun/report_section}`。两个语言版本引用相同的矢量图并共用标签，图表编号与分页由主文件生成。
 
 ## 右侧拐点核验
 

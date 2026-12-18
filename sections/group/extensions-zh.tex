@@ -34,7 +34,7 @@
 \sepfeat
 \feat{3\enspace 视觉里程计与延迟补偿} & 录像回放 & 直行位置与稍后计算结果的偏差中位数从 \textbf{16.04 降至 1.51~mm}。 & \ppg{v:vo}{v:timing}\par 表~\ref{v:timingtable}
 \sepfeat
-\feat{3\enspace 纯视觉巡线} & \textbf{\color{brown!78!black}局部验证} & 有视觉转向记录。关闭红外反馈后的全程巡线\textbf{尚未验证}。 & \atpg{v:camera}\par B15e
+\feat{3\enspace 纯视觉巡线} & \textbf{\color{brown!78!black}局部验证} & B15e 记录了局部视觉转向，记录仅支持局部结论，红外仍可能参与兜底。 & \atpg{v:camera}\par B15e
 \sepfeat
 \feat{3\enspace 定位失效后复驶} & 实车验证 & 视觉失锁后停车复核，随后继续左转，在 F497 \textbf{恢复巡航}。 & \atpg{v:resume}\par R3f-PC
 \sepfeat

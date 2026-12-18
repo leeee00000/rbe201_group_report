@@ -44,7 +44,7 @@ At launch the console releases the motor board, infrared (IR) inputs and DHT11 i
 \caption{Motion decisions trigger sampling. Results are logged separately. Based on team software and field records.}\label{sw-flow}
 \end{figure}
 
-The browser streams the camera view and accepts changes to speed limits, entry timing and search settings. The SVG marks completed crossings and the next target. This version places the vehicle icon between successive markers. It cannot resolve progress within the interval\ifdefined\GroupDraft~\cite{vehicle}\fi.
+The browser streams the camera view and accepts changes to speed limits, entry timing and search settings. The SVG marks completed crossings and the next target. This version places the vehicle icon between successive markers. It cannot resolve progress within the interval\ifdefined\IntegratedReport~\cite{vehicle}\fi.
 
 \swKeepIntro
 % SW-ITER
@@ -65,7 +65,7 @@ The console separates manual checks from automatic operation (Figure~\ref{sw-con
 \end{figure}
 
 % SW-BOARD
-\textbf{From command to wheel motion.} All four outputs start at zero. After the wheel checks\ifdefined\GroupDraft{} in Section~\ref{hw-integration}\fi, we used a difference between sides to steer. Figure~\ref{sw-io} shows why we checked the command history alongside the editor and the probe inputs.
+\textbf{From command to wheel motion.} All four outputs start at zero. After the wheel checks\ifdefined\IntegratedReport{} in Section~\ref{hw-integration}\fi, we used a difference between sides to steer. Figure~\ref{sw-io} shows why we checked the command history alongside the editor and the probe inputs.
 
 \begin{figure}[!htb]
 \centering
