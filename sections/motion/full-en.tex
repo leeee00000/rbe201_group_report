@@ -1,0 +1,92 @@
+% Include under Additional Functions and Technical Development.
+\subsection{SolidWorks Motion Analysis}\label{motion-study}
+
+On straight tape, the chassis must carry the front infrared array along the line. We ran the four wheels at equal speed without steering feedback to test how far the chassis would advance and how closely it would hold its heading.
+
+\subsubsection{Drive model and ground contact}\label{motion-model}
+Short couplers give the wheels clearance past the motor brackets. Each TT motor and shaft form a single CAD part, so we fixed the motor body to the plate and drove the coupler and wheel together relative to it (Figure~\ref{motion-drive}). Opposing axes required opposite rotation signs to drive all four wheels forwards.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sections/motion/figures/simulation-model/model.pdf}
+\caption{Team replay at launch (a) and exploded CAD detail (b). The arrow shows the initial forward axis. The study uses the drive components shown in (b) and omits the upper equipment.}\label{motion-drive}
+\end{figure}
+
+We fixed the ground and left the chassis free under gravity. With the wheel--ground tangent mates suppressed, solid contact with friction supplied support and traction. Table~\ref{motion-setup} summarises the study. The simplified chassis excludes the batteries and electronics.
+
+\begin{table}[H]
+\centering
+\caption{Team simulation settings from study 2 in \texttt{car-motion.SLDASM} and its replay record.}\label{motion-setup}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Item} & \textbf{Configuration}\\
+\midrule
+Study & SOLIDWORKS 2025 Motion Analysis, 5.00~s, open loop\\
+Chassis assembly & One plate with four TT motor bodies and four mounting brackets\\
+Rotating assemblies & Four coupler--wheel pairs, each prescribed 60~rpm\\
+Ground and gravity & One fixed plane of contact, $g=9.80665$~m/s$^2$ downwards\\
+Replay sampling & 25~Hz, 126 poses including both endpoints, 125 velocity intervals\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Straight rolling without slip}\label{motion-theory}
+The outer cylinder and both rim circles in our \texttt{wheel.SLDPRT} give a radius of 32.5~mm. At the prescribed $n=60$~rpm, a wheel of diameter $D=0.0650$~m makes five turns in $T=5$~s. Straight rolling at this rate from launch gives
+\[
+\omega=\frac{2\pi n}{60}=2\pi~\mathrm{rad/s},\qquad
+v_0=\frac{\pi Dn}{60}=0.2042~\mathrm{m/s},\qquad
+s_0=v_0T=1.0210~\mathrm{m}.
+\]
+The prescribed speed is a simulation input. We have no corresponding measured wheel speed.
+
+\ifdefined\MotionPreviewBreak\MotionPreviewBreak\fi
+\subsubsection{From initial contact to repeated wheel cycles}\label{motion-speed}
+The plate turns as it advances across the ground (Figure~\ref{motion-frames}). We kept the measurement axes fixed at launch to track progress along the original straight.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{sections/motion/figures/motion-sequence/sequence.pdf}
+\caption{Six frames from the team's \texttt{Motion-preview.mp4}, read left to right in each row. All use the same crop and scale. The last video frame is at 4.96~s. The pose record continues to 5.00~s.}\label{motion-frames}
+\end{figure}
+
+We projected the displacement of chassis origin $\mathbf{r}_i$ onto the initial local $-Y$ axis $\mathbf{e}_f$. Figure~\ref{motion-velocity} shows unsmoothed interval averages at the midpoints of successive poses.
+\[
+s_i=(\mathbf{r}_i-\mathbf{r}_0)\cdot\mathbf{e}_f,\qquad
+v_i=\frac{s_{i+1}-s_i}{\Delta t},\qquad
+\Delta t=0.04~\mathrm{s}.
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sections/motion/figures/velocity/forward.pdf}
+\caption{Forward velocity from team poses. The expanded view (b) separates the mean and no-slip lines.}\label{motion-velocity}
+\end{figure}
+
+As the chassis settled in the first 40~ms, its origin dropped 5.24~mm and moved backwards 0.33~mm. Forward velocity first exceeded 0.20~m/s at the 0.26~s midpoint. The chassis advanced 185.8~mm in the first second.
+
+From 1 to 5~s the 100 interval velocities averaged 0.2133~m/s with a standard deviation of 0.0159~m/s. The peak was 0.2399~m/s at 2.66~s. The main peaks recur every second from 0.66 to 4.66~s, matching the wheel period. Wheel rotation or repeated contact changes could account for this pattern.
+
+\ifdefined\MotionPreviewBreak\MotionPreviewBreak\fi
+\subsubsection{Forward travel and directional stability}\label{motion-stability}
+The chassis advanced 1.03894~m in 5~s, averaging 0.20779~m/s. It finished 17.93~mm ahead of the rolling prediction ($+1.76\%$). The displacement curves nearly coincide, yet the path bends away from the straight (Figure~\ref{motion-path}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{sections/motion/figures/trajectory/path.pdf}
+\caption{Team pose data against straight rolling. In (b) the lateral scale is enlarged, with millimetres vertically and metres horizontally. The dashed line marks zero lateral offset.}\label{motion-path}
+\end{figure}
+
+We measured offset $q$ along the initial $+X$ axis and yaw from the horizontal projection of the moving forward axis, positive towards initial $+X$. Yaw reached $-1.27^\circ$ at 0.40~s. Offset reached a minimum at 1.04~s and crossed back through zero between 2.20 and 2.24~s. At 5~s the chassis was 68.51~mm off line with $13.02^\circ$ of yaw (Figure~\ref{motion-direction}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{sections/motion/figures/stability/direction.pdf}
+\caption{Offset and yaw from team poses. Dashed lines mark the initial lateral position and heading.}\label{motion-direction}
+\end{figure}
+
+Summing $\sqrt{(\Delta s)^2+(\Delta q)^2}$ over each of the last four seconds gives 214.50--214.54~mm per turn. Forward travel fell from 214.4 to 211.7~mm per turn as lateral motion grew. Projection reduces the distance, so it cannot explain the excess over ideal rolling.
+
+\subsubsection{Implications for line following}\label{motion-discussion}
+Unequal wheel loads or axle misalignment could induce yaw. The poses cannot isolate slip or contact effects. The solver finished after mate adjustments, but we could not confirm that all warnings had cleared. A loaded repeat recording each wheel's speed and contact force could test these explanations.
+
+To correct drift, the four infrared probes guide left and right motor commands. The camera helps distinguish markers from turns. This run cannot establish physical tracking accuracy or energy savings.

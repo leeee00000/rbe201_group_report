@@ -1,0 +1,92 @@
+% 中文审阅版，与英文版共用标签和原图。
+\subsection{SolidWorks 运动分析}\label{motion-study}
+
+小车沿直线胶带行驶时，底盘需要带动车头的红外阵列沿线前进。我们在仿真中关闭转向反馈，分别考察给定轮速下底盘能前进多远，以及没有纠偏时能否保持初始航向。
+
+\subsubsection{驱动模型与轮地接触}\label{motion-model}
+为避免轮毂与电机支架干涉，我们在实车上增加了短轴联轴器。由于 CAD 中的 TT 减速电机与输出轴为同一零件，仿真时将电机本体及支架固定在底盘上，把短轴和车轮刚性连接，再驱动两者相对底盘转动（图~\ref{motion-drive}）。左右两侧转轴的正向相反，因此调整了输入符号，使四轮都向前滚动。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sections/motion/figures/simulation-model/model.pdf}
+\caption{小组仿真回放中的简化底盘（a）和机械设计装配分解图（b）。箭头标出初始前向。右图用于说明驱动部件的装配关系，图中的其他上装未全部纳入仿真。}\label{motion-drive}
+\end{figure}
+
+地面固定，底盘可在重力作用下自由运动。抑制轮地相切配合后，带摩擦的实体接触提供支承和牵引。表~\ref{motion-setup} 列出了主要参数。简化底盘未包含电池和电子模块。
+
+\begin{table}[H]
+\centering
+\caption{小组 \texttt{car-motion.SLDASM} 运动算例 2 及回放记录中的仿真设置。}\label{motion-setup}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{项目} & \textbf{设置}\\
+\midrule
+运动算例 & SOLIDWORKS 2025 Motion Analysis，开环驱动，时长 5.00~s\\
+底盘组件 & 1 块底板、4 个 TT 减速电机本体及 4 个电机支架\\
+旋转组件 & 4 组短轴与车轮，每组设定转速为 60~rpm\\
+地面与重力 & 1 个固定地面，重力加速度 $g=9.80665$~m/s$^2$，竖直向下\\
+回放采样 & 25~Hz，含首尾共 126 组位姿、125 个速度区间\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{直线纯滚动预测}\label{motion-theory}
+小组车轮零件 \texttt{wheel.SLDPRT} 的外圆柱面及两端圆边半径均为 32.5~mm，故轮径 $D=0.0650$~m。给定 $n=60$~rpm，车轮在 $T=5$~s 内转过五圈。假设从起点开始，车轮即以设定转速沿直线无滑移滚动，则
+\[
+\omega=\frac{2\pi n}{60}=2\pi~\mathrm{rad/s},\qquad
+v_0=\frac{\pi Dn}{60}=0.2042~\mathrm{m/s},\qquad
+s_0=v_0T=1.0210~\mathrm{m}.
+\]
+60~rpm 是仿真设定值，本次没有相应的实车轮速测量数据。
+
+\ifdefined\MotionPreviewBreak\MotionPreviewBreak\fi
+\subsubsection{从落地调整到周期性运动}\label{motion-speed}
+车体前进时，底板的朝向逐渐改变（图~\ref{motion-frames}）。为衡量沿原直线的前进量，我们固定了测量坐标轴，使其保持初始方向。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{sections/motion/figures/motion-sequence/sequence.pdf}
+\caption{小组 \texttt{Motion-preview.mp4} 回放的六帧画面，逐行从左向右读取。各帧裁剪范围和比例一致。末帧时间为 4.96~s，位姿记录延续至 5.00~s。}\label{motion-frames}
+\end{figure}
+
+记底盘原点的位置为 $\mathbf{r}_i$，初始局部 $-Y$ 方向的单位向量为 $\mathbf{e}_f$。将原点相对起点的位移投影到 $\mathbf{e}_f$ 上，得到前向位移 $s_i$。图~\ref{motion-velocity} 采用相邻位姿之间的区间平均速度，并将其标在区间中点，未做平滑处理。
+\[
+s_i=(\mathbf{r}_i-\mathbf{r}_0)\cdot\mathbf{e}_f,\qquad
+v_i=\frac{s_{i+1}-s_i}{\Delta t},\qquad
+\Delta t=0.04~\mathrm{s}.
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sections/motion/figures/velocity/forward.pdf}
+\caption{由小组 126 组底盘位姿求得的前向速度。图（b）放大了图（a）阴影所示的一秒。虚线为全程平均速度，点线为无滑移预测值。}\label{motion-velocity}
+\end{figure}
+
+最初 40~ms 内，底盘原点下降 5.24~mm，同时短暂后退 0.33~mm，与落地调整过程相符。前向速度在中点为 0.26~s 的区间首次超过 0.20~m/s。受启动过程影响，第一秒仅前进 185.8~mm。
+
+后四秒的 100 个速度样本均值为 0.2133~m/s，标准差为 0.0159~m/s。全程峰值为 0.2399~m/s，出现在 2.66~s。从 0.66 至 4.66~s，每秒出现一个主峰，与车轮转动周期吻合。车轮旋转时轮地接触状态的周期性变化可能是波动的原因。
+
+\ifdefined\MotionPreviewBreak\MotionPreviewBreak\fi
+\subsubsection{前向位移与方向稳定性}\label{motion-stability}
+在 5~s 内，底盘前进 1.03894~m，平均前向速度为 0.20779~m/s。尽管起步较慢，最终前向位移仍比无滑移预测值多 17.93~mm（$+1.76\%$）。图~\ref{motion-path} 中，两条位移曲线在全程尺度下几乎重合，平面轨迹却逐渐偏离理想直线。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{sections/motion/figures/trajectory/path.pdf}
+\caption{小组位姿记录与理想直线滚动的对比。图（b）横轴为前向位移（m），纵轴为横向偏移（mm），横向偏移的显示比例已放大。虚线表示零偏移。}\label{motion-path}
+\end{figure}
+
+横向偏移 $q$ 沿初始局部 $+X$ 方向测量。偏航角由底盘当前前向轴在水平面上的投影相对初始前向的夹角得到，向初始 $+X$ 偏转为正。在 0.40~s 时，偏航角降至 $-1.27^\circ$。横向偏移到 1.04~s 才达到最小值，随后在 2.20 至 2.24~s 之间由负转正（图~\ref{motion-direction}）。到 5~s，底盘偏航角为 $13.02^\circ$，原点偏离初始直线 68.51~mm。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{sections/motion/figures/stability/direction.pdf}
+\caption{由小组底盘位置和方向余弦得到的横向偏移与偏航角。虚线分别对应起始横向位置和初始航向。}\label{motion-direction}
+\end{figure}
+
+逐秒累加相邻点的平面距离 $\sqrt{(\Delta s)^2+(\Delta q)^2}$，后四圈每圈行程均在 214.50 至 214.54~mm 之间。横向分量增大时，每圈前进量由 214.4 降至 211.7~mm。投影只会缩短行程，因此无法解释前向位移高于纯滚动预测值的现象。
+
+\subsubsection{对实车巡线的意义}\label{motion-discussion}
+轮地接触力不均或车轮安装角度的微小差异都可能引起转向。仅凭位姿无法确定原因，也无法区分滑移、接触模型及配合约束各自的影响。调整配合后算例已完成求解，历史警告是否全部消除尚未确认。后续可补齐载荷，同步记录各轮转速和接触力以检验上述解释。
+
+开环偏移说明了直线段纠偏的必要性。实车利用四路红外探头调节左右电机指令，并借助摄像头区分标记与弯道。本算例无法据此确定实车巡线精度或节能效果。
