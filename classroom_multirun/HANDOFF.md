@@ -2,6 +2,8 @@
 
 ## 合并到小组报告
 
+课程模板由 [template](https://github.com/leeee00000/rbe201_group_report/tree/template) 统一维护。单独编译时，将模板导出到空目录，再按原相对路径放入 `classroom_multirun/`，在该目录根部运行下方的编译步骤。合稿时只复制 `classroom_multirun/`，保留合稿现有的主文件、模板和元数据。请勿将整个 `hang` 分支直接合并到合稿，以免同步删除模板。
+
 将 `classroom_multirun/` 保持在报告根目录。在 Testing, Mapping and Results 中、采集软件介绍之后插入 `\input{classroom_multirun/report_section}`。引用 `\ref{sec:hang-room}`，不要写死预览编号。英文稿只依赖课程模板及 `results/D15_1448/` 内的 `map.pdf`、`bend_effect.pdf`。中文核对稿共用标签，单独编译。两个预览均为 3 页，合并后按总报告的页码和浮动体重新检查。
 
 - [英文正文](report_section.tex) · [英文预览](results/comparison/report_preview.pdf)
