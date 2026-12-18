@@ -1,0 +1,17 @@
+\clearpage
+\subsection{Obstacle bypass on a straight}\label{sec:detour}
+A roll of yellow tape blocked the guide line. The robot turned to its right, passed the roll and steered back across the tape. The final frames show it travelling along the original line again. The camera looks down the route, so the robot's right appears on the left of the image.
+
+\begingroup\setlength{\intextsep}{7pt}\captionsetup{skip=5pt}
+\begin{figure}[H]\centering
+\newcommand{\obframe}[3]{\begin{minipage}[t]{.321\linewidth}\centering\includegraphics[width=\linewidth]{sections/vision/V04-#1.jpg}\par\smallskip{\footnotesize\textbf{#2~s}\enspace #3}\end{minipage}}
+\obframe{1}{0.5}{Approach}\hfill\obframe{2}{3.8}{Leave the line}\hfill\obframe{3}{7.1}{Pass the roll}\par\medskip
+\obframe{4}{9.9}{Turn back}\hfill\obframe{5}{11.8}{Reach the tape}\hfill\obframe{6}{14.9}{Follow the line}
+\caption{One continuous bypass in team video V04. Times are relative to the start of the clip. The same vertical crop is used throughout.}\label{fig:detour}
+\end{figure}
+The CV04 straight mode checks whether a coloured object overlaps the projected line. It schedules a right bypass, then uses the camera and infrared probes to find the line again. The two static inputs below illustrate what the detector sees~\cite{cv04}.
+\begin{figure}[H]\centering
+\includegraphics[width=.285\linewidth]{sections/vision/clear.jpg}\hspace{10pt}\includegraphics[width=.285\linewidth]{sections/vision/blocked.jpg}
+\caption{Clear line and obstructed line from the CV04 tests. These stationary views have no time link to V04. The clip shows one bypass. Clearance and repeatability remain unmeasured.}\label{fig:detector}
+\end{figure}
+\endgroup

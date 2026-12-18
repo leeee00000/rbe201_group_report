@@ -1,61 +1,164 @@
 \clearpage
-\subsection{Camera-only line following and missed stations}\label{sec:odometry}
-If an infrared probe misses a marker, the queue has no request to retry.
-On 18 December we used earlier images of the bar and the distance
-travelled since then to check whether the stationary robot could still
-sample at that site~\cite{visionarchive}.
-
-\textbf{Estimating motion between markers.}
-The camera measured the tape centre 300~mm ahead in a ground plane
-aligned with the wheels. Visual odometry (VO) tracked floor features
-outside the tape to estimate translation and rotation. Updating the
-last known line with this motion reduced lateral prediction error at
-all three time spans in Table~\ref{tab:prediction}. These short tests
-cannot establish absolute position along the route.
-
-\begin{table}[H]
-\caption{Mean absolute error in predicted lateral offset on a straight,
-16 December. Both methods use the same valid windows. The reference is
-the final camera observation in each overlapping window~\cite{visionarchive}.}
-\label{tab:prediction}
-\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
-\toprule
-Time span & Valid windows & Hold initial offset & Update with VO\\
-\midrule
-99~ms  & 307/310 & 1.427~mm & 0.434~mm\\
-165~ms & 297/302 & 2.217~mm & 0.551~mm\\
-331~ms & 272/282 & 3.739~mm & 0.815~mm\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\textbf{Seeing the floor and seeing the tape.}
-After we shortened the exposure
-(Figure~\ref{fig:exposure}), VO matched all 11 adjacent frame pairs, yet
-the detector missed the tape in all 12 frames. In a separate low-light
-replay, filtering the floor image raised successful matches from 0 to
-38 of 59 pairs.
-
-\begin{figure}[H]
-\centering
-\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.3pt}
-\fbox{\includegraphics[width=.485\linewidth]{sections/group/base.jpg}}\hfill
-\fbox{\includegraphics[width=.485\linewidth]{sections/group/settled.jpg}}
-\caption{Stationary camera, 17 December. At 2.891~ms (left), 95.3\% of
-the projected floor pixels were near saturation. At 0.306~ms (right),
-the share fell to 0.09\%, but glare still obscured the tape~\cite{visionarchive}.}
-\label{fig:exposure}
+\section{Visual tracking and position estimation}\label{sec:odometry}
+\begingroup
+\setlength{\intextsep}{5pt}\captionsetup{skip=4pt}
+\newcommand{\mximg}[2]{\includegraphics[width=#1\linewidth]{sections/vision/#2}}
+\newcommand{\mxfig}[4]{\begin{figure}[H]\centering\mximg{#1}{#2}\caption{#3}\label{#4}\end{figure}}
+\subsection{Measuring the tape relative to the wheels}\label{v:cal}
+Between stations, the robot needs the tape offset relative to its wheels. \href{https://github.com/leeee00000/rbe201project/blob/513f47c710f22e3a5d1a1be9401dc5b4e43acfff/Mingxi_Vision/14_\%E6\%8A\%80\%E6\%9C\%AF\%E6\%8A\%A5\%E5\%91\%8A/\%E6\%8A\%80\%E6\%9C\%AF\%E6\%8A\%A5\%E5\%91\%8A.pdf}{\textcolor{teal!75!black}{Mingxi}} calibrated the camera to express this distance in millimetres~\cite{mxreport}.
+\begin{figure}[H]\centering
+\mximg{.33}{checker.png}\hspace{8pt}\mximg{.2475}{corners.png}
+\caption{Two calibration inputs. The checkerboard supplies repeated corners. The four numbered floor points define an early image-to-floor mapping.}\label{v:checker}
 \end{figure}
 
-\textbf{What happened on the route.}
-R6d stopped after missing S31. In R6g the robot took two left turns
-and recorded six of 34 stations from S34 to S29. Infrared triggered four
-readings. At S31 and S29 the robot stopped and took fresh readings after
-checking the projected bar position against station spacing. At S31 the
-two estimates placed the bar 32 and 14~mm ahead, both within the
-sampling limits.
+\textbf{Moving the target.} We placed the board at a new position and compared 29 usable corners. The median planar discrepancy fell from \textbf{14.675 to 2.322~mm} after replacing the two-sheet reference with a wheel-based frame. At seven points near the 300~mm look-ahead line the mean forward bias changed from $+15.245$ to $-2.167$~mm. The left side of the field still lacks an independent check.
+\mxfig{.94}{calibration.png}{Board coverage, forward bias after moving the board and local scale of the wheel-based projection. The dashed line marks 300~mm ahead of the vehicle~\cite{mxreport}.}{v:calplot}
 
-After tracking failed, a review of frames 4006 and 4007 gave a
-7.04~mm step against a 4.72~mm limit. The robot stayed stopped.
-The 50-site map uses only the 15 December pass. A full run without
-infrared feedback remains unverified.
+\textbf{Where to measure.} We fit a line through the centres of the tape and read its lateral offset at a fixed distance of 300~mm. After a right turn the line crossed the centre axis at 271.3~mm. At 244~mm the tape was 4.50~mm to the right. At 300~mm it was 4.72~mm to the left. Choosing a different distance could reverse the correction.
+\mxfig{.93}{profiles.png}{Tape profiles, fitted lines and a low-light example. Two methods on nine sections differed by a median of 0.093~mm. Both used the same projection, so this measures agreement between methods.}{v:profile}
+
+\clearpage
+\subsection{Recognising tape in glare and low light}\label{v:light}
+We tested floor tracking and tape recognition separately under changing illumination.
+\begin{figure}[H]\centering
+\includegraphics[width=.364\linewidth]{sections/group/base.jpg}\hspace{8pt}\includegraphics[width=.364\linewidth]{sections/group/settled.jpg}
+\caption{Fixed view on 17 December. Changing exposure from 2.891~ms to 0.306~ms reduced the near-saturated floor area from 95.3\% to 0.09\%~\cite{visionarchive}.}\label{fig:exposure}
+\end{figure}
+All 11 neighbouring frame pairs then matched the floor, but none of the 12 images produced a straight-line decision. In a separate dark recording, filtering increased the number of matched pairs from 0/59 to 38/59~\cite{visionarchive}.
+\mxfig{.84}{fork-en.pdf}{Frame 261 at a V bend. A bright slit split the dark region. The outer edges were 66~mm apart. Their intensity changes exceeded the threshold of 120, while the slit scored only 38~\cite{mxreport}.}{v:slit}
+
+\textbf{A single bright column.} At F261 the car stopped even though the floor tracker retained 140 inliers. A replay that searched for the two outer edges recovered 26 usable rows and estimated an offset of $-10.623$~mm. The revised detector did not drive the car in that trial.
+\begin{figure}[H]\centering
+\begin{minipage}[c]{.47\linewidth}\mximg{1}{night-en.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\footnotesize
+
+\textbf{Night trials.} Accepting any straight-line vote found all 528 straight images but misclassified 25 of 26 non-straight views. The combined rule reduced false straight calls to \textbf{1/26}, yet recognised only \textbf{63/528} straight images. The bright floor at P19 left only one row with a plausible tape width.
+\end{minipage}
+\caption{Three night views, P6, P9 and P19. Rows show the images, normalised inputs and binary masks. The last column illustrates a failure in mixed light.}\label{v:night}
+\end{figure}
+
+\clearpage
+\subsection{Estimating motion while the exit is out of view}\label{v:vo}
+Between the entry and exit of a turn the camera can briefly lose sight of both lines. Visual odometry (VO) tracks the floor outside the tape, estimates translation and rotation, and updates the last visible line in the moving vehicle frame. We tested it on 831 neighbouring frame pairs across three sequences~\cite{mxreport}.
+\begin{figure}[H]\centering
+\includegraphics[width=.57\linewidth]{sections/vision/phase-en.pdf}
+\caption{D07, F175 to F176. The top row shows a floor image, the exclusion mask and texture. Removing the fixed pattern shifts the correlation peak from zero to seven columns, giving an estimated $1.778^\circ$ left turn.}\label{v:phase}
+\end{figure}
+
+\textbf{A false indication of no movement.} In dim light the same noise can appear at the same pixels while the floor moves. Both versions accepted all 38 frame pairs. Removing the repeated component changed the estimated turn from $0.008^\circ$ to $66.093^\circ$.
+\mxfig{.75}{turn-en.pdf}{D07 left turn, F160--198. The vehicle estimate reached $70.858^\circ$. Two small replay steps at F182--183 account for most of the difference. All estimates use the camera. There was no independent angle measurement.}{v:turn}
+
+\textbf{Straight-line check.} On a 16 December replay, updating the offset gave lower error at all three horizons. The windows overlap. The reference was the last camera observation in each window~\cite{visionarchive}.
+\begin{table}[H]\caption{Mean absolute error in lateral offset. Both methods use the same valid windows.}\label{tab:prediction}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Horizon & Valid windows & Hold initial offset & Update with VO\\\midrule
+99~ms & 307/310 & 1.427~mm & 0.434~mm\\
+165~ms & 297/302 & 2.217~mm & 0.551~mm\\
+331~ms & 272/282 & 3.739~mm & 0.815~mm\\\bottomrule
+\end{tabularx}\end{table}
+
+
+\clearpage
+\subsection{Correcting for processing delay}\label{v:timing}
+The robot keeps moving during image processing. We timed each result from camera capture, including any wait before the calculation began.
+\mxfig{.80}{latency-en.pdf}{Two board replays of the same straight. At F142 the first replay waited 822.57~ms before 22.66~ms of computation. The right panel shows the upper end of the age distribution~\cite{mxreport}.}{v:latency}
+Across 831 preloaded pairs, 48 results were older than 45~ms in the first replay. None exceeded that threshold on a repeat with buffered logging. Neither replay ran the live camera, motor control or sampling in parallel. The cause of the first delay remains uncertain.
+
+\textbf{Moving an older estimate forward.} We kept the image clock and used the most recent completed estimate from the same route segment. When it was one or two frames behind, the controller extended recent motion to the target frame only if the time gap, speed and change in motion passed their checks.
+\mxfig{.96}{timing-en.pdf}{B15e replay. Adding 15, 20 and 25~ms reduced the aligned count from 378 to 322, 164 and 23. The right panel compares straight-line errors against later estimates from the same images.}{v:delayplot}
+\begin{table}[H]\caption{Median discrepancy against later estimates. Of 477 decisions, 378 aligned, 91 waited and 8 required relocalisation. Three aligned cases lacked a comparable reference.}\label{v:timingtable}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Motion and measure & Pairs & Hold position & Align to frame\\\midrule
+Straight, translation & 360 & 16.04~mm & \textbf{1.51~mm}\\
+Straight, rotation & 360 & $0.188^\circ$ & $0.109^\circ$\\
+Turn, translation & 15 & 3.00~mm & 1.63~mm\\
+Turn, rotation & 15 & $5.833^\circ$ & $\mathbf{0.177}^\circ$\\\bottomrule
+\end{tabularx}\end{table}
+These comparisons use the same camera. Absolute position still needs an independent reference.
+
+\clearpage
+\subsection{Camera-only line following and its limits}\label{v:camera}
+The \href{https://github.com/leeee00000/rbe201project/blob/513f47c710f22e3a5d1a1be9401dc5b4e43acfff/Mingxi_Vision/14_\%E6\%8A\%80\%E6\%9C\%AF\%E6\%8A\%A5\%E5\%91\%8A/06_\%E5\%AE\%9E\%E8\%BD\%A6\%E9\%AA\%8C\%E8\%AF\%81/fig/B15e.mp4}{\textcolor{teal!75!black}{47.7~s B15e recording}} pairs camera views with ground projections and control requests. The sequence below uses the original run on 17 December. The next day's replay did not drive the car~\cite{mxreport}.
+\begin{figure}[H]\centering
+\newcommand{\mxrow}[2]{\begin{minipage}[c]{.60\linewidth}\includegraphics[width=\linewidth,trim=26 282 331 78,clip]{sections/vision/B15e-#1.jpg}\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\footnotesize\raggedright\textbf{F#1}\par #2\end{minipage}}
+\mxrow{386}{The entry line is out of view. The controller requests a pivot at $-600/+600$ PWM. The camera image is from F384, 65.8~ms earlier.}\par\medskip
+\mxrow{888}{The car continues along a visible line. Later review flagged a possible S31 crossing here. No new sample was recorded.}\par\medskip
+\mxrow{1479}{The line is visible. Its branch geometry conflicts with the expected route. Both motor requests drop to zero.}
+\caption{Three ground frames from B15e. Each pair shows the latest available camera view and its ground projection at the control time. Images are cropped from the synchronised recording.}\label{v:b15}
+\end{figure}
+\begin{table}[H]\caption{Vehicle log corresponding to the three views. PWM columns give the controller requests.}\label{v:b15tab}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+Frame & Time (s) & Lateral (mm) & Heading & Left / right PWM & Count\\\midrule
+F386 & 11.585 & --- & --- & $-600\,/\,600$ & 2\\
+F888 & 28.106 & $+4.42$ & $-0.93^\circ$ & $600\,/\,568$ & 3\\
+F1479 & 47.634 & $-22.14$ & $-4.57^\circ$ & $0\,/\,0$ & 5\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Missed markers and station IDs.} Only four of five logged crossings gave valid readings. S32 failed its checksum. After the possible miss at F888, we kept the original labels and stored the revised labels for the next two crossings separately.
+\par\textbf{Role of infrared sensing.} A camera can guide a turn even when infrared probes still count stations. These records do not establish that infrared steering and fallback were disabled for an entire route.
+
+\clearpage
+\subsection{Stopping, checking position and resuming a turn}\label{v:resume}
+In the Stop44 straight run, the two frames bracketing the stop command showed 9.53 and 5.39~mm of straight travel remaining. The robot settled after about 126~ms. A second drive command followed 6.632~s after the first zero command~\cite{mxreport}.
+\mxfig{.86}{handoff-en.pdf}{Exit detection on the B15e replay. The offset of 81.86~mm at F1361 exceeded the 80~mm limit. F1364 and F1367 supplied two usable views 108.8~ms apart.}{v:handoff}
+
+\textbf{Returning to the correct line.} On the vehicle, the controller checked that a visible line lay along the expected exit. When the observed and predicted line agreed within 3~mm and $3^\circ$, it weighted their offsets 65\% and 35\%. A differential controller then adjusted the left and right wheel commands.
+\mxfig{.87}{exit-en.pdf}{Separate R2 and R3f-PC field runs. The traces compare lateral offset, heading and steering correction over distance after the turn. Only R3f-PC reached cruise.}{v:exit}
+\begin{table}[H]\caption{Recovery after tracking was lost. The two trials allowed different distances for correction.}\label{v:stops}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Event & R2 & R3f-PC\\\midrule
+Wait before resuming the turn & 6.960~s & 8.690~s\\
+Start of exit correction & F380 & F440\\
+First cruise command & None & F497 at 330.4~mm\\
+Distance at the end of the trial & 173.0~mm & 424.4~mm\\\bottomrule
+\end{tabularx}\end{table}
+R3f-PC sent 15 cruise commands. Steering reached its limit 62 times in 72 commands. The unequal distances prevent us from isolating the effect of tuning.
+
+
+\clearpage
+\subsection{Recovering missed stations and rejecting a bad position}\label{v:stations}
+Retrying a sensor read only helps if the controller has already issued a request. When a marker passes without a trigger, the robot must first check whether it is still close enough to sample that station. Three separate runs on 18 December tested this process from endpoint F~\cite{visionarchive,mxreport}.
+\begin{table}[H]\caption{Separate route trials. Each run included two left turns. The route had 34 planned stations.}\label{v:routes}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+Run & Start & Recorded & Reason for stopping\\\midrule
+R6d & 13:43:02 & S34--S32 & S31 could not be confirmed at F2795.\\
+R6g & 14:18:05 & S34--S29 & Floor tracking failed around F4004.\\
+R6h & 14:31:10 & S34--S29 & Position checks disagreed on the first right turn.\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{R6g recovered two missed stations.} Infrared triggered four measurements. At S31 and S29 the vehicle stopped, checked the projected marker against the expected station spacing and took fresh readings. At S31, 32 frames and the motion estimate placed the marker about 32~mm ahead. Station spacing gave 14~mm. Both were inside the allowed sampling region.
+Tracking later failed. Rechecking frames 4006--4007 produced a 7.04~mm step against a 4.72~mm limit. The vehicle remained stopped.
+
+\medskip\noindent\textbf{R6h stopped at the first right turn.} The car returned to cruise after two left turns at F2235 and F3594. At S31 the log includes an infrared corroboration event at F4302. Its sensor history therefore differs from R6g.
+\mxfig{1}{burst.png}{The final R6h check. F5704 arrived 62.4~ms after its preceding frame. The next gaps were only 7.4 and 5.3~ms. Uneven timing alone does not identify a hardware fault.}{v:burst}
+\begin{table}[H]\caption{Reasons for all 38 waits within R6h. Multiple waits occurred in the same area.}\label{v:windows}
+\begin{tabularx}{\linewidth}{@{}XrXr@{}}\toprule
+Late result & 18 & Floor motion uncertain & 17\\
+Branch geometry & 2 & Unresolved junction & 1\\\bottomrule
+\end{tabularx}\end{table}
+\mxfig{.94}{wait-en.pdf}{Time to confirmation for 37 checks within R6h. The 95th percentile was 3.614~s. Check 38 remained unresolved and is excluded from the timing statistics.}{v:wait}
+The controller confirmed 37 of these checks after a median wait of 3.298~s. In the last window the keyframes disagreed. Skipping three frames later yielded two estimated turns of $10.17^\circ$ and $10.99^\circ$. That calculation supplied positions for two stored readings only. It did not restart the vehicle.
+
+\clearpage
+\subsection{Locating temperature and humidity readings between stations}\label{v:climate}
+During R6h we continued sampling between named stations. Of \textbf{85 attempts, 78 returned valid pairs}. Six were named station readings. The other 72 came from the rest of the sampling sequence. A stationary vehicle can produce several readings at almost the same location~\cite{mxreport}.
+\mxfig{1}{climate-en.pdf}{R6h positions and time series. Circles mark positions available during the run, triangles show rechecked positions and crosses indicate offline estimates. The lower strip identifies seven failed readings.}{v:climateplot}
+
+\textbf{When were the positions known?} The robot recorded \textbf{44} positions online, including all six named stations. Stationary review supplied \textbf{32} more. Offline processing located only the final \textbf{two}, at F5719 and F5776. We retained the seven failed readings as missing values.
+\begin{table}[H]\caption{R6h station events in route order. Delay runs from the event to the start of sampling. It excludes the sensor response time.}\label{v:climatetable}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+Station & Frame & Map $x,y$ (mm) & Delay (ms) & Temp. ($^\circ$C) & RH (\%)\\\midrule
+S34 & 477 & 2555, 4 & 6.19 & 14.5 & 58\\
+S33 & 1678 & 1355, 4 & 19.60 & 14.5 & 58\\
+S32 & 3991 & 1050, 1195 & 32.90 & 14.4 & 58\\
+S31 & 4302 & 2245, 1199 & 6.07 & 14.3 & 58\\
+S30 & 4523 & 3445, 1197 & 16.86 & 14.3 & 58\\
+S29 & 4931 & 4645, 1196 & 14.05 & 14.3 & 58\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{An example between S34 and S33.} At F1265 the robot recorded $14.5\,^\circ$C and 58\% RH at an estimated $(2046.5,-1.4)$~mm. Its map $x$ coordinate was about 508~mm past S34 towards S33. The estimate was available during the run.
+
+Coordinates in the table are rounded to the nearest millimetre. At these six stations temperature varied by just $0.2\,^\circ$C and relative humidity stayed at 58\%. This short route shows where measurements were made, but it cannot establish a room-wide gradient or absolute positioning accuracy.
+
+\par\textbf{Separate map dataset.} The classroom maps in Section~\ref{sec:sampling} use the complete pass of 15 December. No R6h sample enters that interpolation.
+\endgroup

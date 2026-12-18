@@ -1,37 +1,48 @@
 \clearpage
 \UnnumberedSection{Additional functions and evidence}\label{sec:extensions}
-The laboratory baseline includes drive checks, marker detection and timestamped sensor logs~\cite{manual}. The table separates field results from simulations and work in progress. Select a page number to inspect the evidence.
+The manual covers motor checks, marker detection and timestamped readings~\cite{manual}. Select a page to inspect the added functions and their test results.
 \begin{table}[H]
-\caption{What each feature adds and how we checked it~\cite{mechanical,vehicle,field,fea,mapping,platecheck,visionarchive,straight}.}\label{tab:extensions}
-\let\footnotesize\relax\fontsize{11}{13.6}\selectfont
+\caption{Features and scope of validation~\cite{mechanical,vehicle,field,fea,mapping,platecheck,visionarchive,straight,cv04,mxreport}.}\label{tab:extensions}
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.06}
 \newcommand{\go}[2]{\hyperlink{page.\getpagerefnumber{#1}}{\textcolor{teal!75!black}{\textbf{#2}}}}
 \newcommand{\atpg}[1]{\go{#1}{p.~\pageref*{#1}}}
 \newcommand{\ppg}[2]{\go{#1}{pp.~\pageref*{#1}--\pageref*{#2}}}
 \newcommand{\feat}[1]{\textbf{\color{blue!32!black}#1}}
 \newcommand{\sepfeat}{\\[6pt]\specialrule{.22pt}{0pt}{6pt}}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.218\linewidth}>{\raggedright\arraybackslash}p{.143\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.154\linewidth}@{}}\toprule
-\textbf{Feature} & \textbf{Evidence} & \textbf{What changed and what we observed} & \textbf{Where to look}\\\midrule
-\feat{Adjustable probes and shell} & Prototype & One MGN7 slide sets all four probe heights. The handle and hinged shell fit the same base. & \ppg{mech-guide}{mech-cover}\par Figs.~\ref{mech-guide}--\ref{mech-cover}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.222\linewidth}>{\raggedright\arraybackslash}p{.138\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.136\linewidth}@{}}\toprule
+\textbf{Feature} & \textbf{Evidence} & \textbf{What the team demonstrated} & \textbf{See also}\\\midrule
+\feat{Adjustable probes and shell} & Prototype & One slide adjusts all four probes. The handle and shell share the same base. & \ppg{mech-guide}{mech-cover}\par MGN7
 \sepfeat
-\feat{Lighter chassis} & Print and FEA & Both rear mounting rims remain intact. The slicer predicts \textbf{13.17~g less filament} per print. & \atpg{tab:deck}\par Table~\ref{tab:deck}
+\feat{Lighter chassis} & Print and FEA & Rear mounting rims remain intact. Estimated saving is \textbf{13.17~g} per print. & \atpg{tab:deck}\par Table~\ref{tab:deck}
 \sepfeat
 \feat{Straight-line motion} & Simulation & At 60~rpm the chassis advanced \textbf{1.01046~m} in 5~s with 0.176~mm lateral drift. & \ppg{motion-study}{m:dir}\par Straight60
 \sepfeat
-\feat{Web console} & Vehicle test & The browser shows live video, adjusts drive settings and saves a straight-line reference. & \ppg{sw-console}{sw-camera}\par Figs.~\ref{sw-console}, \ref{sw-camera}
+\feat{Web console} & Vehicle test & Live video, drive settings and a saved straight-line reference share one interface. & \ppg{sw-console}{sw-camera}\par Fig.~\ref{sw-camera}
 \sepfeat
-\feat{Vision-assisted line following} & Vehicle test & Camera and infrared probes distinguish crossings from bends. The robot completed \textbf{right-angle and acute turns}. & \ppg{sw-field-right}{sw-v-run}\par \hyperref[sw-field-acute]{V01}, \hyperref[sw-field-right]{V02}
+\feat{Vision-assisted line following} & Vehicle test & Camera and infrared cues guided the robot through \textbf{right-angle and acute turns}. & \ppg{sw-field-right}{sw-v-run}\par \hyperref[sw-field-acute]{V01}, \hyperref[sw-field-right]{V02}
 \sepfeat
-\feat{Line recovery after signal loss} & Vehicle test & If the robot cannot align with the exit, it reverses and advances to search a new path. One logged recovery took \textbf{4.761~s}. & \ppg{sw-flowchart}{sw-adjust}\par \hyperref[sw-search]{V03}, Table~\ref{sw-adjust}
+\feat{Line recovery after signal loss} & Vehicle test & Reversing and advancing changed the probe path. One recovery took \textbf{4.761~s}. & \ppg{sw-flowchart}{sw-adjust}\par \hyperref[sw-search]{V03}, Table~\ref{sw-adjust}
 \sepfeat
-\feat{Camera-only line following} & \textcolor{brown!78!black}{\textbf{In progress}} & On replay, visual odometry cut mean absolute lateral error at 331~ms from 3.739 to 0.815~mm. \textbf{A full run without infrared remains unverified.} & \atpg{sec:odometry}\par Table~\ref{tab:prediction}
+\feat{Obstacle bypass} & Field video & The robot left the line, \textbf{passed a tape roll} and returned to the original route. & \atpg{fig:detour}\par V04
 \sepfeat
-\feat{Missed station recovery} & Partial trial & The robot recorded 6 of 34 stations. Infrared triggered four. Visual odometry helped recover \textbf{S31 and S29}. & \atpg{sec:odometry}\par R6g
+\feat{Camera calibration} & Target test & Median discrepancy at 29 board corners fell from \textbf{14.675 to 2.322~mm}. & \atpg{v:cal}\par Fig.~\ref{v:calplot}
 \sepfeat
-\feat{Bend sampling and retries} & Vehicle test & \textbf{16 bend IDs} leave the 34-marker count intact. Retries recovered six readings on 15 December. & \ppg{sw-route}{sw-points}\par Table~\ref{sw-results}
+\feat{Glare and low-light detection} & Images and replay & Outer edges recovered the line on \textbf{26 rows} of a glare-split bend. Night recall was low. & \atpg{v:light}\par F261
 \sepfeat
-\feat{Temperature and humidity maps} & Field data & All 50 sites contributed to interpolation. Coverage rose from \textbf{38.3\% to 64.1\%} of the floor plan. & \ppg{fig:hang-map}{fig:hang-bends}\par MATLAB\\
+\feat{Visual odometry and delay correction} & Replay & Time alignment cut the median gap to later straight-line estimates from \textbf{16.04 to 1.51~mm}. & \ppg{v:vo}{v:timing}\par Table~\ref{v:timingtable}
+\sepfeat
+\feat{Camera-only line following} & \textbf{\color{brown!78!black}Partial} & Visual turn control is logged. A full run without infrared is \textbf{unverified}. & \atpg{v:camera}\par B15e
+\sepfeat
+\feat{Recovery after tracking loss} & Vehicle test & After stopping and checking its pose, the robot resumed a left turn and \textbf{regained cruise}. & \atpg{v:resume}\par R3f-PC
+\sepfeat
+\feat{Missed station recovery} & Vehicle test & Four stations used infrared. Two stops recovered \textbf{S31 and S29}. & \atpg{v:stations}\par R6g
+\sepfeat
+\feat{Position-linked sampling} & Field data & \textbf{78 valid pairs} in 85 attempts. Positions came from 44 live, 32 reviewed and 2 offline fixes. & \atpg{v:climate}\par R6h
+\sepfeat
+\feat{Bend sampling and retries} & Vehicle test & \textbf{16 bend IDs} preserve the 34-marker count. Retries recovered six readings. & \ppg{sw-route}{sw-points}\par Table~\ref{sw-results}
+\sepfeat
+\feat{Temperature and humidity maps} & Field data & All 50 points contributed to interpolation. Coverage grew from \textbf{38.3\% to 64.1\%}. & \ppg{fig:hang-map}{fig:hang-bends}\par MATLAB\\
 \bottomrule\end{tabularx}
 \end{table}
-\noindent See the \hyperref[sec:index]{\textcolor{teal!75!black}{engineering index on page~\pageref*{sec:index}}} for software versions, run IDs and analysis files.
+\noindent See the \hyperref[sec:index]{\textcolor{teal!75!black}{engineering index on page~\pageref*{sec:index}}} for software versions, run IDs and records.

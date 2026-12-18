@@ -1,23 +1,164 @@
 \clearpage
-\subsection{纯视觉巡线的验证范围与漏点补采}\label{sec:odometry}
-若红外探头漏掉横标，采集队列里就没有对应请求，重试机制也无法起作用。12 月 18 日的实车试验中，我们结合先前拍到的横标和之后行驶的距离，判断停车后是否仍处于该站的采样范围~\cite{visionarchive}。
+\section{视觉巡线与位置估计}\label{sec:odometry}
+\begingroup
+\setlength{\intextsep}{5pt}\captionsetup{skip=4pt}
+\newcommand{\mximg}[2]{\includegraphics[width=#1\linewidth]{sections/vision/#2}}
+\newcommand{\mxfig}[4]{\begin{figure}[H]\centering\mximg{#1}{#2}\caption{#3}\label{#4}\end{figure}}
+\subsection{用四轮位置标定相机，测量胶带偏移}\label{v:cal}
+横标能告诉我们小车经过了哪一站。要看清两站之间的行驶情况，还需要知道黑线在车身哪一侧、偏了多少。我们采用 \href{https://github.com/leeee00000/rbe201project/blob/513f47c710f22e3a5d1a1be9401dc5b4e43acfff/Mingxi_Vision/14_\%E6\%8A\%80\%E6\%9C\%AF\%E6\%8A\%A5\%E5\%91\%8A/\%E6\%8A\%80\%E6\%9C\%AF\%E6\%8A\%A5\%E5\%91\%8A.pdf}{\textcolor{teal!75!black}{Mingxi 的标定试验}}，以四轮位置建立车体坐标系，把图像中的像素换算成地面距离~\cite{mxreport}。
+\begin{figure}[H]\centering
+\mximg{.33}{checker.png}\hspace{8pt}\mximg{.2475}{corners.png}
+\caption{两种标定输入。棋盘格提供多组角点，右图的四个编号点用于早期图像与地面之间的坐标换算。}\label{v:checker}
+\end{figure}
 
-\textbf{两站之间的相对运动。} 我们根据轮位确定车体坐标轴，将图像投影到地面，并测量车前 300~mm 处的胶带中心。视觉里程计（VO）跟踪胶带以外的地板纹理，估算平移和旋转，再将上一次看见的胶带位置换算到当前车体坐标系。表~\ref{tab:prediction} 的三种时间跨度中，采用 VO 更新后的横向预测误差均更小。该试验只能检验短时间内相对位置的预测，不能给出小车在路线上的绝对位置精度。
-\begin{table}[H]
-\caption{12 月 16 日直道录像的横偏预测平均绝对误差。两种方法使用同一批有效窗口，以各窗口末帧的相机观测为参照。相邻窗口存在重叠~\cite{visionarchive}。}\label{tab:prediction}
+\textbf{换一个位置再测。} 移动棋盘后，我们用 29 个有效角点核对地面坐标。把原来的双纸参考改为四轮参考后，二维偏差中位数从 \textbf{14.675~mm 降至 2.322~mm}。在距车前方 300~mm 附近的七个点上，前向偏差均值从 $+15.245$ 变为 $-2.167$~mm。画面左侧仍缺少独立的实测对照。
+\mxfig{.94}{calibration.png}{从左到右依次为棋盘覆盖范围、换摆后的前向偏差与四轮投影的局部尺度。虚线标出车前 300~mm 的测量位置~\cite{mxreport}。}{v:calplot}
+
+\textbf{为什么要固定测量距离。} 程序沿胶带中点拟合直线，在车前 300~mm 处读取横偏。一次右转后的画面中，胶带在前方 271.3~mm 处穿过车体中轴线。在 244~mm 处测量，胶带偏右 4.50~mm，在 300~mm 处却偏左 4.72~mm。即使小车不动，改变测量距离也可能使纠偏方向相反。
+\mxfig{.93}{profiles.png}{胶带截面、直线拟合与暗光下的黑带测量。两种方法在九个截面上的绝对差中位数为 0.093~mm。两者共用同一投影，该数值反映算法间的一致性。}{v:profile}
+
+\clearpage
+\subsection{反光与暗光下的胶带识别}\label{v:light}
+缩短曝光时间后，摄像头能重新看清地板纹理。为了判断这些画面是否足以控制转向，我们另外检查了胶带的边缘和形状。
+\begin{figure}[H]\centering
+\includegraphics[width=.364\linewidth]{sections/group/base.jpg}\hspace{8pt}\includegraphics[width=.364\linewidth]{sections/group/settled.jpg}
+\caption{12 月 17 日同一朝向的静止实拍。曝光从左图的 2.891~ms 调至右图的 0.306~ms，地面投影中接近饱和的像素从 95.3\% 降至 0.09\%~\cite{visionarchive}。}\label{fig:exposure}
+\end{figure}
+曝光稳定后，11 对相邻帧都能匹配地板，但 12 张图中仍没有一张被判为直线。在另一段暗光录像中，滤波使地面匹配成功的帧对从 0/59 增至 38/59~\cite{visionarchive}。
+\mxfig{.84}{fork.png}{V 形弯道 F261。亮缝把暗带分成两段。两条外缘间距 66~mm，边缘响应的绝对值均超过阈值 120，亮缝处仅为 38~\cite{mxreport}。}{v:slit}
+
+\textbf{一列亮点为什么能让车停下。} F261 中地板跟踪仍有 140 个有效匹配点，识线程序却无法判断路形，小车随即停车。回放同一帧时，改用两条外缘寻找入口线，恢复了 26 排有效测量，横偏估计为 $-10.623$~mm。改进算法只在回放中验证。
+\begin{figure}[H]\centering
+\begin{minipage}[c]{.47\linewidth}\mximg{1}{night.png}\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\footnotesize
+
+\textbf{夜间识别的取舍。} 任一路判直即通过时，528 张直道图全部命中，但 26 张非直道图中有 25 张也被判直。组合判据将误判降至 \textbf{1/26}，代价是直道仅命中 \textbf{63/528}。P19 右侧的亮光影响了分割阈值，最后只剩一排宽度合格。
+\end{minipage}
+\caption{从左至右为夜间点位 P6、P9、P19，从上至下为原始图、归一化输入及二值图。最右列展示混合照明下的分割失败。}\label{v:night}
+\end{figure}
+
+\clearpage
+\subsection{看不到出口时，如何估计小车运动}\label{v:vo}
+小车转弯时，入口线可能已经离开画面，出口线却还没出现。视觉里程计（VO）跟踪胶带以外的地板纹理，估计平移和旋转，再把上一次看到的胶带位置换算到当前车体坐标系。我们用三段录像的 831 对相邻帧检查这套计算~\cite{mxreport}。
+\begin{figure}[H]\centering
+\includegraphics[width=.57\linewidth]{sections/vision/phase.png}
+\caption{D07 的 F175 至 F176。上排为地面图、遮罩和纹理。扣除固定图样后，相关峰从原点移到第七列，估计该步左转 $1.778^\circ$。}\label{v:phase}
+\end{figure}
+
+\textbf{为什么转弯时看起来没动。} 暗光下，地板已经移动，固定噪声却反复出现在相同像素上。两版算法都接受了全部 38 对转弯帧。扣除重复成分后，估计累计转角由 $0.008^\circ$ 变为 $66.093^\circ$。
+\mxfig{.72}{turn-zh.png}{D07 左转 F160--198。车载程序估计转角为 $70.858^\circ$。回放在 F182、F183 低估了两步转角，解释了大部分差异。各算法共用相机，缺少外部测角真值。}{v:turn}
+
+\textbf{直道检验。} 12 月 16 日的回放中，三个时间跨度的横偏预测误差均减小。相邻窗口有重叠，各窗口以末帧的相机观测为参照~\cite{visionarchive}。
+\begin{table}[H]\caption{横偏预测平均绝对误差。两种方法使用同一批有效窗口。}\label{tab:prediction}
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
-时间跨度 & 有效窗口 & 保持起点横偏 & 用 VO 更新\\\midrule
+预测跨度 & 有效窗口 & 保持起点横偏 & 用 VO 更新\\\midrule
 99~ms & 307/310 & 1.427~mm & 0.434~mm\\
 165~ms & 297/302 & 2.217~mm & 0.551~mm\\
 331~ms & 272/282 & 3.739~mm & 0.815~mm\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{看清地面与辨认胶带。} 在强反光环境中缩短曝光时间后（图~\ref{fig:exposure}），稳定阶段的 11 对相邻图像全部可以匹配地板纹理，但 12 帧中仍没有一帧被判为直线。在另一组暗光录像的回放中，对地面图像进行滤波使匹配成功的帧对从 0/59 增至 38/59。判断是否有足够信息控制转向时，仍应单独检查胶带形状。
-\begin{figure}[H]\centering
-\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.3pt}
-\fbox{\includegraphics[width=.485\linewidth]{sections/group/base.jpg}}\hfill
-\fbox{\includegraphics[width=.485\linewidth]{sections/group/settled.jpg}}
-\caption{12 月 17 日同一朝向静止实拍。左图曝光 2.891~ms，地面投影像素中约 95.3\% 接近饱和。右图曝光 0.306~ms，比例降至 0.09\%，胶带仍受镜面反光干扰~\cite{visionarchive}。}\label{fig:exposure}
-\end{figure}
-\textbf{两轮实车结果。} R6d 漏记 S31 后停车。R6g 从 F 出发，经过两个左转，记录了 S34 至 S29 共 6 站，全程计划有 34 站。其中 4 次由红外触发，S31 和 S29 则停车后用横标投影及站距交叉核验，再实际读取温湿度。以 S31 为例，32 帧画面与里程推算显示横标约在车体中心前方 32~mm，按站距推算则约为 14~mm，均处在静止采样允许范围内。
 
-此后地面跟踪失效。停车搜索后回溯第 4006 至 4007 帧，估算位移 7.04~mm，超过该步允许的 4.72~mm，小车保持停车。本轮补采结果未混入 12 月 15 日的 50 点地图。关闭红外反馈后的全程巡线仍待验证。
+
+\clearpage
+\subsection{补偿图像处理带来的定位延迟}\label{v:timing}
+控制器收到转向依据时，小车可能已经离开拍摄位置。我们从采集时刻开始计时，把计算开始前的等待也算入结果的延迟。
+\mxfig{.81}{latency-zh.png}{同一直行片段的两次主板回放。首轮 F142 在计算前已等待 822.57~ms，计算本身只用了 22.66~ms。右图比较结果延迟的累积分布~\cite{mxreport}。}{v:latency}
+首轮回放的 831 对预载图像中，有 48 个结果的延迟超过 45~ms。采用缓冲写入日志后再次回放，没有结果超出该阈值。两轮均未同时运行相机采集、电机控制与温湿度采样，尚无法把首轮异常单独归因于写盘。
+
+\textbf{把旧位置更新到当前帧。} 保留原始采集时间，在同一路段取最近完成的位姿。如果结果落后一至两帧，程序先检查采集间隔、速度和运动变化，再决定能否沿最近的运动趋势推算到目标帧。
+\mxfig{.96}{timing-zh.png}{B15e 回放。分别追加 15、20 和 25~ms 延迟后，可对齐次数从 378 降至 322、164 和 23。右图为直行时相对稍后算出的同源位姿的偏差。}{v:delayplot}
+\begin{table}[H]\caption{与稍后算出的同源位姿比较，取偏差中位数。477 次决策中，378 次对齐，91 次等待，8 次要求重新定位。其中 3 次对齐缺少可比的参照值。}\label{v:timingtable}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+运动与指标 & 对照数 & 保持旧位姿 & 时间对齐\\\midrule
+直行平移 & 360 & 16.04~mm & \textbf{1.51~mm}\\
+直行转角 & 360 & $0.188^\circ$ & $0.109^\circ$\\
+转弯平移 & 15 & 3.00~mm & 1.63~mm\\
+转弯转角 & 15 & $5.833^\circ$ & $\mathbf{0.177}^\circ$\\\bottomrule
+\end{tabularx}\end{table}
+直行的平移偏差和转弯的角度偏差改善最明显。两种估计共用相机和局部原点。若要报告小车在路线上的绝对定位精度，还需要独立的位置对照。
+
+\clearpage
+\subsection{纯视觉巡线的实车证据与边界}\label{v:camera}
+\href{https://github.com/leeee00000/rbe201project/blob/513f47c710f22e3a5d1a1be9401dc5b4e43acfff/Mingxi_Vision/14_\%E6\%8A\%80\%E6\%9C\%AF\%E6\%8A\%A5\%E5\%91\%8A/06_\%E5\%AE\%9E\%E8\%BD\%A6\%E9\%AA\%8C\%E8\%AF\%81/fig/B15e.mp4}{\textcolor{teal!75!black}{B15e 的 47.7 秒同步录像}}将车载画面、地面投影与控制请求对应起来。下图只采用 12 月 17 日的原始实车记录。次日回放产生的输出没有驱动当时的小车~\cite{mxreport}。
+\begin{figure}[H]\centering
+\newcommand{\mxrow}[2]{\begin{minipage}[c]{.60\linewidth}\includegraphics[width=\linewidth,trim=26 282 331 78,clip]{sections/vision/B15e-#1.jpg}\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\footnotesize\raggedright\textbf{F#1}\par #2\end{minipage}}
+\mxrow{386}{入口线已离开视野。控制器请求以 $-600/+600$ 的 PWM 原地转弯。左图取自早 65.8~ms 的 F384。}\par\medskip
+\mxrow{888}{画面中主线清晰，小车继续前行。事后复核将这里列为 S31 候选过点位置，但没有对应的温湿度读数。}\par\medskip
+\mxrow{1479}{仍能看见黑线，但支路几何与预期路线冲突。左右轮的驱动请求都降为零。}
+\caption{B15e 的三组画面，裁自同步录像。左列为决策时已收到的最近车载图，右列为对应决策时刻的地面投影。}\label{v:b15}
+\end{figure}
+\begin{table}[H]\caption{三组画面对应的实车控制记录。左右轮 PWM 为控制器请求值。}\label{v:b15tab}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+帧号 & 时间 (s) & 横偏 (mm) & 航向 & 左 / 右 PWM & 累计过点\\\midrule
+F386 & 11.585 & --- & --- & $-600\,/\,600$ & 2\\
+F888 & 28.106 & $+4.42$ & $-0.93^\circ$ & $600\,/\,568$ & 3\\
+F1479 & 47.634 & $-22.14$ & $-4.57^\circ$ & $0\,/\,0$ & 5\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{漏记一次，后面的站号也可能错位。} 原始日志有五条过点记录，其中四条温湿度有效，S32 校验失败。F888 只能补记候选位置。我们保留后两站的原始标签，另存复核后的建议站号，缺失读数仍保留为空值。
+\par\textbf{红外的作用。} 相机可以为转向提供依据，站点计数仍可能使用红外。现有记录还不能证明在整条路线上都关闭了红外纠偏与回退控制。
+
+\clearpage
+\subsection{定位失效后停车复核与恢复巡航}\label{v:resume}
+电机收到零指令时，车体仍会滑行。直道试验 Stop44 中，发零前后两帧到静止位置的剩余距离分别估计为 9.53 和 5.39~mm。小车约 126~ms 后停稳，首次发零后 6.632~s 再次收到驱动指令~\cite{mxreport}。
+\mxfig{.86}{handoff.png}{B15e 出口识别回放。F1361 横偏为 81.86~mm，超过 80~mm 阈值。F1364 与 F1367 随后提供了两次可用观测，间隔 108.8~ms。}{v:handoff}
+
+\textbf{如何避免回到入口线。} 实车控制器先检查看到的直线是否位于预期出口方向。观测和预测的偏差在 3~mm、$3^\circ$ 内时，按 65\% 和 35\% 加权融合两路横偏，再通过差速控制调整左右轮指令。
+\mxfig{.87}{exit-zh.png}{两轮独立的实车出弯试验。按出弯后的行程比较横偏、航向与差速修正量。仅 R3f-PC 恢复巡航。}{v:exit}
+\begin{table}[H]\caption{失锁后的恢复过程。两轮试验允许用于纠偏的行程不同。}\label{v:stops}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+事件 & R2 & R3f-PC\\\midrule
+续转前等待 & 6.960~s & 8.690~s\\
+开始出弯纠偏 & F380 & F440\\
+首次恢复巡航 & 未进入 & F497，行程 330.4~mm\\
+试验结束时的行程 & 173.0~mm & 424.4~mm\\\bottomrule
+\end{tabularx}\end{table}
+R3f-PC 实际发出了 15 次巡航指令，但 72 次指令中仍有 62 次修正达到上限。第二轮还给了小车更长的纠偏距离，因此无法把全部改善归因于控制参数。
+
+
+\clearpage
+\subsection{漏点停车补采与位置冲突判断}\label{v:stations}
+传感器读数失败时，程序可以重试。若漏掉横标，队列里连采样请求都没有。此时要先判断停车后是否仍在该站的采样范围内。12 月 18 日从 F 出发的三轮实车试验记录了这一过程~\cite{visionarchive,mxreport}。
+\begin{table}[H]\caption{三轮独立的路线试验。各轮均经过两次左转，全程计划有 34 个站点。}\label{v:routes}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+场次 & 时间 & 已记录站点 & 最终停车原因\\\midrule
+R6d & 13:43:02 & S34--S32 & F2795 未能确认 S31。\\
+R6g & 14:18:05 & S34--S29 & F4004 附近地板运动跟踪失效。\\
+R6h & 14:31:10 & S34--S29 & 第一个右弯内，位置复核结果冲突。\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{R6g 找回两个漏采站点。} 四站由红外触发。到 S31 和 S29 时，小车停车核对横标投影与预期站距，随后实际读取温湿度。在 S31，32 帧画面和里程推算显示横标在车体中心前方约 32~mm，按站距估计约为 14~mm。两者都在允许采样范围内。
+此后地板跟踪失效。停车搜索后回查 F4006 至 F4007，估计位移 7.04~mm，超过该步允许的 4.72~mm。小车保持停车。
+
+\medskip\noindent\textbf{R6h 在第一个右弯停车。} 两次左转后，小车分别在 F2235、F3594 接回巡航。S31 对应的 F4302 记录了红外佐证事件，与上一轮停车补采的过程不同。
+\mxfig{1}{burst.png}{R6h 的最后一次复核。F5704 与前帧相隔 62.4~ms，接下来两个间隔却只有 7.4 和 5.3~ms。仅凭采集间隔不均，无法确定相机存在硬件故障。}{v:burst}
+\begin{table}[H]\caption{同一轮 R6h 中 38 次等待的原因。相近位置可能发生多次等待。}\label{v:windows}
+\begin{tabularx}{\linewidth}{@{}XrXr@{}}\toprule
+计算结果晚到 & 18 & 地板运动待确认 & 17\\
+支路几何冲突 & 2 & 交点未决 & 1\\\bottomrule
+\end{tabularx}\end{table}
+\mxfig{.98}{wait-zh.pdf}{R6h 同一轮中 37 次复核从等待到确认的时长。第 95 百分位为 3.614~s。第 38 次未通过复核，未计入时长统计。}{v:wait}
+其中 37 次等待后获得确认，等待至确认的时间中位数为 3.298~s。最后一次复核时，关键帧仍有冲突。事后跳过三帧重算，两次跨帧转角估计为 $10.17^\circ$ 和 $10.99^\circ$。这次计算仅为两条存档读数补充位置，小车当时没有继续行驶。
+
+\clearpage
+\subsection{给站点之间的温湿度读数标注位置}\label{v:climate}
+R6h 除了在指定站点采样，也在站点之间持续记录温湿度。\textbf{85 次尝试得到 78 组有效温湿度读数}，其中 6 组对应指定站点，另有 72 组沿途记录。停车时多次读数的位置可能重叠，因此读数总量不能直接当成独立站点数量~\cite{mxreport}。
+\mxfig{1}{climate-zh.png}{R6h 采样位置和时间序列。圆点为运行时已有位置的读数，三角形为复核后补配，叉号为离线补配，下方标出七次采样失败。}{v:climateplot}
+
+\textbf{什么时候知道采样位置？} 运行时已有 \textbf{44} 组读数带位置，包括全部六个指定站点。停车复核后又有 \textbf{32} 组配上位置。最后 \textbf{2} 组对应 F5719 和 F5776，只能在离线分析后补配。七次失败的记录均保留为空值。
+\begin{table}[H]\caption{按行驶顺序列出的 R6h 站点记录。延迟指站点事件到开始采样的间隔，不含传感器响应时间。}\label{v:climatetable}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+站点 & 帧号 & 地图 $x,y$ (mm) & 延迟 (ms) & 温度 ($^\circ$C) & 湿度 (\%RH)\\\midrule
+S34 & 477 & 2555, 4 & 6.19 & 14.5 & 58\\
+S33 & 1678 & 1355, 4 & 19.60 & 14.5 & 58\\
+S32 & 3991 & 1050, 1195 & 32.90 & 14.4 & 58\\
+S31 & 4302 & 2245, 1199 & 6.07 & 14.3 & 58\\
+S30 & 4523 & 3445, 1197 & 16.86 & 14.3 & 58\\
+S29 & 4931 & 4645, 1196 & 14.05 & 14.3 & 58\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{两站之间的一个实测例子。} 从 S34 驶向 S33 途中，小车在 F1265 采得 $14.5\,^\circ$C 和 58\% RH。运行时估计的地图坐标为 $(2046.5,-1.4)$~mm。沿地图横轴看，采样点已从 S34 向 S33 前进约 508~mm。
+
+表中地图坐标为按毫米取整的估计值。六个指定站点的温差仅为 $0.2\,^\circ$C，相对湿度均为 58\%。这段轨迹能够说明读数如何关联到位置，仍不足以判断整间教室的温度梯度或车辆的绝对定位精度。
+
+\par\textbf{与教室地图的关系。} 第~\ref{sec:sampling} 节的教室地图使用 12 月 15 日完整采集的一轮数据。R6h 的沿途读数均未混入该轮插值。
+\endgroup

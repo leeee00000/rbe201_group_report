@@ -2,11 +2,10 @@
 \noindent Report files at \url{https://github.com/leeee00000/rbe201_group_report}\\
 Vehicle files at \url{https://github.com/leeee00000/rbe201project}\par
 Tables~\ref{tab:versions} and~\ref{tab:runs} identify the archived files and selected runs.
-The software snapshot does not establish which build ran on the vehicle.
+Deployment versions are unconfirmed.
 
-\begin{table}[H]
-\caption{Source records for the report. The vehicle archive contains selected
-runs. The report snapshots preserve the supplied chapters and their source material.}
+\setlength{\intextsep}{5pt}\captionsetup{skip=5pt}\begin{table}[H]
+\caption{Versioned software, experiments and chapter sources.}
 \label{tab:versions}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
@@ -14,6 +13,8 @@ Collection & Git commit\\
 \midrule
 Vehicle code and manual~\cite{manual,vehicle} & \texttt{680c150d2dbf9d99d8cdf26305b2a991c05e3425}\\
 Vision trials~\cite{visionarchive} & \texttt{5787a0605587b3b13982c8891709a5b600fa14cc}\\
+Vision report~\cite{mxreport} & \texttt{513f47c710f22e3a5d1a1be9401dc5b4e43acfff}\\
+Bypass~\cite{cv04} & \texttt{4e7ceaaa36d4b8ea33d624cd6c7ed1ae443eabdb}\\
 Run archives~\cite{field} & \texttt{7911ba45fbc4843c2f8a2d62c65f68c278e79d8f}\\
 Mechanical and FEA~\cite{mechanical,fea} & \texttt{adaf59f35c4251647c43b8b46842d3d6f7f8eba1}\\
 Straight60~\cite{straight} & \texttt{15f51d402ea36467d75a39b2339ca309bf32cf98}\\
@@ -45,8 +46,7 @@ Start & Run identifier & Main use\\
 The team lead designed the assembly and the university provided printing facilities. The study under
 \nolinkurl{assets/fea/model-pro/} includes the displacement plot and
 \nolinkurl{Chassis_Topology_Optimization_Report_EN.docx}.
-The connection diagram in \nolinkurl{sections/hardware/wiring.tex} incorporates
-the team lead's confirmation of the infrared supply.
+The team lead confirmed the infrared supply used in the wiring diagram.
 
 \textbf{Motion.} The saved study requested an update after solving. We used the archived replay and verified both derived CSVs against \nolinkurl{poses.csv}~\cite{straight}.
 
@@ -63,9 +63,9 @@ The board traces are indexed in \nolinkurl{full-assets/sources.md}.
 In the vision archive~\cite{visionarchive}, see \nolinkurl{02_vo/trim/results.json},
 \nolinkurl{03_light/L05a} and \nolinkurl{04_route/141805/points.csv}.
 
+\textbf{Additional records.} V04 frame times and source checksums are in \nolinkurl{sections/vision/README.md}. For R6h use \nolinkurl{climate_r6h.csv} and \nolinkurl{events.jsonl} in report 14~\cite{mxreport}.
+
 \textbf{Mapping.} In \nolinkurl{classroom_multirun/}, run
 \nolinkurl{build_multirun.m} with the supplied inputs. Match
 \nolinkurl{results/D15_1448/stations.csv} to \nolinkurl{triangles.csv}
-using the one-based trigger row indices. The comparison folder contains \nolinkurl{interpolation_audit.csv}
-and \nolinkurl{edge_sensitivity.csv}. The event association and coverage
-checks are in \nolinkurl{verify.py}.
+using the one-based trigger row indices. See \nolinkurl{verify.py} for event and coverage checks, and the comparison folder for edge sensitivity.

@@ -2,7 +2,7 @@
 
 [英文 PDF](RBE201TC_GroupProject_Draft.pdf) · [中文 PDF](RBE201TC_GroupProject_Draft_ZH.pdf) · [英文入口](main.tex) · [中文入口](main-zh.tex) · [编译说明](BUILDING.txt) · [提交前核对清单](sections/group/HANDOFF.md)
 
-两份审阅稿页码一致。第 3 页的表 2 汇总额外功能、验证状态和观测结果。点击右栏页码查看证据，点击正文页眉即可回到表格。第 32 页列出版本和场次。
+两份审阅稿页码一致。第 3 页的表 2 汇总额外功能、验证状态和观测结果。点击右栏页码查看证据，点击正文页眉即可回到表格。第 40 页列出版本和场次。
 
 | 页码 | 阅读顺序 | 正文与材料 |
 |---|---|---|
@@ -10,9 +10,10 @@
 | 4–8 | 机械设计、装配和底盘减重 | [机械章节](sections/mechanical/) · [减重对照](sections/group/lightweight.tex) · [有限元分析](sections/mechanical/assets/fea/) |
 | 9–12 | 四轮直行仿真 | [双语图文](sections/motion/straight60/) · [Straight60 原始记录](https://github.com/leeee00000/rbe201_group_report/tree/15f51d402ea36467d75a39b2339ca309bf32cf98/sections/mechanical/assets/motion/Straight60) |
 | 13–16 | 电气集成、网页控制台和联调 | [接线](sections/hardware/) · [车载控制](sections/software/control-en.tex) |
-| 17–23 | 视觉辅助巡线、丢线后的找回、纯视觉巡线的验证范围和漏点补采 | [实车证据](sections/software/README.md) · [视觉试验](sections/group/visual-trials.tex) |
-| 24–28 | 温湿度采集与测绘 | [采集策略](sections/software/sampling-en.tex) · [五轮数据与 MATLAB 脚本](classroom_multirun/README.md) |
-| 29–32 | 局限性与后续改进、结论、声明、参考文献与工程证据索引 | [小组章节](sections/group/) · [文献](references.bib) · [版本与场次](sections/group/evidence.tex) |
+| 17–23 | 视觉辅助巡线、丢线后的找回与直道避障 | [实车证据](sections/software/README.md) · [V04 取帧记录](sections/vision/) |
+| 24–31 | 视觉巡线与位置估计、停车复驶、带位置的连续采样 | [中文](sections/group/visual-trials-zh.tex) · [英文](sections/group/visual-trials.tex) · [图表及复算](sections/vision/) |
+| 32–36 | 温湿度采集与测绘 | [采集策略](sections/software/sampling-en.tex) · [五轮数据与 MATLAB 脚本](classroom_multirun/README.md) |
+| 37–40 | 局限性与后续改进、结论、声明、参考文献与工程证据索引 | [小组章节](sections/group/) · [文献](references.bib) · [版本与场次](sections/group/evidence.tex) |
 
 ## 分支导航
 
@@ -28,4 +29,4 @@
 
 成员从各自分支提交对应章节与复现材料。整合时在 newest 核对双语 PDF 的页码、证据链接和原始数据版本，审阅后将同一提交同步到 main。成员分支仅保留各自负责的材料。
 
-视觉控制的迭代记录在[小车仓库的 mingxi 分支](https://github.com/leeee00000/rbe201project/tree/mingxi/Mingxi_Vision)。第 23 页和第 32 页标明了本稿使用的实验场次和版本。补充新场次时请同时标注红外在转向、停车和采样中的作用。
+视觉控制的迭代记录在[小车仓库的 mingxi 分支](https://github.com/leeee00000/rbe201project/tree/mingxi/Mingxi_Vision)。第 23–31 页和第 40 页标明了本稿使用的实验场次和版本。补充新场次时请同时标注红外在转向、停车和采样中的作用。
