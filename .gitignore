@@ -13,3 +13,6 @@
 *.xdv
 *~
 .DS_Store
+
+# Local exports of the standalone motion section
+/Motion-xi-*.zip
